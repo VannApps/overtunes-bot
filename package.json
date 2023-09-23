@@ -20,8 +20,7 @@
     "@sapphire/utilities": "^3.13.0",
     "@skyra/env-utilities": "^1.2.1",
     "colorette": "^2.0.20",
-    "discord.js": "^14.13.0",
-    "dotenv": "^16.3.1"
+    "discord.js": "^14.13.0"
   },
   "devDependencies": {
     "@sapphire/cli": "^1.6.1",
