@@ -1,7 +1,10 @@
 import '@sapphire/plugin-hmr/register';
+import { Connectors } from "shoukaku"
+import { Kazagumo } from "kazagumo"
 import { SapphireClient, LogLevel } from "@sapphire/framework";
 import { Partials, GatewayIntentBits } from "discord.js";
 import { join, resolve } from "path";
+import { PrismaClient } from '@prisma/client'
 
 class Overtunes extends SapphireClient {
     public constructor() {
@@ -40,7 +43,29 @@ class Overtunes extends SapphireClient {
         });
     }
 
+    public override manager = new Kazagumo({
+        defaultSearchEngine: "soundcloud",
+        send: (guildId, payload) => {
+            const guild = this.guilds.cache.get(guildId);
+            if (guild) guild.shard.send(payload);
+        }
+    }, new Connectors.DiscordJS(this), [
+        {
+            url: "89.163.150.148:2333",
+            auth: "overtunesPrivateLavalink",
+            name: "main",
+            secure: false
+        }
+    ]);
 
+    public override database = new PrismaClient()
+}
+
+declare module "@sapphire/framework" {
+    export interface SapphireClient {
+        manager: Kazagumo,
+        database: PrismaClient
+    }
 }
 
 export default Overtunes
