@@ -13,6 +13,7 @@ export class UserEvent extends Listener {
 		this.printStoreDebugInformation();
 
 		this.container.client.user?.setActivity('Hello guys, i come back');
+		this.container.logger.info(`🥵 Logged in as ${this.container.client.user?.displayName}`)
 	}
 
 	private printBanner() {
