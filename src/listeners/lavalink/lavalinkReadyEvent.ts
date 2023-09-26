@@ -6,7 +6,7 @@ import { Listener, ListenerOptions, container } from "@sapphire/framework";
     event: "ready"
 })
 
-export class lavalinkReady extends Listener {
+export class lavalinkEvent extends Listener {
     public async run(name: string) {
         this.container.logger.info(`🎵 Lavalink ${name} ready`)
     }

@@ -6,7 +6,7 @@ import { Listener, ListenerOptions, container } from "@sapphire/framework";
     event: "error"
 })
 
-export class lavalinkReady extends Listener {
+export class lavalinkEvent extends Listener {
     public async run(name: string, error: any) {
         this.container.logger.error(`❌ Lavalink ${name}: Error Caught,`, error)
     }

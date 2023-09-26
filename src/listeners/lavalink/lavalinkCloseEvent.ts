@@ -6,7 +6,7 @@ import { Listener, ListenerOptions, container } from "@sapphire/framework";
     event: "close"
 })
 
-export class lavalinkReady extends Listener {
+export class lavalinkEvent extends Listener {
     public async run(name: string, code: any, reason: string) {
         this.container.logger.warn(`❓ Lavalink ${name}: Closed, Code ${code}, Reason ${reason || 'No reason'}`)
     }

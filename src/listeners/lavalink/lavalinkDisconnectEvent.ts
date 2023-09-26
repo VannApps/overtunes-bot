@@ -7,7 +7,7 @@ import { Player } from "shoukaku";
     event: "disconnect"
 })
 
-export class lavalinkReady extends Listener {
+export class lavalinkEvent extends Listener {
     public async run(name: string, players: any, moved: boolean) {
         if (moved) return;
         players.map((player: Player) => player.connection.disconnect())
