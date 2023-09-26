@@ -48,7 +48,7 @@ class Overtunes extends SapphireClient {
         send: (guildId, payload) => {
             const guild = this.guilds.cache.get(guildId);
             if (guild) guild.shard.send(payload);
-        }
+        },
     }, new Connectors.DiscordJS(this), [
         {
             url: "89.163.150.148:2333",
