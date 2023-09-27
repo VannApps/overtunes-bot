@@ -50,6 +50,9 @@ dependencies:
   '@skyra/env-utilities':
     specifier: ^1.2.1
     version: 1.2.1
+  colon-notation:
+    specifier: ^1.2.1
+    version: 1.2.1
   colorette:
     specifier: ^2.0.20
     version: 2.0.20
@@ -62,6 +65,9 @@ dependencies:
   kazagumo:
     specifier: ^2.3.2
     version: 2.3.2
+  oxy-progress-bar1:
+    specifier: ^5.1.1
+    version: 5.1.1
   shoukaku:
     specifier: ^3.4.0
     version: 3.4.0
@@ -591,6 +597,10 @@ packages:
   /chownr@2.0.0:
     resolution: {integrity: sha512-bIomtDF5KGpdogkLd9VspvFzk9KfpyyGlS8YFVZl7TGPBHL5snIOnxeshwVgPteQ9b4Eydl+pVbIyE1DcvCWgQ==}
     engines: {node: '>=10'}
+    dev: false
+
+  /colon-notation@1.2.1:
+    resolution: {integrity: sha512-WY0rL64V5GiftuqYylUMcM9q+NdOVdFt6IxnapgALGSVG7Yk82cAqRoK5MeakM0b16ZQY0lkHJzxmwBExlJL7A==}
     dev: false
 
   /color-convert@1.9.3:
@@ -1442,6 +1452,10 @@ packages:
     dependencies:
       mimic-fn: 4.0.0
     dev: true
+
+  /oxy-progress-bar1@5.1.1:
+    resolution: {integrity: sha512-D+Hs4tnAIpPMZGI70tv51TfrblfTtbUuyMqxV/tJ1c3SvZhNpcDQEpmvTfqwURHwwYqVXiVsdv8QmoQNNB584w==}
+    dev: false
 
   /p-limit@3.1.0:
     resolution: {integrity: sha512-TYOanM3wGwNGsZN2cVTYPArw454xnXj5qmWF1bEoAc4+cU/ol7GVh7odevjp1FNHduHc3KZMcFduxU5Xc6uJRQ==}
