@@ -44,7 +44,7 @@ class Overtunes extends SapphireClient {
     }
 
     public override manager = new Kazagumo({
-        defaultSearchEngine: "soundcloud",
+        defaultSearchEngine: "youtube",
         send: (guildId, payload) => {
             const guild = this.guilds.cache.get(guildId);
             if (guild) guild.shard.send(payload);
