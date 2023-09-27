@@ -6,7 +6,7 @@ import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
     name: "skip",
     description: 'Skip current song',
     requiredClientPermissions: ["Connect", "Speak", "RequestToSpeak", "Speak"],
-    preconditions: ["CanConnect", "SameVoice", "InVoice", "HavePlayer", "HaveQueue"],
+    preconditions: ["SameVoice", "InVoice", "HavePlayer", "HaveQueue"],
 })
 
 export class MusicCommand extends Command {
