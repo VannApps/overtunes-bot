@@ -1,6 +1,7 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Command, CommandOptions } from "@sapphire/framework";
 import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
+import { formatTitle } from "../../lib/formatTitle";
 
 @ApplyOptions<CommandOptions>({
     name: "play",
@@ -43,7 +44,7 @@ export class MusicCommand extends Command {
             player.pause(false)
         }
 
-        let result = await player.search(argument, { requester: interaction.user.id })
+        let result = await player.search(argument, { requester: interaction.user })
         if (!result.tracks.length) return interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription("No results matching the query found.")
@@ -69,7 +70,7 @@ export class MusicCommand extends Command {
 
                 return interaction.followUp({
                     embeds: [new EmbedBuilder()
-                        .setDescription(`Added ${result.tracks[0].title} [${interaction.user}]`)
+                        .setDescription(`Added ${formatTitle(result.tracks[0].title)} [${interaction.user}]`)
                         .setColor(interaction.guild?.members.me?.displayHexColor!)
                         .setTimestamp()]
                 });
@@ -80,7 +81,7 @@ export class MusicCommand extends Command {
 
                 return interaction.followUp({
                     embeds: [new EmbedBuilder()
-                        .setDescription(`Added ${result.tracks[0].title} [${interaction.user}]`)
+                        .setDescription(`Added ${formatTitle(result.tracks[0].title)} [${interaction.user}]`)
                         .setColor(interaction.guild?.members.me?.displayHexColor!)
                         .setTimestamp()]
                 });

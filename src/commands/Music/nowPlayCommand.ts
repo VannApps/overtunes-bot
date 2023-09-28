@@ -1,10 +1,9 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Command, CommandOptions } from "@sapphire/framework";
 import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
-// @ts-expect-error
-import { toColonNotation } from "colon-notation";
-// @ts-expect-error
-import { progress } from "oxy-progress-bar1";
+import { toColonNotation } from "../../lib/convertTime";
+import { progressBar } from "../../lib/progressBar";
+import { formatTitle } from "../../lib/formatTitle";
 
 @ApplyOptions<CommandOptions>({
     name: "nowplaying",
@@ -24,8 +23,8 @@ export class MusicCommand extends Command {
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!);
 
-        const total = player?.queue?.current?.length || 0;
-        const current = player?.position || 0;
+        const total = player?.queue?.current?.length ?? 0;
+        const current = player?.position ?? 0;
         const slider = '🟠'
         const bar = '▬'
         const size = 20
@@ -34,8 +33,8 @@ export class MusicCommand extends Command {
             embeds: [new EmbedBuilder()
                 .setTitle('Current song')
                 .setColor(interaction.guild?.members.me?.displayHexColor!)
-                .setDescription(`${player?.queue?.current?.title} [<@${player?.queue?.current?.requester}>]`)
-                .setFooter({ text: `${toColonNotation(current)} ${progress(bar, current, total, slider, size)[0]} ${player?.queue?.current?.isStream ? 'LIVE' : toColonNotation(total ?? 1000)}` })
+                .setDescription(`${formatTitle(player?.queue?.current?.title!)} [${player?.queue?.current?.requester}]`)
+                .setFooter({ text: `${toColonNotation(current)} ${progressBar(bar, current, total, slider, size)[0]} ${player?.queue?.current?.isStream ? 'LIVE' : toColonNotation(total ?? 1000)}` })
             ]
         })
     }
