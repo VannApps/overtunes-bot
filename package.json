@@ -21,12 +21,10 @@
     "@sapphire/type": "^2.4.0",
     "@sapphire/utilities": "^3.13.0",
     "@skyra/env-utilities": "^1.2.1",
-    "colon-notation": "^1.2.1",
     "colorette": "^2.0.20",
     "discord.js": "^14.13.0",
     "dotenv": "^16.3.1",
     "kazagumo": "^2.3.2",
-    "oxy-progress-bar1": "^5.1.1",
     "shoukaku": "^3.4.0"
   },
   "devDependencies": {
