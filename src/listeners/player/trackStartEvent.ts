@@ -1,7 +1,9 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
-import { EmbedBuilder, TextBasedChannel } from "discord.js";
+import { ChannelType, EmbedBuilder, TextBasedChannel } from "discord.js";
 import { KazagumoPlayer, KazagumoTrack } from "kazagumo";
+import { playerData } from "../../types/playerData";
+import { formatTitle } from "../../lib/formatTitle";
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager,
@@ -10,16 +12,22 @@ import { KazagumoPlayer, KazagumoTrack } from "kazagumo";
 
 export class trackEvent extends Listener {
     public async run(player: KazagumoPlayer, track: KazagumoTrack) {
-        const channel = this.container.client.channels.cache.get(player.textId) as TextBasedChannel
+        const textChannel = this.container.client.channels.cache.get(player.textId) as TextBasedChannel
 
-        channel.send({
+        if (this.container.client.channels.cache.get(player.voiceId!)?.type === ChannelType.GuildStageVoice) {
+            this.container.client.guilds.cache.get(player.guildId)?.members.me?.voice.setSuppressed(false).catch(() => {
+                this.container.client.guilds.cache.get(player.guildId)?.members.me?.voice.setRequestToSpeak(true)
+            })
+        }
+
+        textChannel.send({
             embeds: [
                 new EmbedBuilder()
                     .setTitle(`${track.isStream ? "[LIVE]" : ""} Now playing`)
                     .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
-                    .setDescription(`${track.title} [<@${track.requester}>]`)
+                    .setDescription(`${formatTitle(track.title)} [${track.requester}]`)
                     .setTimestamp()
             ]
-        }).then(x => player.data.set("lastMessage", x));
+        }).then(x => player.data.set(playerData.lastMessage, x));
     }
 }
