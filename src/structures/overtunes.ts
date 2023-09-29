@@ -61,7 +61,7 @@ class Overtunes extends SapphireClient {
         },
     }, new Connectors.DiscordJS(this), [
         {
-            url: "lavalink",
+            url: "89.163.150.148:2333",
             auth: "overtunesPrivateLavalink",
             name: "main",
             secure: false
