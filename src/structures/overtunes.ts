@@ -16,7 +16,6 @@ class Overtunes extends SapphireClient {
                 repliedUser: false,
                 roles: [],
             },
-            shards: 'auto',
             intents: [
                 GatewayIntentBits.GuildVoiceStates,
                 GatewayIntentBits.Guilds,
