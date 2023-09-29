@@ -62,6 +62,9 @@ dependencies:
   kazagumo:
     specifier: ^2.3.2
     version: 2.3.2
+  kazagumo-spotify:
+    specifier: ^1.2.0
+    version: 1.2.0
   shoukaku:
     specifier: ^3.4.0
     version: 3.4.0
@@ -1214,6 +1217,17 @@ packages:
   /json-parse-better-errors@1.0.2:
     resolution: {integrity: sha512-mrqyZKfX5EhL7hvqcV6WG1yYjnjeuYDzDhhcAAUrq8Po85NBQBJP+ZDUT75qZQ98IkUoBqdkExkukOU7Ts2wrw==}
     dev: true
+
+  /kazagumo-spotify@1.2.0:
+    resolution: {integrity: sha512-+PBqh3nIhtGpx8/nLoM/Jw944CwSIhnqKm3JlYwKXxrJKCltoj7kS+DVloO2HfBaQwo3TSjjS/o9vqMB8NaOzA==}
+    dependencies:
+      kazagumo: 2.3.2
+      undici: 5.25.2
+    transitivePeerDependencies:
+      - bufferutil
+      - encoding
+      - utf-8-validate
+    dev: false
 
   /kazagumo@2.3.2:
     resolution: {integrity: sha512-yC+k+yuwj9jb9/c1Wc57wvrAKe8wvnlyLYzUWC5tYeWAt5xap4JKxjJugrG2Q/2xKCq3UoIzTQw7AdKaxWbOHw==}
