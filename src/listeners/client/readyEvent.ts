@@ -1,6 +1,7 @@
 import { ApplyOptions } from '@sapphire/decorators';
 import { Listener, Store, ListenerOptions } from '@sapphire/framework';
 import { blue, gray, green, magenta, magentaBright, white, yellow } from 'colorette';
+import { ActivityType } from 'discord.js';
 
 const dev = process.env.NODE_ENV !== 'production';
 
@@ -16,7 +17,7 @@ export class readyEvent extends Listener {
         this.printBanner();
         this.printStoreDebugInformation();
 
-        this.container.client.user?.setActivity('Hello guys, i come back');
+        this.container.client.user?.setActivity('/play', { type: ActivityType.Listening });
         this.container.logger.info(`🥵 Logged in as ${this.container.client.user?.displayName}`)
         this.container.client.manager.shoukaku.on('error', (name, error) => console.error(`Lavalink ${name}: Error Caught,`, error))
     }
