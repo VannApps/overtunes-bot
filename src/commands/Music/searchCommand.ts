@@ -45,7 +45,8 @@ export class MusicCommand extends Command {
             player.pause(false)
         }
 
-        let result = await player.search(argument, { requester: interaction.user })
+        let result = await player.search(argument, { requester: interaction.user, engine: "spotify" })
+
         if (!result.tracks.length) return interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription("No results matching the query found.")
@@ -62,8 +63,8 @@ export class MusicCommand extends Command {
                     .setMaxValues(1)
                     .addOptions(result.tracks.map(track =>
                         new StringSelectMenuOptionBuilder()
-                            .setLabel(`${track.title.length > 20 ? `${formatTitle(track.title.substring(0, 20))}...` : track.title.length}`)
-                            .setDescription(`Duration: ${track.isStream ? 'LIVE' : toColonNotation(track.length!)}`)
+                            .setLabel(`${track.title}`)
+                            .setDescription(`${track.author} | Duration: ${track.isStream ? 'LIVE' : toColonNotation(track.length!)}`)
                             .setValue(`${track.uri}`)
                     )))
 
@@ -92,9 +93,9 @@ export class MusicCommand extends Command {
             }
         })
 
-        return componentCollector.on('end', async (i: Interaction, reason) => {
-            if (reason === 'time' && i.isStringSelectMenu()) {
-                i.editReply({
+        return componentCollector.on('end', async (_i, reason) => {
+            if (reason === 'time') {
+                reply.edit({
                     content: null,
                     embeds: [new EmbedBuilder()
                         .setDescription(`Search canceled, im waiting too long`)
