@@ -4,7 +4,7 @@ import { join } from "path";
 
 const shardClient = new ShardingManager(join(__dirname, "structures", "bot.js"), {
 	token: process.env.DISCORD_TOKEN,
-	totalShards: "auto",
+	totalShards: 1,
 	respawn: true,
 })
 
