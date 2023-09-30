@@ -27,10 +27,6 @@ export class MusicCommand extends Command {
             shardId: interaction.guild.shardId
         })
 
-        if (player.state !== PlayerState.CONNECTED) {
-            player.connect();
-        }
-
         interaction.reply({
             embeds: [new EmbedBuilder()
                 .setDescription('Connected to voice channel')

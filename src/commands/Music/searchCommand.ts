@@ -43,10 +43,6 @@ export class MusicCommand extends Command {
             })
         }
 
-        if (player.state !== PlayerState.CONNECTED) {
-            player.connect();
-        }
-
         if (player.paused) {
             player.pause(false)
         }
