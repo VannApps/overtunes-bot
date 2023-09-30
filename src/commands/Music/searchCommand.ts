@@ -82,7 +82,7 @@ export class MusicCommand extends Command {
                 player?.queue?.add(trackForPlay?.tracks[0]!);
                 if (!player?.playing && !player?.paused) player?.play();
 
-                i.editReply({
+                await i.editReply({
                     content: null,
                     embeds: [new EmbedBuilder()
                         .setDescription(`Added ${formatTitle(trackForPlay?.tracks[0]?.title!)} [${interaction.user}]`)
@@ -91,6 +91,8 @@ export class MusicCommand extends Command {
                     ],
                     components: []
                 })
+
+                componentCollector.stop()
             }
         })
 
