@@ -2,6 +2,7 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { Command, CommandOptions } from "@sapphire/framework";
 import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
 import { formatTitle } from "../../lib/formatTitle";
+import { PlayerState } from "kazagumo";
 
 @ApplyOptions<CommandOptions>({
     name: "play",
@@ -36,8 +37,13 @@ export class MusicCommand extends Command {
                 guildId: interaction.guildId as string,
                 volume: 75,
                 textId: interaction.channelId,
-                voiceId: interaction.member?.voice.channelId as string
+                voiceId: interaction.member?.voice.channelId as string,
+                shardId: interaction.guild.shardId
             })
+        }
+
+        if (player.state !== PlayerState.CONNECTED) {
+            player.connect();
         }
 
         if (player.paused) {
