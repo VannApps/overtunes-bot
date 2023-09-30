@@ -1,7 +1,6 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Command, CommandOptions } from "@sapphire/framework";
 import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
-import { PlayerState } from "kazagumo";
 
 @ApplyOptions<CommandOptions>({
     name: "join",
@@ -19,7 +18,7 @@ export class MusicCommand extends Command {
     }
 
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
-        const player = await this.container.client.manager.createPlayer({
+        await this.container.client.manager.createPlayer({
             guildId: interaction.guildId as string,
             volume: 75,
             textId: interaction.channelId,
