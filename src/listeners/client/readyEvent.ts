@@ -1,7 +1,6 @@
 import { ApplyOptions } from '@sapphire/decorators';
 import { Listener, Store, ListenerOptions } from '@sapphire/framework';
 import { blue, gray, green, magenta, magentaBright, white, yellow } from 'colorette';
-import { ActivityType } from 'discord.js';
 
 const dev = process.env.NODE_ENV !== 'production';
 
@@ -20,7 +19,6 @@ export class readyEvent extends Listener {
         process.on('unhandledRejection', error => { console.log(error) });
         process.on('uncaughtException', error => { console.log(error) }); //well this made for client not crashing when error 
 
-        this.container.client.user?.setActivity('/play', { type: ActivityType.Listening });
         this.container.logger.info(`🥵 Logged in as ${this.container.client.user?.displayName}`)
         this.container.client.manager.shoukaku.on('error', (name, error) => console.error(`Lavalink ${name}: Error Caught,`, error))
     }

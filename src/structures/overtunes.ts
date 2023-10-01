@@ -2,7 +2,7 @@ import '@sapphire/plugin-hmr/register';
 import { Connectors } from "shoukaku";
 import { Kazagumo } from "kazagumo";
 import { SapphireClient, LogLevel } from "@sapphire/framework";
-import { Partials, GatewayIntentBits } from "discord.js";
+import { Partials, GatewayIntentBits, ActivityType } from "discord.js";
 import { join, resolve } from "path";
 import { PrismaClient } from '@prisma/client';
 import Spotify from 'kazagumo-spotify';
@@ -23,6 +23,13 @@ class Overtunes extends SapphireClient {
                 GatewayIntentBits.GuildMessageReactions,
                 GatewayIntentBits.GuildEmojisAndStickers
             ],
+            api: {
+                origin: "*",
+                listenOptions: {
+                    port: 3003
+                },
+                prefix: "/"
+            },
             partials: [
                 Partials.Channel,
                 Partials.Reaction,
@@ -31,6 +38,31 @@ class Overtunes extends SapphireClient {
             defaultCooldown: {
                 delay: 5000,
                 limit: 2
+            },
+            presence: {
+                status: "online",
+                activities: [
+                    {
+                        name: "/play 🎵",
+                        type: ActivityType.Listening,
+                    },
+                    // {
+                    //     name: "Best quality songs | /play",
+                    //     type: ActivityType.Streaming,
+                    // },
+                    // {
+                    //     name: "Your requested music | /play",
+                    //     type: ActivityType.Watching,
+                    // },
+                    // {
+                    //     name: "🥵 Vibing to my music | /play",
+                    //     type: ActivityType.Custom,
+                    // },
+                    // {
+                    //     name: "I Won't Let You Go - BoyWithUke | /play",
+                    //     type: ActivityType.Playing,
+                    // }
+                ]
             },
             typing: false,
             failIfNotExists: true,
