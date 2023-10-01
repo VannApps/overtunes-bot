@@ -9,7 +9,7 @@ import { formatTitle } from "../../lib/formatTitle";
     name: "nowplaying",
     description: "Show the current song",
     requiredClientPermissions: ["Connect", "Speak", "RequestToSpeak", "Speak"],
-    preconditions: ["SameVoice", "InVoice", "HavePlayer", "HaveQueue"],
+    preconditions: ["HavePlayer", "HaveQueue"],
 })
 
 export class MusicCommand extends Command {
