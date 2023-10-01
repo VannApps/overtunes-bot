@@ -6,6 +6,7 @@ const shardClient = new ShardingManager(join(__dirname, "structures", "bot.js"),
 	token: process.env.DISCORD_TOKEN,
 	totalShards: "auto",
 	respawn: true,
+	mode: "worker"
 })
 
 shardClient.on("shardCreate", (shard: Shard) => {
