@@ -19,7 +19,7 @@ export class UserCommand extends Command {
     public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
         await interaction.deferReply();
 
-        const shard = await this.container.client.shard?.broadcastEval((client: Client) => [client.shard?.ids, client.ws.status, client.ws.ping, client.guilds.cache.size, client.uptime])
+        const shard = await this.container.client.shard?.broadcastEval((client: Client) => [client.shard?.ids, client.ws.status, client.ws.ping, client.guilds.cache.size, client.uptime, process.memoryUsage().heapUsed / 1024 / 1024])
 
         const embed = new EmbedBuilder()
             .setTitle(`Total Shards (${this.container.client.shard?.count})`)
@@ -28,11 +28,12 @@ export class UserCommand extends Command {
             .setDescription(shard?.map((userData) =>
             (
                 `\`\`\`
-Shard   : ${userData[0]}
-Status  : ${this.getStatus(userData[1] as number)}
-Ping    : ${userData[2]}ms
-Guilds  : ${userData[3]}
-Uptime  : ${userData[4] ? prettyMilliseconds(userData[4] as number) : "Just online"}
+Shard        : ${userData[0]}
+Status       : ${this.getStatus(userData[1] as number)}
+Ping         : ${userData[2]}ms
+Guilds       : ${userData[3]}
+Uptime       : ${userData[4] ? prettyMilliseconds(userData[4] as number) : "Just online"}
+Memory Usage : ${(userData[5] as number).toFixed(2)} Mb
 \`\`\``
             )).join("\n") as string)
 

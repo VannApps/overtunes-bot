@@ -18,7 +18,7 @@ export class MusicCommand extends Command {
     }
 
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
-        let player = this.container.client.manager.getPlayer(interaction.guild?.id!);
+        const player = this.container.client.manager.getPlayer(interaction.guild?.id!);
 
         if (player?.queue.previous == null) return interaction.reply({
             embeds: [new EmbedBuilder()
@@ -32,13 +32,14 @@ export class MusicCommand extends Command {
             player.skip();
         } else {
             player.queue.add(player.queue.previous)
-            player.play();
+            player.play(undefined, { noReplace: true });
         }
 
         return interaction.reply({
-            embeds: [new EmbedBuilder()
-                .setDescription('Back to previous track')
-                .setColor(interaction.guild?.members.me?.displayHexColor!)
+            embeds: [
+                new EmbedBuilder()
+                    .setDescription('Back to previous track')
+                    .setColor(interaction.guild?.members.me?.displayHexColor!)
             ]
         })
     }

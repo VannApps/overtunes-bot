@@ -56,7 +56,7 @@ export class MusicCommand extends Command {
         switch (result.type) {
             case "PLAYLIST":
                 for (let track of result.tracks) player.queue.add(track)
-                if (!player.playing && !player.paused) player.play();
+                if (!player.playing && !player.paused) player.play(undefined, { noReplace: true });
 
                 return interaction.followUp({
                     embeds: [new EmbedBuilder()
@@ -67,7 +67,7 @@ export class MusicCommand extends Command {
 
             case "TRACK":
                 player.queue.add(result.tracks[0])
-                if (!player.playing && !player.paused) player.play();
+                if (!player.playing && !player.paused) player.play(undefined, { noReplace: true });
 
                 return interaction.followUp({
                     embeds: [new EmbedBuilder()
@@ -78,7 +78,7 @@ export class MusicCommand extends Command {
 
             default:
                 player.queue.add(result.tracks[0])
-                if (!player.playing && !player.paused) player.play();
+                if (!player.playing && !player.paused) player.play(undefined, { noReplace: true });
 
                 return interaction.followUp({
                     embeds: [new EmbedBuilder()
