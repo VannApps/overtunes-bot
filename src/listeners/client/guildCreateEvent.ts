@@ -7,6 +7,11 @@ import { ApplyOptions } from "@sapphire/decorators";
 })
 
 export class guildCreateEvent extends Listener {
-    public async run(_guild: Guild) {
+    public async run(guild: Guild) {
+        this.container.client.database.guild.create({
+            data: {
+                guildId: guild.id
+            }
+        })
     }
 }
