@@ -3,14 +3,14 @@ import { Shard, ShardingManager } from "discord.js";
 import { join } from "path";
 
 const shardClient = new ShardingManager(join(__dirname, "structures", "bot.js"), {
-	token: process.env.DISCORD_TOKEN,
-	totalShards: "auto",
-	respawn: true,
-	mode: "worker"
+    token: process.env.DISCORD_TOKEN,
+    totalShards: "auto",
+    respawn: true,
+    mode: "worker"
 })
 
 shardClient.on("shardCreate", (shard: Shard) => {
-	console.log(`🏡 Cluster spawned: ${shard.id}`);
+    console.log(`🏡 Cluster spawned: ${shard.id}`);
 })
 
 shardClient.spawn().catch((error: Error) => console.log(`❌ Something error when spawning Shard: ${error.message}`));
