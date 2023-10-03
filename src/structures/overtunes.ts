@@ -1,7 +1,7 @@
 import '@sapphire/plugin-hmr/register';
 import { Connectors } from "shoukaku";
 import { Kazagumo } from "kazagumo";
-import { SapphireClient, LogLevel } from "@sapphire/framework";
+import { SapphireClient, LogLevel, container } from "@sapphire/framework";
 import { Partials, GatewayIntentBits, ActivityType } from "discord.js";
 import { join, resolve } from "path";
 import { PrismaClient } from '@prisma/client';
@@ -46,22 +46,6 @@ class Overtunes extends SapphireClient {
                         name: "/play 🎵",
                         type: ActivityType.Listening,
                     },
-                    // {
-                    //     name: "Best quality songs | /play",
-                    //     type: ActivityType.Streaming,
-                    // },
-                    // {
-                    //     name: "Your requested music | /play",
-                    //     type: ActivityType.Watching,
-                    // },
-                    // {
-                    //     name: "🥵 Vibing to my music | /play",
-                    //     type: ActivityType.Custom,
-                    // },
-                    // {
-                    //     name: "I Won't Let You Go - BoyWithUke | /play",
-                    //     type: ActivityType.Playing,
-                    // }
                 ]
             },
             typing: false,
@@ -70,12 +54,14 @@ class Overtunes extends SapphireClient {
             caseInsensitivePrefixes: true,
             caseInsensitiveCommands: true,
             logger: {
-                level: LogLevel.Debug
+                level: process.env.NODE_ENV === "development" ? LogLevel.Debug : LogLevel.Info
             },
         });
+
+        container.client = this;
     }
 
-    public override manager = new Kazagumo({
+    public manager = new Kazagumo({
         plugins: [
             new Spotify({
                 clientId: '93f4dd8ea4d94be685591fa4c36e735c',
@@ -86,11 +72,8 @@ class Overtunes extends SapphireClient {
                 searchMarket: 'US',
             }),
         ],
-        defaultSearchEngine: "youtube",
-        send: (guildId, payload) => {
-            const guild = this.guilds.cache.get(guildId);
-            if (guild) guild.shard.send(payload);
-        },
+        defaultSearchEngine: "youtube_music",
+        send: (guildId, payload) => this.guilds.cache.get(guildId)?.shard.send(payload),
     }, new Connectors.DiscordJS(this), [
         {
             url: "89.163.150.148:2333",
@@ -100,15 +83,32 @@ class Overtunes extends SapphireClient {
         }
     ]);
 
-    public override database = new PrismaClient()
-}
+    public database = new PrismaClient()
 
-declare module "@sapphire/framework" {
-    export interface SapphireClient {
-        manager: Kazagumo,
-        database: PrismaClient
+    public guildSetting = async (guildId: string) => {
+        return this.database.guild.upsert({
+            where: {
+                guildId: guildId
+            },
+            create: {
+                guildId: guildId
+            },
+            update: {},
+            include: {
+                settings: true
+            }
+        }).then(data => {
+            return data
+        })
     }
 }
 
-export default Overtunes
+declare module "@sapphire/pieces" {
+    type SapphireClient = Overtunes;
 
+    interface Container {
+        client: SapphireClient;
+    }
+}
+
+export default Overtunes;

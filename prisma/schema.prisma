@@ -23,8 +23,8 @@ model Guild {
 model Setting {
   id String @id @default(auto()) @map("_id") @db.ObjectId
 
-  guild   Guild  @relation(fields: [guildId], references: [id])
-  guildId String @unique @db.ObjectId
+  guild   Guild  @relation(fields: [guildId], references: [guildId])
+  guildId String @unique
 
   stayInChannel    Boolean @default(false)
   DJMode           Boolean @default(false)
@@ -35,16 +35,17 @@ model Setting {
 }
 
 model User {
-  id        String    @id @default(auto()) @map("_id") @db.ObjectId
-  userId    String    @unique
-  playlists Playlist?
+  id        String     @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String     @unique
+  playlists Playlist[]
 }
 
 model Playlist {
   id String @id @default(auto()) @map("_id") @db.ObjectId
 
-  user   User   @relation(fields: [userId], references: [id])
-  userId String @unique @db.ObjectId
+  playlistId String @unique
+  user       User   @relation(fields: [userId], references: [userId])
+  userId     String @unique
 
   name  String
   songs Song[]
@@ -53,8 +54,8 @@ model Playlist {
 model Song {
   id String @id @default(auto()) @map("_id") @db.ObjectId
 
-  playlist   Playlist @relation(fields: [playlistId], references: [id])
-  playlistId String   @unique @db.ObjectId
+  playlist   Playlist @relation(fields: [playlistId], references: [playlistId])
+  playlistId String   @unique
 
   title    String
   author   String
