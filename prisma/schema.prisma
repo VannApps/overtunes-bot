@@ -30,7 +30,7 @@ model Setting {
   DJMode           Boolean @default(false)
   announceWhenPlay Boolean @default(true)
 
-  volume   Int    @default(75)
+  volume   Int    @default(750)
   language Locale @default(en)
 }
 
