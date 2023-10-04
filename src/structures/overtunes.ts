@@ -23,13 +23,6 @@ class Overtunes extends SapphireClient {
                 GatewayIntentBits.GuildMessageReactions,
                 GatewayIntentBits.GuildEmojisAndStickers
             ],
-            api: {
-                origin: "*",
-                listenOptions: {
-                    port: 3003
-                },
-                prefix: "/"
-            },
             partials: [
                 Partials.Channel,
                 Partials.Reaction,
@@ -54,7 +47,7 @@ class Overtunes extends SapphireClient {
             caseInsensitivePrefixes: true,
             caseInsensitiveCommands: true,
             logger: {
-                level: process.env.NODE_ENV === "development" ? LogLevel.Debug : LogLevel.Info
+                level: process.env.NODE_ENV !== 'production' ? LogLevel.Debug : LogLevel.Info
             },
         });
 
