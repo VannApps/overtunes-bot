@@ -46,7 +46,7 @@
     "build": "prisma generate && tsc",
     "watch": "tsc -w",
     "start": "export NODE_ENV=production && node dist/index.js",
-    "dev": "export NODE_ENV=development && run-s build start",
+    "dev": "export NODE_ENV=development && prisma generate && tsc && node dist/index.js",
     "watch:start": "tsc-watch --onSuccess \"node ./dist/index.js\"",
     "format": "prettier --write \"src/**/*.ts\""
   },
