@@ -4,12 +4,9 @@ WORKDIR /tmp/build
 
 RUN corepack enable && corepack prepare pnpm@latest
 
-COPY package*.json .
-COPY pnpm-lock.yaml .
+COPY . .
 
 RUN pnpm install --frozen-lockfile
-
-COPY . .
 
 RUN pnpm run build
 
