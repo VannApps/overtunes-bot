@@ -3,7 +3,7 @@ import type { ChatInputCommandInteraction } from 'discord.js';
 import { ApplyOptions } from "@sapphire/decorators";
 
 @ApplyOptions<PreconditionOptions>({
-    name: "DjOnly"
+    name: "DJOnly"
 })
 
 export class VoicePrecondition extends Precondition {
