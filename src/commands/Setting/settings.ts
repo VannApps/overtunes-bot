@@ -1,50 +1,48 @@
-import { Subcommand } from "@sapphire/plugin-subcommands";
-import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
+import { ApplyOptions } from "@sapphire/decorators";
+import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
+import { EmbedBuilder, PermissionFlagsBits } from "discord.js";
+
+@ApplyOptions<SubcommandOptions>({
+    name: "setting",
+    subcommands: [
+        { name: 'djonly', chatInputRun: 'chatInputDJOnly' },
+        { name: '247', chatInputRun: 'chatInput247' },
+        { name: 'volume', chatInputRun: 'chatInputVolume' },
+        { name: 'announce', chatInputRun: 'chatInputAnnounce' },
+    ]
+})
 
 export class SettingCommand extends Subcommand {
-    public constructor(context: Subcommand.Context, options: Subcommand.Options) {
-        super(context, {
-            ...options,
-            name: "setting",
-            subcommands: [
-                { name: 'djonly', chatInputRun: 'chatInputDJOnly' },
-                { name: '247', chatInputRun: 'chatInput247' },
-                { name: 'volume', chatInputRun: 'chatInputVolume' },
-                { name: 'announce', chatInputRun: 'chatInputAnnounce' },
-            ]
-        });
-    }
-
     override registerApplicationCommands(registry: Subcommand.Registry) {
         registry.registerChatInputCommand((builder) =>
             builder
                 .setName("setting")
                 .setDescription("Setting command")
-                .addSubcommand((command) => command.setName('list').setDescription('List vips'))
-                .addSubcommand((opt) => (
-                    opt
+                .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
+                .addSubcommand((command) =>
+                    command
                         .setName("djonly")
                         .setDescription("Toggle Djonly commands mode, so the bot will only allow the DJ to use the commands")
-                ))
-                .addSubcommand((opt) => (
-                    opt
+                )
+                .addSubcommand((command) =>
+                    command
                         .setName("247")
                         .setDescription("Enabled 247 mode, so the bot will not leave a channel")
-                ))
-                .addSubcommand((opt) => (
-                    opt
+                )
+                .addSubcommand((command) =>
+                    command
                         .setName("volume")
                         .setDescription("Change default volume when the bot joins a voice channel")
-                ))
-                .addSubcommand((opt) => (
-                    opt
+                )
+                .addSubcommand((command) =>
+                    command
                         .setName("announce")
                         .setDescription("Toggle wether Overtunes announce when song starts")
-                ))
+                )
         );
-    }
+    };
 
-    public async chatInputDJOnly(interaction: ChatInputCommandInteraction<"cached">) {
+    public async chatInputDJOnly(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
         await interaction.deferReply();
 
         const data = await this.container.client.guildSetting(interaction.guildId)
@@ -67,7 +65,7 @@ export class SettingCommand extends Subcommand {
         })
     }
 
-    public async chatInput247(interaction: ChatInputCommandInteraction<"cached">) {
+    public async chatInput247(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
         await interaction.deferReply();
 
         const data = await this.container.client.guildSetting(interaction.guildId)
@@ -84,13 +82,13 @@ export class SettingCommand extends Subcommand {
         await interaction.followUp({
             embeds: [
                 new EmbedBuilder()
-                    .setDescription(`**24/7** mode ${updated?.announceWhenPlay ? "enabled" : "disabled"}`)
+                    .setDescription(`**24/7** mode ${updated?.stayInChannel ? "enabled" : "disabled"}`)
                     .setColor(interaction.guild?.members.me?.displayHexColor!)
             ]
         })
     }
 
-    public async chatInputVolume(interaction: ChatInputCommandInteraction<"cached">) {
+    public async chatInputVolume(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
         const volume = interaction.options.getNumber('volume')!;
 
         if (isNaN(volume)) return interaction.reply({
@@ -115,7 +113,7 @@ export class SettingCommand extends Subcommand {
         });
     }
 
-    public async chatInputAnnounce(interaction: ChatInputCommandInteraction<"cached">) {
+    public async chatInputAnnounce(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
         await interaction.deferReply();
 
         const data = await this.container.client.guildSetting(interaction.guildId)
