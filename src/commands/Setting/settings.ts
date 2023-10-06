@@ -9,6 +9,7 @@ import { EmbedBuilder, PermissionFlagsBits } from "discord.js";
         { name: '247', chatInputRun: 'chatInput247' },
         { name: 'volume', chatInputRun: 'chatInputVolume' },
         { name: 'announce', chatInputRun: 'chatInputAnnounce' },
+        { name: 'list', chatInputRun: 'chatInputList' },
     ]
 })
 
@@ -33,11 +34,24 @@ export class SettingCommand extends Subcommand {
                     command
                         .setName("volume")
                         .setDescription("Change default volume when the bot joins a voice channel")
+                        .addNumberOption((opt) => (
+                            opt
+                                .setName("volume")
+                                .setDescription("Volume number")
+                                .setRequired(true)
+                                .setMaxValue(300)
+                                .setMinValue(0)
+                        ))
                 )
                 .addSubcommand((command) =>
                     command
                         .setName("announce")
                         .setDescription("Toggle wether Overtunes announce when song starts")
+                )
+                .addSubcommand((command) =>
+                    command
+                        .setName("list")
+                        .setDescription("See all available settings")
                 )
         );
     };
@@ -131,6 +145,29 @@ export class SettingCommand extends Subcommand {
             embeds: [
                 new EmbedBuilder()
                     .setDescription(`**Tracks Announcement** is now ${updated?.announceWhenPlay ? "enabled" : "disabled"}`)
+                    .setColor(interaction.guild?.members.me?.displayHexColor!)
+            ]
+        })
+    }
+
+    public async chatInputList(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply();
+
+        const data = await this.container.client.guildSetting(interaction.guildId)
+
+        await interaction.followUp({
+            embeds: [
+                new EmbedBuilder()
+                    .setTitle(`${interaction.guild.name}'s Settings`)
+                    .setDescription(`
+\`\`\`ansi\n
+\x1b[1;34mDJ Mode \x1b[0m                : \x1b[1;37m${data.DJMode ? "✅" : "❌"}\x1b[0m
+\x1b[1;34mAnnounce When Playing \x1b[0m  : \x1b[1;37m${data.announceWhenPlay ? "✅" : "❌"}\x1b[0m
+\x1b[1;34mBot Stay In Channel \x1b[0m    : \x1b[1;37m${data.stayInChannel ? "✅" : "❌"}\x1b[0m
+\x1b[1;34mPlayer Default Volume \x1b[0m  : \x1b[1;37m${data.volume}%\x1b[0m
+\x1b[1;34mBot Language \x1b[0m           : \x1b[1;37m${data.language}\x1b[0m
+\`\`\`
+                    `)
                     .setColor(interaction.guild?.members.me?.displayHexColor!)
             ]
         })
