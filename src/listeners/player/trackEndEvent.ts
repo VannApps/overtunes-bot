@@ -14,7 +14,7 @@ export class trackEvent extends Listener {
             player.data.get(playerData.lastMessage).delete();
         }
 
-        if (player.data.get(playerData.autoPlay) === true) {
+        if (player.data.get(playerData.autoPlay)) {
             const requester = player.data.get(playerData.autoPlayRequester)
             const search = `https://www.youtube.com/watch?v=${player.data.get(playerData.autoPlayIdentifier)}&list=RD${player.data.get(playerData.autoPlayIdentifier)}`;
             let res = await player.search(search, {
