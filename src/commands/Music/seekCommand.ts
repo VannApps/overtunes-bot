@@ -7,7 +7,7 @@ import { toColonNotation, toMilliseconds } from "../../lib/convertTime";
     name: "seek",
     description: "Seek to a specific time in the current song",
     requiredClientPermissions: ["Connect", "Speak", "RequestToSpeak", "Speak"],
-    preconditions: ["SameVoice", "InVoice", "HavePlayer", "HaveQueue"],
+    preconditions: ["SameVoice", "InVoice", "HavePlayer", "HaveQueue", "DJOnly"],
 })
 
 export class MusicCommand extends Command {

@@ -31,11 +31,12 @@ export class MusicCommand extends Command {
         const argument = interaction.options.getString('song')!;
 
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!);
+        const volume = (await this.container.client.guildSetting(interaction.guild.id)).volume
 
         if (!player) {
             player = await this.container.client.manager.createPlayer({
                 guildId: interaction.guildId as string,
-                volume: 75,
+                volume: volume,
                 textId: interaction.channelId,
                 voiceId: interaction.member?.voice.channelId as string,
                 shardId: interaction.guild.shardId

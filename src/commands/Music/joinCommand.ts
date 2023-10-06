@@ -18,9 +18,13 @@ export class MusicCommand extends Command {
     }
 
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply();
+
+        const volume = (await this.container.client.guildSetting(interaction.guild.id)).volume
+
         await this.container.client.manager.createPlayer({
             guildId: interaction.guildId as string,
-            volume: 75,
+            volume: volume,
             textId: interaction.channelId,
             voiceId: interaction.member.voice.channelId as string,
             shardId: interaction.guild.shardId

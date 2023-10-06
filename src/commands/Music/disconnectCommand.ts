@@ -6,7 +6,7 @@ import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
     name: "disconnect",
     description: 'Disconnect me from voice channel',
     requiredClientPermissions: ["Connect", "Speak", "RequestToSpeak", "Speak"],
-    preconditions: ["SameVoice", "InVoice", "HavePlayer"],
+    preconditions: ["SameVoice", "InVoice", "HavePlayer", "DJOnly"],
 })
 
 export class MusicCommand extends Command {

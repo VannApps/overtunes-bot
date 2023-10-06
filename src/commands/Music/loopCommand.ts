@@ -6,7 +6,7 @@ import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
     name: "loop",
     description: 'Loop current song or queue',
     requiredClientPermissions: ["Connect", "Speak", "RequestToSpeak", "Speak"],
-    preconditions: ["SameVoice", "InVoice", "HavePlayer", "HaveQueue"],
+    preconditions: ["SameVoice", "InVoice", "HavePlayer", "HaveQueue", "DJOnly"],
 })
 
 export class MusicCommand extends Command {
