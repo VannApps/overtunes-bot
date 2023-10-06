@@ -15,15 +15,7 @@ enum Locale {
 }
 
 model Guild {
-  id       String   @id @default(auto()) @map("_id") @db.ObjectId
-  guildId  String   @unique
-  settings Setting?
-}
-
-model Setting {
-  id String @id @default(auto()) @map("_id") @db.ObjectId
-
-  guild   Guild  @relation(fields: [guildId], references: [guildId])
+  id      String @id @default(auto()) @map("_id") @db.ObjectId
   guildId String @unique
 
   stayInChannel    Boolean @default(false)
@@ -43,9 +35,8 @@ model User {
 model Playlist {
   id String @id @default(auto()) @map("_id") @db.ObjectId
 
-  playlistId String @unique
-  user       User   @relation(fields: [userId], references: [userId])
-  userId     String @unique
+  user   User   @relation(fields: [userId], references: [id])
+  userId String @unique @db.ObjectId
 
   name  String
   songs Song[]
@@ -54,8 +45,8 @@ model Playlist {
 model Song {
   id String @id @default(auto()) @map("_id") @db.ObjectId
 
-  playlist   Playlist @relation(fields: [playlistId], references: [playlistId])
-  playlistId String   @unique
+  playlist   Playlist @relation(fields: [playlistId], references: [id])
+  playlistId String   @unique @db.ObjectId
 
   title    String
   author   String
