@@ -20,6 +20,10 @@ export class trackEvent extends Listener {
             })
         }
 
+        const sendMessage = (await this.container.client.guildSetting(player.guildId)).announceWhenPlay
+
+        if (!sendMessage) return;
+
         textChannel.send({
             embeds: [
                 new EmbedBuilder()
