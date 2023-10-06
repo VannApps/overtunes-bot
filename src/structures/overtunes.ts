@@ -84,12 +84,9 @@ class Overtunes extends SapphireClient {
                 guildId: guildId
             },
             create: {
-                guildId: guildId
+                guildId: guildId,
             },
             update: {},
-            include: {
-                settings: true
-            }
         }).then(data => {
             return data
         })
