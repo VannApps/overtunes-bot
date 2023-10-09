@@ -2,6 +2,7 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
 import { KazagumoPlayer } from "kazagumo";
 import { playerData } from "../../types/playerData";
+import { EmbedBuilder, TextBasedChannel } from "discord.js";
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager,
@@ -13,5 +14,30 @@ export class trackEvent extends Listener {
         if (player.data.get(playerData.lastMessage)) {
             player.data.get(playerData.lastMessage).delete();
         }
+
+        this.container.client.playerCache.set(player)
+
+        if (player.data.get("timeout")) clearTimeout(player.data.get("timeout"));
+
+        const stayInChannel = (await this.container.client.guildSetting(player.guildId)).stayInChannel
+
+        if (stayInChannel) return;
+
+        player.data.set("timeout", setTimeout(() => {
+            if (!player.queue.current) {
+                const channel = this.container.client.channels.cache.get(player.textId) as TextBasedChannel;
+
+                channel.send({
+                    embeds: [new EmbedBuilder()
+                        .setDescription('I left the voice channel because I was inactive for too long.If you are satisfied with our service, please vote for us by [clicking here](https://top.gg/bot/873101608467185684/vote/)')
+                        .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
+                    ],
+                })
+                clearTimeout(player.data.get("timeout"))
+                player.destroy()
+            } else {
+                if (player.data.get("timeout")) clearTimeout(player.data.get("timeout"));
+            }
+        }, 10000))
     }
 }
