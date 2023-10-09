@@ -1,6 +1,6 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Command, CommandOptions } from "@sapphire/framework";
-import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
+import { ChatInputCommandInteraction, EmbedBuilder, userMention } from "discord.js";
 import { toColonNotation } from "../../lib/convertTime";
 import { progressBar } from "../../lib/progressBar";
 import { formatTitle } from "../../lib/formatTitle";
@@ -33,7 +33,7 @@ export class MusicCommand extends Command {
             embeds: [new EmbedBuilder()
                 .setTitle('Current song')
                 .setColor(interaction.guild?.members.me?.displayHexColor!)
-                .setDescription(`${formatTitle(player?.queue?.current?.title!)} [${player?.queue?.current?.requester}]`)
+                .setDescription(`${formatTitle(player?.queue?.current?.title!)} [${userMention(player?.queue?.current?.requester as string)}]`)
                 .setFooter({ text: `${toColonNotation(current)} ${progressBar(bar, current, total, slider, size)[0]} ${player?.queue?.current?.isStream ? 'LIVE' : toColonNotation(total ?? 1000)}` })
             ]
         })

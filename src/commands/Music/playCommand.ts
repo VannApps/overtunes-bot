@@ -46,7 +46,7 @@ export class MusicCommand extends Command {
             player.pause(false)
         }
 
-        let result = await player.search(argument, { requester: interaction.user, engine: "spotify" })
+        let result = await player.search(argument, { requester: interaction.user.id, engine: "spotify" })
         if (!result.tracks.length) return interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription("No results matching the query found.")

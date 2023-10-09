@@ -47,7 +47,7 @@ export class MusicCommand extends Command {
             player.pause(false)
         }
 
-        let result = await player.search(argument, { requester: interaction.user, engine: "spotify" })
+        let result = await player.search(argument, { requester: interaction.user.id, engine: "spotify" })
 
         if (!result.tracks.length) return interaction.followUp({
             embeds: [new EmbedBuilder()
@@ -78,7 +78,7 @@ export class MusicCommand extends Command {
             if (i.isStringSelectMenu()) {
                 await i.deferUpdate();
                 let uriFromCollector = i.values[0];
-                let trackForPlay = await player?.search(uriFromCollector, { requester: interaction.user })
+                let trackForPlay = await player?.search(uriFromCollector, { requester: interaction.user.id })
 
                 player?.queue?.add(trackForPlay?.tracks[0]!);
                 if (!player?.playing && !player?.paused) player?.play();

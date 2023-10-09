@@ -24,13 +24,13 @@ export class MusicCommand extends Command {
         const autoplay = player?.data.get(playerData.autoPlay)
         if (!autoplay) {
             player?.data.set(playerData.autoPlay, true);
-            player?.data.set(playerData.autoPlayRequester, interaction.user);
+            player?.data.set(playerData.autoPlayRequester, interaction.user.id);
             player?.data.set(playerData.autoPlayIdentifier, player?.queue.current?.identifier)
 
             const identifier = player?.queue.current?.identifier;
             const search = `https://www.youtube.com/watch?v=${identifier}&list=RD${identifier}`;
             let res = await player?.search(search, {
-                requester: interaction.user
+                requester: interaction.user.id
             });
 
             player?.queue.add(res?.tracks[2]!);
