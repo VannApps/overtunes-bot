@@ -1,11 +1,19 @@
 import '@sapphire/plugin-hmr/register';
-import { Connectors } from "shoukaku";
-import { Kazagumo } from "kazagumo";
+import { Connectors, Track } from "shoukaku";
+import { Kazagumo, KazagumoPlayer, KazagumoTrack } from "kazagumo";
 import { SapphireClient, LogLevel, container } from "@sapphire/framework";
 import { Partials, GatewayIntentBits, ActivityType } from "discord.js";
 import { join, resolve } from "path";
 import { PrismaClient } from '@prisma/client';
 import Spotify from 'kazagumo-spotify';
+import { Redis } from 'ioredis';
+import { playerCache } from '../types/playerCache';
+
+declare module 'shoukaku' {
+    interface Track {
+        requester: any;
+    }
+}
 
 class Overtunes extends SapphireClient {
     public constructor() {
@@ -77,6 +85,65 @@ class Overtunes extends SapphireClient {
     ]);
 
     public database = new PrismaClient()
+
+    private playerCacheRedis = new Redis("redis://default:sw0BquZfvicQl3GrQ52vS5vaWhhvY4g6@redis-14130.c55.eu-central-1-1.ec2.cloud.redislabs.com:14130")
+
+    public playerCache = {
+        set: async (player: KazagumoPlayer): Promise<KazagumoPlayer> => {
+            const data: playerCache = {
+                guildId: player.guildId,
+                voiceId: player.voiceId as string,
+                textId: player.textId,
+                queue: player.queue.length ? player.queue.map(track => (this.convertKazagumoTrackToTrack(track))) : null,
+                data: player.data,
+                filters: player.filters,
+                current: player.queue.current ? this.convertKazagumoTrackToTrack(player.queue.current!) : null,
+                previous: player.queue.previous ? this.convertKazagumoTrackToTrack(player.queue.previous!) : null,
+                currentLength: player.queue.current?.length
+            }
+
+            await this.playerCacheRedis.set(`player:${player.guildId}`, JSON.stringify(data))
+
+            return player
+        },
+        get: async (guildId: string): Promise<playerCache> => {
+            const data = await this.playerCacheRedis.get(`player:${guildId}`) as string
+
+            const parsedData: playerCache = JSON.parse(data)
+
+            return parsedData
+        },
+        getAll: async (): Promise<string[]> => {
+            const data = (await this.playerCacheRedis.keys("*")).filter(res => res.includes("player:"))
+
+            return data.map(val => (val.replace("player:", "")))
+        },
+        del: async (guildId: string): Promise<void> => {
+            await this.playerCacheRedis.del(`player:${guildId}`)
+
+            return;
+        }
+    }
+
+    private convertKazagumoTrackToTrack(track: KazagumoTrack | Track): Track {
+        if ((track as Track).info) return track as Track;
+        track = track as KazagumoTrack;
+        return {
+            track: track.track,
+            info: {
+                isSeekable: track.isSeekable,
+                isStream: track.isStream,
+                title: track.title,
+                uri: track.uri,
+                identifier: track.identifier,
+                sourceName: track.sourceName,
+                author: track.author ?? '',
+                length: track.length ?? 0,
+                position: track.position ?? 0,
+            },
+            requester: track.requester
+        };
+    }
 
     public guildSetting = async (guildId: string) => {
         return this.database.guild.upsert({
