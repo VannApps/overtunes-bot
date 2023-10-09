@@ -1,6 +1,6 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
-import { ChannelType, EmbedBuilder, TextBasedChannel } from "discord.js";
+import { ChannelType, EmbedBuilder, TextBasedChannel, userMention } from "discord.js";
 import { KazagumoPlayer, KazagumoTrack } from "kazagumo";
 import { playerData } from "../../types/playerData";
 import { formatTitle } from "../../lib/formatTitle";
@@ -29,7 +29,7 @@ export class trackEvent extends Listener {
                 new EmbedBuilder()
                     .setTitle(`${track.isStream ? "[LIVE]" : ""} Now playing`)
                     .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
-                    .setDescription(`${formatTitle(track.title)} [${track.requester}]`)
+                    .setDescription(`${formatTitle(track.title)} [${userMention(track.requester as string)}]`)
                     .setTimestamp()
             ]
         }).then(x => player.data.set(playerData.lastMessage, x));
