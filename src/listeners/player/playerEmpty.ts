@@ -38,6 +38,6 @@ export class trackEvent extends Listener {
             } else {
                 if (player.data.get("timeout")) clearTimeout(player.data.get("timeout"));
             }
-        }, 10000))
+        }, 600000))
     }
 }
