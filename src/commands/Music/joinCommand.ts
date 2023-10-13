@@ -30,7 +30,7 @@ export class MusicCommand extends Command {
             shardId: interaction.guild.shardId
         })
 
-        interaction.reply({
+        interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription('Connected to voice channel')
                 .setColor(interaction.guild?.members.me?.displayHexColor!)
