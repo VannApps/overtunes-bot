@@ -17,9 +17,13 @@ export class lavalinkEvent extends Listener {
             const playerData = await this.container.client.playerCache.get(guildId)
 
             if (this.container.client.guilds.cache.get(playerData.guildId)) {
-                const player = await this.container.client.manager.createPlayer(playerData)
-
-                console.log(playerData);
+                const player = await this.container.client.manager.createPlayer({
+                    guildId: playerData.guildId,
+                    textId: playerData.textId,
+                    voiceId: playerData.voiceId,
+                    shardId: this.container.client.shard?.ids[0],
+                    volume: (await this.container.client.guildSetting(playerData.guildId)).volume,
+                })
 
                 if (playerData.current) {
                     player.queue.add(new KazagumoTrack(playerData.current, playerData.current.requester))
