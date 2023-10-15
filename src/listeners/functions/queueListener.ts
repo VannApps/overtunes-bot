@@ -6,6 +6,7 @@ import { playerQueueButtonId } from "../../types/playerQueue";
 import { toColonNotation } from "../../lib/convertTime";
 import { ApplyOptions } from "@sapphire/decorators";
 import createQueueButton from "../../lib/queueButtons";
+import { commandType } from "../../types/commandType";
 
 @ApplyOptions<ListenerOptions>({
     event: "interactionCreate"
@@ -14,10 +15,11 @@ import createQueueButton from "../../lib/queueButtons";
 export class queueListener extends Listener {
     public async run(interaction: Interaction) {
         if (interaction.isButton() && isJson(interaction.customId)) {
-            await interaction.deferUpdate();
-
-            const { type, page } = JSON.parse(interaction.customId) as { type: string; page: number }
+            const { command, type, page } = JSON.parse(interaction.customId) as { command: commandType, type: playerQueueButtonId; page: number }
             let currentPage = page
+
+            if (command !== commandType.queue) return;
+            await interaction.deferUpdate();
 
             const player = this.container.client.manager.getPlayer(interaction.guild?.id!);
             if (!player || !player.queue.current) {
