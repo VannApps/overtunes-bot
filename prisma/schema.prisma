@@ -48,7 +48,17 @@ model Song {
   playlist   Playlist @relation(fields: [playlistId], references: [id])
   playlistId String   @unique @db.ObjectId
 
-  title    String
-  author   String
-  duration Int
+  track String?
+  info  SongInfo
+}
+
+type SongInfo {
+  isSeekable Boolean
+  isStream   Boolean
+  title      String
+  uri        String
+  identifier String
+  sourceName String
+  author     String?
+  length     Int
 }
