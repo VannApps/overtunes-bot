@@ -22,13 +22,10 @@ export class MusicCommand extends Command {
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
         await interaction.deferReply();
         const player = this.container.client.manager.getPlayer(interaction.guild?.id!);
-        let currentPage = 0
 
-        const row = createQueueButton(currentPage)
+        const row = createQueueButton(0)
 
-        let emb;
-
-        if (player) emb = generateQueueEmbed(player?.queue)[currentPage];
+        let emb = generateQueueEmbed(player?.queue!)[0];
 
         return interaction.editReply({
             content: `${(player?.queue.current && player) ? `**Current Song:** ${generateMessageContent(player)}` : ""}\`\`\`ansi\n${player ? `${player?.queue.length ? `${emb}` : "\x1b[1;31mThis queue is empty\x1b[0m"}` : "\x1b[1;31mThis queue is empty\x1b[0m"}\`\`\``,
