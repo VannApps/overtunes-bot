@@ -125,7 +125,7 @@ class Overtunes extends SapphireClient {
         }
     }
 
-    private convertKazagumoTrackToTrack(track: KazagumoTrack | Track): Track {
+    public convertKazagumoTrackToTrack(track: KazagumoTrack | Track): Track {
         if ((track as Track).info) return track as Track;
         track = track as KazagumoTrack;
         return {
