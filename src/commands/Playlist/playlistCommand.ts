@@ -207,9 +207,18 @@ export class PlaylistCommand extends Subcommand {
             ]
         })
 
+        await this.container.client.database.song.deleteMany({
+            where: {
+                playlistId: playlist.id
+            }
+        })
+
         return this.container.client.database.playlist.delete({
             where: {
                 id: playlist?.id
+            },
+            include: {
+                songs: true
             }
         }).then(deletedPlaylist => {
             return interaction.followUp({
