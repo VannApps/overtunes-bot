@@ -154,8 +154,19 @@ class Overtunes extends SapphireClient {
                 guildId: guildId,
             },
             update: {},
-        }).then(data => {
-            return data
+        }).then(async (data) => {
+            if (data.volume > 300) {
+                await this.database.guild.update({
+                    where: {
+                        guildId: guildId
+                    },
+                    data: {
+                        volume: 75
+                    }
+                })
+            }
+
+            return { ...data, volume: data.volume === 750 ? 75 : data.volume }
         })
     }
 }
