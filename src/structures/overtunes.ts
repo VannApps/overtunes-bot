@@ -166,7 +166,7 @@ class Overtunes extends SapphireClient {
                 })
             }
 
-            return { ...data, volume: data.volume === 750 ? 75 : data.volume }
+            return { ...data, volume: data.volume > 300 ? 75 : data.volume }
         })
     }
 }
