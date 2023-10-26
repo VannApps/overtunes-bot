@@ -23,6 +23,6 @@ export class UserCommand extends Command {
         const row = new ActionRowBuilder<ButtonBuilder>()
             .addComponents(support)
 
-        await interaction.reply({ content: `Click here to vote our bot, with this link you can unlock all features in all Overtunes`, components: [row] });
+        await interaction.reply({ content: `Click here to vote our bot, with this link you can unlock all features in all ${this.container.client.user?.username}`, components: [row] });
     }
 }
