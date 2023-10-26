@@ -9,7 +9,7 @@ import { toColonNotation } from "../../lib/convertTime";
     name: "playlist",
     subcommands: [
         { name: 'list', chatInputRun: 'chatInputList' },
-        { name: 'create', chatInputRun: 'chatInputCreate' },
+        { name: 'create', chatInputRun: 'chatInputCreate', preconditions: ["PremCommand"] },
         { name: 'delete', chatInputRun: 'chatInputDelete' },
         { name: 'rename', chatInputRun: 'chatInputRename' },
         { name: 'view', chatInputRun: 'chatInputView' },
