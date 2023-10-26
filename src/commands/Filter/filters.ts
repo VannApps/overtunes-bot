@@ -7,7 +7,7 @@ import { playerFiters } from "../../types/playerFIlters";
 @ApplyOptions<SubcommandOptions>({
     name: "filter",
     requiredClientPermissions: ["Connect", "Speak", "RequestToSpeak", "Speak"],
-    preconditions: ["SameVoice", "InVoice", "HavePlayer", "DJOnly"],
+    preconditions: ["SameVoice", "InVoice", "HavePlayer", "DJOnly", "PremCommand"],
     subcommands: [
         { name: 'karaoke', chatInputRun: 'chatInputKaraoke' },
         { name: 'nightcore', chatInputRun: 'chatInputNightcore' },
