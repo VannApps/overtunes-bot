@@ -1,3 +1,4 @@
+require('dotenv').config()
 import '@sapphire/plugin-hmr/register';
 import { Connectors, Track } from "shoukaku";
 import { Kazagumo, KazagumoPlayer, KazagumoTrack } from "kazagumo";
@@ -86,7 +87,7 @@ class Overtunes extends SapphireClient {
 
     public database = new PrismaClient()
 
-    private playerCacheRedis = new Redis("redis://default:f8rxdsF1oTTQs35hQIP47NbOCviQ1f54@redis-17576.c55.eu-central-1-1.ec2.cloud.redislabs.com:17576")
+    private playerCacheRedis = new Redis(process.env.REDIS_URL as string)
 
     public playerCache = {
         set: async (player: KazagumoPlayer): Promise<KazagumoPlayer> => {
