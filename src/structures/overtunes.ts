@@ -86,7 +86,7 @@ class Overtunes extends SapphireClient {
 
     public database = new PrismaClient()
 
-    private playerCacheRedis = new Redis("redis://default:sw0BquZfvicQl3GrQ52vS5vaWhhvY4g6@redis-14130.c55.eu-central-1-1.ec2.cloud.redislabs.com:14130")
+    private playerCacheRedis = new Redis("redis://default:f8rxdsF1oTTQs35hQIP47NbOCviQ1f54@redis-17576.c55.eu-central-1-1.ec2.cloud.redislabs.com:17576")
 
     public playerCache = {
         set: async (player: KazagumoPlayer): Promise<KazagumoPlayer> => {
