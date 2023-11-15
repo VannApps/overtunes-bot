@@ -78,8 +78,8 @@ class Overtunes extends SapphireClient {
         send: (guildId, payload) => this.guilds.cache.get(guildId)?.shard.send(payload),
     }, new Connectors.DiscordJS(this), [
         {
-            url: "89.163.150.148:2333",
-            auth: "overtunesPrivateLavalink",
+            url: "n1.ll.darrennathanael.com:2269",
+            auth: "glasshost1984",
             name: "main",
             secure: false
         }
