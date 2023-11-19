@@ -2,6 +2,7 @@ import { ApplyOptions } from '@sapphire/decorators';
 import { Command, CommandOptions } from '@sapphire/framework';
 import { EmbedBuilder } from 'discord.js';
 import prettyMilliseconds from '../../lib/prettyMillisecond';
+const config = require("../../../config.json");
 
 @ApplyOptions<CommandOptions>({
     name: "stats",
@@ -22,10 +23,10 @@ export class UserCommand extends Command {
         const memUsage = await this.container.client.shard?.broadcastEval(() => process.memoryUsage().heapUsed / 1024 / 1024) ?? [process.memoryUsage().heapUsed / 1024 / 1024];
 
         let embed = new EmbedBuilder()
-            .setAuthor({ name: this.container.client.user?.username as string, iconURL: undefined, url: "https://top.gg/bot/873101608467185684/invite" })
+            .setAuthor({ name: this.container.client.user?.username as string, iconURL: undefined, url: config["invite_link"] })
             .setColor(interaction.guild?.members.me?.displayHexColor!)
             .setTimestamp(this.container.client.readyTimestamp)
-            .setFooter({ text: "Last update" })
+            .setFooter({ text: `${this.container.client.user?.displayName} last updated on` })
             .setDescription(`\`\`\`fix\n
 Uptime          : ${prettyMilliseconds(this.container.client.uptime!)}
 Total Members   : ${this.container.client.guilds.cache.reduce((a, g) => a + g.memberCount, 0)} Members

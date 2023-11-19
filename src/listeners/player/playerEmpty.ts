@@ -3,6 +3,7 @@ import { Listener, ListenerOptions, container } from "@sapphire/framework";
 import { KazagumoPlayer } from "kazagumo";
 import { playerData } from "../../types/playerData";
 import { EmbedBuilder, TextBasedChannel } from "discord.js";
+const config = require("../../../config.json");
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager,
@@ -29,7 +30,7 @@ export class trackEvent extends Listener {
 
                 channel.send({
                     embeds: [new EmbedBuilder()
-                        .setDescription('I left the voice channel because I was inactive for too long.If you are satisfied with our service, please vote for us by [clicking here](https://top.gg/bot/873101608467185684/vote/)')
+                        .setDescription(`I left the voice channel because I was inactive for too long.If you are satisfied with our service, please vote for us by [clicking here](${config["vote_link"]})`)
                         .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
                     ],
                 })
