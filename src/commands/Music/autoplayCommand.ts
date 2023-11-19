@@ -19,15 +19,24 @@ export class MusicCommand extends Command {
     }
 
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!);
 
         const autoplay = player?.data.get(playerData.autoPlay)
         if (!autoplay) {
+            const identifier = player?.queue.current?.realUri?.match(/(?<=v=)[^&]+/) ? player?.queue.current?.realUri?.match(/(?<=v=)[^&]+/)![0] : null
+
+            if (!identifier) return interaction.followUp({
+                embeds: [new EmbedBuilder()
+                    .setDescription(`Current track doesnt has any autoplay`)
+                    .setColor(interaction.guild?.members.me?.displayHexColor!)
+                ],
+            })
+
             player?.data.set(playerData.autoPlay, true);
             player?.data.set(playerData.autoPlayRequester, interaction.user.id);
-            player?.data.set(playerData.autoPlayIdentifier, player?.queue.current?.identifier)
+            player?.data.set(playerData.autoPlayIdentifier, identifier)
 
-            const identifier = player?.queue.current?.identifier;
             const search = `https://www.youtube.com/watch?v=${identifier}&list=RD${identifier}`;
             let res = await player?.search(search, {
                 requester: interaction.user.id
@@ -35,7 +44,7 @@ export class MusicCommand extends Command {
 
             player?.queue.add(res?.tracks[2]!);
 
-            return interaction.reply({
+            return interaction.followUp({
                 embeds: [new EmbedBuilder()
                     .setDescription('Autoplay is now **Enabled**')
                     .setColor(interaction.guild?.members.me?.displayHexColor!)
@@ -44,7 +53,7 @@ export class MusicCommand extends Command {
         } else {
             player?.data.set(playerData.autoPlay, false);
 
-            return interaction.reply({
+            return interaction.followUp({
                 embeds: [new EmbedBuilder()
                     .setDescription('Autoplay is now **Disabled**')
                     .setColor(interaction.guild?.members.me?.displayHexColor!)
