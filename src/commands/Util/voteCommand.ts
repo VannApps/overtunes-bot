@@ -1,6 +1,6 @@
 import { ApplyOptions } from '@sapphire/decorators';
 import { Command } from '@sapphire/framework';
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
+const config = require("../../../config.json");
 
 @ApplyOptions<Command.Options>({
     name: "vote",
@@ -15,14 +15,6 @@ export class UserCommand extends Command {
     }
 
     public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
-        let support = new ButtonBuilder()
-            .setStyle(ButtonStyle.Link)
-            .setLabel('Vote')
-            .setURL('https://top.gg/bot/873101608467185684/vote/')
-
-        const row = new ActionRowBuilder<ButtonBuilder>()
-            .addComponents(support)
-
-        await interaction.reply({ content: `Click here to vote our bot, with this link you can unlock all features in all ${this.container.client.user?.username}`, components: [row] });
+        await interaction.reply({ content: `**Click here to vote our bot, with this link you can unlock all features in ${this.container.client.user?.username}** [⠀](${config["vote_link"]} 'Overtunes vote')` });
     }
 }
