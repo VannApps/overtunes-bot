@@ -27,10 +27,11 @@ export class MusicCommand extends Command {
     }
 
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         const volume = interaction.options.getNumber('volume')!;
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!);
 
-        if (isNaN(volume)) return interaction.reply({
+        if (isNaN(volume)) return interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription("Volume must be a **Number**")
                 .setColor("Red")]
@@ -38,7 +39,7 @@ export class MusicCommand extends Command {
 
         player?.setVolume(volume)
 
-        return interaction.reply({
+        return interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription(`Volume set to: **${volume}%**`)
                 .setColor(interaction.guild?.members.me?.displayHexColor!)]

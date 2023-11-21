@@ -18,9 +18,10 @@ export class MusicCommand extends Command {
     }
 
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         const player = this.container.client.manager.getPlayer(interaction.guild?.id!);
 
-        if (player?.queue.previous == null) return interaction.reply({
+        if (player?.queue.previous == null) return interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription('I do not found **Previous tracks**')
                 .setColor('Red')
@@ -35,7 +36,7 @@ export class MusicCommand extends Command {
             player.play(undefined, { noReplace: true });
         }
 
-        return interaction.reply({
+        return interaction.followUp({
             embeds: [
                 new EmbedBuilder()
                     .setDescription('Back to previous track')

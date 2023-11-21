@@ -39,12 +39,13 @@ export class MusicCommand extends Command {
     }
 
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!);
         const mode = interaction.options.getString('mode') as "queue" || "track" || "none"
 
         player?.setLoop(mode)
 
-        interaction.reply({
+        interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription(`Looping current ${player?.loop}`)
                 .setColor(interaction.guild?.members.me?.displayHexColor!)

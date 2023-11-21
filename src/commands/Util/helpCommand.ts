@@ -16,6 +16,7 @@ export class UserCommand extends Command {
     }
 
     public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
+        await interaction.deferReply()
         const playCommandId = this.container.client.application?.commands.cache.find(cmd => cmd.name === "play")?.id
 
         let embed = new EmbedBuilder()
@@ -37,7 +38,7 @@ export class UserCommand extends Command {
                 }
             ])
 
-        return interaction.reply({
+        return interaction.followUp({
             embeds: [embed],
             components: [new ActionRowBuilder<ButtonBuilder>()
                 .addComponents(

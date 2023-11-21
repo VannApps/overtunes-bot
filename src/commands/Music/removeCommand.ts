@@ -25,18 +25,19 @@ export class MusicCommand extends Command {
     }
 
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         const position = interaction.options.getNumber('number')!;
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!);
 
         if (!position || isNaN(position) || position < 0) {
-            return interaction.reply({
+            return interaction.followUp({
                 embeds: [new EmbedBuilder()
                     .setDescription('Please give a valid number')
                     .setColor('Red')]
             })
         }
 
-        if (position > player?.queue?.size!) return interaction.reply({
+        if (position > player?.queue?.size!) return interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setColor("Red")
                 .setDescription(`No tracks at number ${position}, Total tracks in this guild: **${player?.queue?.size}**`)]
@@ -44,7 +45,7 @@ export class MusicCommand extends Command {
 
         player?.queue.remove(position - 1)
 
-        return interaction.reply({
+        return interaction.followUp({
             embeds: [
                 new EmbedBuilder()
                     .setDescription(`Removed track at position **${position}**`)

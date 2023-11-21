@@ -103,9 +103,10 @@ export class SettingCommand extends Subcommand {
     }
 
     public async chatInputVolume(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         const volume = interaction.options.getNumber('volume')!;
 
-        if (isNaN(volume)) return interaction.reply({
+        if (isNaN(volume)) return interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription("Volume must be a **Number**")
                 .setColor("Red")]
@@ -120,7 +121,7 @@ export class SettingCommand extends Subcommand {
             }
         })
 
-        return interaction.reply({
+        return interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription(`Default player volume set to: **${volume}%**`)
                 .setColor(interaction.guild?.members.me?.displayHexColor!)]

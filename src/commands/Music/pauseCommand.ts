@@ -18,11 +18,12 @@ export class MusicCommand extends Command {
     }
 
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!);
 
         player?.pause(!player.paused)
 
-        interaction.reply({
+        interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription(`Player ${player?.paused ? "paused" : "playing"}`)
                 .setColor(interaction.guild?.members.me?.displayHexColor!)

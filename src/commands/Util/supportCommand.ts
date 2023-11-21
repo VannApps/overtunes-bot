@@ -16,6 +16,7 @@ export class UserCommand extends Command {
     }
 
     public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
-        await interaction.reply({ content: `**Click here to join support server** [⠀](${config["support_server_link"]} 'Overtunes lounge')` });
+        await interaction.deferReply()
+        await interaction.followUp({ content: `**Click here to join support server** [⠀](${config["support_server_link"]} 'Overtunes lounge')` });
     }
 }

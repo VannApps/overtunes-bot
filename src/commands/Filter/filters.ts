@@ -64,6 +64,7 @@ export class FilterCommand extends Subcommand {
     }
 
     public async chatInputKaraoke(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         let player = this.container.client.manager.getPlayer(interaction.guild?.id)
 
         if (!player?.data.get(playerFiters.karaoke)) {
@@ -74,7 +75,7 @@ export class FilterCommand extends Subcommand {
 
         player?.data.set(playerFiters.karaoke, !player?.data.get(playerFiters.karaoke))
 
-        interaction.reply({
+        interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription(`Karaoke mode ${player?.data.get(playerFiters.karaoke) ? "enabled" : "disabled"}`)
                 .setColor(interaction.guild?.members.me?.displayHexColor!)
@@ -83,6 +84,7 @@ export class FilterCommand extends Subcommand {
     }
 
     public async chatInputNightcore(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!)
 
         if (!player?.data.get(playerFiters.nightcore)) {
@@ -93,7 +95,7 @@ export class FilterCommand extends Subcommand {
 
         player?.data.set(playerFiters.nightcore, !player?.data.get(playerFiters.nightcore))
 
-        interaction.reply({
+        interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription(`Nightcore mode ${player?.data.get(playerFiters.nightcore) ? "enabled" : "disabled"}`)
                 .setColor(interaction.guild?.members.me?.displayHexColor!)
@@ -102,6 +104,7 @@ export class FilterCommand extends Subcommand {
     }
 
     public async chatInputLowpass(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!)
 
         if (!player?.data.get(playerFiters.lowpass)) {
@@ -112,7 +115,7 @@ export class FilterCommand extends Subcommand {
 
         player?.data.set(playerFiters.lowpass, !player?.data.get(playerFiters.lowpass))
 
-        interaction.reply({
+        interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription(`Lowpass mode ${player?.data.get(playerFiters.lowpass) ? "enabled" : "disabled"}`)
                 .setColor(interaction.guild?.members.me?.displayHexColor!)
@@ -121,6 +124,7 @@ export class FilterCommand extends Subcommand {
     }
 
     public async chatInputRotation(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!)
 
         if (!player?.data.get(playerFiters.rotation)) {
@@ -131,7 +135,7 @@ export class FilterCommand extends Subcommand {
 
         player?.data.set(playerFiters.rotation, !player?.data.get(playerFiters.rotation))
 
-        interaction.reply({
+        interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription(`Rotation mode ${player?.data.get(playerFiters.rotation) ? "enabled" : "disabled"}`)
                 .setColor(interaction.guild?.members.me?.displayHexColor!)
@@ -140,6 +144,7 @@ export class FilterCommand extends Subcommand {
     }
 
     public async chatInputVaporwave(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!)
 
         if (!player?.data.get(playerFiters.vaporwave)) {
@@ -150,7 +155,7 @@ export class FilterCommand extends Subcommand {
 
         player?.data.set(playerFiters.vaporwave, !player?.data.get(playerFiters.vaporwave))
 
-        interaction.reply({
+        interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription(`Vaporwave mode ${player?.data.get(playerFiters.vaporwave) ? "enabled" : "disabled"}`)
                 .setColor(interaction.guild?.members.me?.displayHexColor!)
@@ -159,6 +164,7 @@ export class FilterCommand extends Subcommand {
     }
 
     public async chatInputDaycore(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!)
 
         if (!player?.data.get(playerFiters.daycore)) {
@@ -169,7 +175,7 @@ export class FilterCommand extends Subcommand {
 
         player?.data.set(playerFiters.daycore, !player?.data.get(playerFiters.daycore))
 
-        interaction.reply({
+        interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription(`Daycore mode ${player?.data.get(playerFiters.daycore) ? "enabled" : "disabled"}`)
                 .setColor(interaction.guild?.members.me?.displayHexColor!)
@@ -178,6 +184,7 @@ export class FilterCommand extends Subcommand {
     }
 
     public async chatInputPop(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!)
 
         if (!player?.data.get(playerFiters.pop)) {
@@ -203,7 +210,7 @@ export class FilterCommand extends Subcommand {
 
         player?.data.set(playerFiters.pop, !player?.data.get(playerFiters.pop))
 
-        interaction.reply({
+        interaction.followUp({
             embeds: [new EmbedBuilder()
                 .setDescription(`Pop mode ${player?.data.get(playerFiters.pop) ? "enabled" : "disabled"}`)
                 .setColor(interaction.guild?.members.me?.displayHexColor!)

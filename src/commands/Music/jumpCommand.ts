@@ -25,11 +25,12 @@ export class MusicCommand extends Command {
     }
 
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         const position = interaction.options.getNumber('number')!;
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!);
 
         if (!position || isNaN(position) || position < 0 || position > player?.queue?.size!) {
-            return interaction.reply({
+            return interaction.followUp({
                 embeds: [new EmbedBuilder()
                     .setDescription('Please give a valid number')
                     .setColor('Red')]
@@ -42,7 +43,7 @@ export class MusicCommand extends Command {
 
         player?.skip();
 
-        return interaction.reply({
+        return interaction.followUp({
             embeds: [
                 new EmbedBuilder()
                     .setDescription('Jumped to song number ' + position)

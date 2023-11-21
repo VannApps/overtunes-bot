@@ -24,25 +24,17 @@ export class MusicCommand extends Command {
 
         const autoplay = player?.data.get(playerData.autoPlay)
         if (!autoplay) {
-            const identifier = player?.queue.current?.realUri?.match(/(?<=v=)[^&]+/) ? player?.queue.current?.realUri?.match(/(?<=v=)[^&]+/)![0] : null
+            const identifier = player?.queue.current?.realUri?.match(/(?<=v=)[^&]+/)![0]
 
             if (!identifier) return interaction.followUp({
                 embeds: [new EmbedBuilder()
-                    .setDescription(`Current track doesnt has any autoplay`)
+                    .setDescription(`Current track does not support autoplay`)
                     .setColor(interaction.guild?.members.me?.displayHexColor!)
                 ],
             })
 
             player?.data.set(playerData.autoPlay, true);
             player?.data.set(playerData.autoPlayRequester, interaction.user.id);
-            player?.data.set(playerData.autoPlayIdentifier, identifier)
-
-            const search = `https://www.youtube.com/watch?v=${identifier}&list=RD${identifier}`;
-            let res = await player?.search(search, {
-                requester: interaction.user.id
-            });
-
-            player?.queue.add(res?.tracks[2]!);
 
             return interaction.followUp({
                 embeds: [new EmbedBuilder()

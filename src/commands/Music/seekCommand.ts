@@ -26,6 +26,7 @@ export class MusicCommand extends Command {
     }
 
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!);
 
         const time = toMilliseconds(interaction.options.getString('time')!);
@@ -35,7 +36,7 @@ export class MusicCommand extends Command {
         if (time <= duration!) {
             if (time > position!) {
                 player?.seek(time);
-                return interaction.reply({
+                return interaction.followUp({
                     embeds: [
                         new EmbedBuilder()
                             .setDescription('Seeked to ' + toColonNotation(time))
@@ -44,7 +45,7 @@ export class MusicCommand extends Command {
                 })
             } else {
                 player?.seek(time);
-                return interaction.reply({
+                return interaction.followUp({
                     embeds: [
                         new EmbedBuilder()
                             .setDescription('Seeked to ' + toColonNotation(time))
@@ -53,7 +54,7 @@ export class MusicCommand extends Command {
                 })
             }
         } else {
-            return interaction.reply({
+            return interaction.followUp({
                 embeds: [new EmbedBuilder()
                     .setColor("Red")
                     .setDescription(`Invalid track duration, current queue duration is **${toColonNotation(player?.queue.current?.length ?? 0)}**`)]
