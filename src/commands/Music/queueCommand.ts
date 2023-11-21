@@ -41,7 +41,7 @@ function generateQueueEmbed(queue: KazagumoTrack[]) {
         const current = queue.slice(i, k);
         k += 10
 
-        emb.push(current.map((track: KazagumoTrack) => `\x1b[1;34m${i + 1}.\x1b[0m \x1b[1;35m${formatTitle(track.title)}\x1b[0m \x1b[1;37m-\x1b[0m \x1b[1;34m${track.isStream ? "LIVE" : toColonNotation(track.length!)}\x1b[0m`).join("\n"));
+        emb.push(current.map((track: KazagumoTrack) => `\x1b[1;34m${++i}.\x1b[0m \x1b[1;35m${formatTitle(track.title)}\x1b[0m \x1b[1;37m-\x1b[0m \x1b[1;34m${track.isStream ? "LIVE" : toColonNotation(track.length!)}\x1b[0m`).join("\n"));
     }
     return emb;
 }
