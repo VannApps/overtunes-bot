@@ -24,7 +24,7 @@ export class MusicCommand extends Command {
 
         const autoplay = player?.data.get(playerData.autoPlay)
         if (!autoplay) {
-            const identifier = player?.queue.current?.realUri?.match(/(?<=v=)[^&]+/)![0]
+            const identifier = player?.queue.current?.realUri?.match(/(?<=v=)[^&]+/)
 
             if (!identifier) return interaction.followUp({
                 embeds: [new EmbedBuilder()
