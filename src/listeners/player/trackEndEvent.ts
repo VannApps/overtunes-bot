@@ -13,16 +13,5 @@ export class trackEvent extends Listener {
         if (player.data.get(playerData.lastMessage)) {
             player.data.get(playerData.lastMessage).delete();
         }
-
-        if (player.data.get(playerData.autoPlay)) {
-            const requester = player.data.get(playerData.autoPlayRequester)
-            const search = `https://www.youtube.com/watch?v=${player.data.get(playerData.autoPlayIdentifier)}&list=RD${player.data.get(playerData.autoPlayIdentifier)}`;
-            let res = await player.search(search, {
-                requester: requester
-            });
-
-            player.queue.add(res.tracks[Math.floor(Math.random() * res.tracks.length)]);
-            if (!player.playing && !player.paused) player.play();
-        }
     }
 }

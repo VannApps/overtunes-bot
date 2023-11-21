@@ -1,6 +1,6 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
-import { ChannelType, EmbedBuilder, TextBasedChannel, userMention } from "discord.js";
+import { EmbedBuilder, TextBasedChannel, userMention } from "discord.js";
 import { KazagumoPlayer, KazagumoTrack } from "kazagumo";
 import { playerData } from "../../types/playerData";
 import { formatTitle } from "../../lib/formatTitle";
@@ -13,12 +13,6 @@ import { formatTitle } from "../../lib/formatTitle";
 export class trackEvent extends Listener {
     public async run(player: KazagumoPlayer, track: KazagumoTrack) {
         const textChannel = this.container.client.channels.cache.get(player.textId) as TextBasedChannel
-
-        if (this.container.client.channels.cache.get(player.voiceId!)?.type === ChannelType.GuildStageVoice) {
-            this.container.client.guilds.cache.get(player.guildId)?.members.me?.voice.setSuppressed(false).catch(() => {
-                this.container.client.guilds.cache.get(player.guildId)?.members.me?.voice.setRequestToSpeak(true)
-            })
-        }
 
         const sendMessage = (await this.container.client.guildSetting(player.guildId)).announceWhenPlay
 

@@ -20,7 +20,20 @@ export class trackEvent extends Listener {
 
         if (player.data.get("timeout")) clearTimeout(player.data.get("timeout"));
 
-        const stayInChannel = (await this.container.client.guildSetting(player.guildId)).stayInChannel
+        const stayInChannel = (await this.container.client.guildSetting(player.guildId)).stayInChannel;
+
+        if (player.data.get(playerData.autoPlay)) {
+            const identifier = player.queue.previous?.realUri?.match(/(?<=v=)[^&]+/) ? player.queue.previous?.realUri?.match(/(?<=v=)[^&]+/)![0] : null
+
+            const requester = player.data.get(playerData.autoPlayRequester)
+            const search = `https://www.youtube.com/watch?v=${identifier}&list=RD${identifier}`;
+            let res = await player.search(search, {
+                requester: requester
+            });
+
+            player.queue.add(res.tracks[Math.floor(Math.random() * res.tracks.length)]);
+            if (!player.playing && !player.paused) player.play();
+        }
 
         if (stayInChannel) return;
 
