@@ -16,10 +16,6 @@ export class readyEvent extends Listener {
         this.printBanner();
         this.printStoreDebugInformation();
 
-        this.container.client.database.$connect().then(() => {
-            this.container.logger.info("💻 Database connected")
-        })
-
         process.on('unhandledRejection', error => { console.log(error) });
         process.on('uncaughtException', error => { console.log(error) }); //well this made for client not crashing when error 
 

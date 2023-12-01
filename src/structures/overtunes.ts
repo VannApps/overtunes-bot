@@ -5,10 +5,10 @@ import { Kazagumo, KazagumoPlayer, KazagumoTrack } from "kazagumo";
 import { SapphireClient, LogLevel, container } from "@sapphire/framework";
 import { Partials, GatewayIntentBits, ActivityType } from "discord.js";
 import { join, resolve } from "path";
-import { PrismaClient } from '@prisma/client';
 import Spotify from 'kazagumo-spotify';
 import { Redis } from 'ioredis';
 import { playerCache } from '../types/playerCache';
+import { TGuildSetting } from '../types/guildSetting';
 
 declare module 'shoukaku' {
     interface Track {
@@ -85,8 +85,6 @@ class Overtunes extends SapphireClient {
         }
     ]);
 
-    public database = new PrismaClient()
-
     private playerCacheRedis = new Redis(process.env.REDIS_URL as string)
 
     public playerCache = {
@@ -146,28 +144,21 @@ class Overtunes extends SapphireClient {
         };
     }
 
-    public guildSetting = async (guildId: string) => {
-        return this.database.guild.upsert({
-            where: {
-                guildId: guildId
-            },
-            create: {
-                guildId: guildId,
-            },
-            update: {},
+    public guildSetting = async (guildId: string): Promise<TGuildSetting> => {
+        return fetch(`${process.env.API_BASE_URL}/guild/${guildId}`, {
+            method: "get"
         }).then(async (data) => {
-            if (data.volume > 300) {
-                await this.database.guild.update({
-                    where: {
-                        guildId: guildId
-                    },
-                    data: {
-                        volume: 75
-                    }
+            if (data.status === 404) {
+                return fetch(`${process.env.API_BASE_URL}/guild/${guildId}`, {
+                    method: "put"
+                }).then(async (res) => {
+                    const response = await res.json()
+                    return response.data
                 })
             }
 
-            return { ...data, volume: data.volume > 300 ? 75 : data.volume }
+            const response = await data.json()
+            return response.data
         })
     }
 }

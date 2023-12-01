@@ -1,5 +1,6 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
+import axios, { AxiosError } from "axios";
 import { EmbedBuilder } from "discord.js";
 
 @ApplyOptions<SubcommandOptions>({
@@ -57,22 +58,6 @@ export class PlaylistCommand extends Subcommand {
             ]
         });
 
-        const playlist = await this.container.client.database.playlist.findFirst({
-            where: {
-                name: name,
-                user: {
-                    userId: interaction.user.id
-                }
-            }
-        })
-
-        if (!playlist) return interaction.followUp({
-            embeds: [new EmbedBuilder()
-                .setDescription('Playlist not found')
-                .setColor('Red')
-            ]
-        })
-
         const player = this.container.client.manager.getPlayer(interaction.guild?.id!);
 
         if (player?.queue.current?.isStream || !player?.queue.current?.isSeekable) return interaction.followUp({
@@ -84,28 +69,30 @@ export class PlaylistCommand extends Subcommand {
 
         const currentSong = this.container.client.convertKazagumoTrackToTrack(player?.queue.current!)
 
-        return this.container.client.database.song.create({
-            data: {
-                playlistId: playlist.id,
-                info: {
-                    author: currentSong.info.author,
-                    identifier: currentSong.info.identifier,
-                    isSeekable: currentSong.info.isSeekable,
-                    isStream: currentSong.info.isStream,
-                    length: currentSong.info.length,
-                    sourceName: currentSong.info.sourceName,
-                    title: currentSong.info.title,
-                    uri: currentSong.info.uri,
-                }
+        return axios.put(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}/single`, {
+            name: name,
+            ...currentSong
+        }, {
+            headers: {
+                "Content-Type": "application/json"
             }
         }).then(() => {
             return interaction.followUp({
                 embeds: [
                     new EmbedBuilder()
-                        .setDescription(`Added ${currentSong.info.title} to **${playlist.name}**`)
+                        .setDescription(`Added ${currentSong.info.title} to **${name}**`)
                         .setColor(interaction.guild?.members.me?.displayHexColor!)
                 ]
             })
+        }).catch((err: AxiosError) => {
+            const { message } = err.response?.data as { message: string }
+
+            return interaction.followUp({
+                embeds: [new EmbedBuilder()
+                    .setDescription(`${message}`)
+                    .setColor('Red')
+                ]
+            });
         })
     }
 
@@ -120,47 +107,33 @@ export class PlaylistCommand extends Subcommand {
             ]
         });
 
-        const playlist = await this.container.client.database.playlist.findFirst({
-            where: {
-                name: name,
-                user: {
-                    userId: interaction.user.id
-                }
-            }
-        })
-
-        if (!playlist) return interaction.followUp({
-            embeds: [new EmbedBuilder()
-                .setDescription('Playlist not found')
-                .setColor('Red')
-            ]
-        })
-
         const player = this.container.client.manager.getPlayer(interaction.guild?.id!);
         const currentQueue = player?.queue.filter(song => song.isSeekable && !song.isStream).map(song => (this.container.client.convertKazagumoTrackToTrack(song)))!
-
-        return this.container.client.database.song.createMany({
-            data: currentQueue.map(val => ({
-                playlistId: playlist.id,
-                info: {
-                    author: val.info.author,
-                    identifier: val.info.identifier,
-                    isSeekable: val.info.isSeekable,
-                    isStream: val.info.isStream,
-                    length: val.info.length,
-                    sourceName: val.info.sourceName,
-                    title: val.info.title,
-                    uri: val.info.uri,
-                }
-            }))
+        console.log(currentQueue)
+        return axios.put(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}/multiple`, {
+            name: name,
+            tracks: currentQueue
+        }, {
+            headers: {
+                "Content-Type": "application/json"
+            }
         }).then(() => {
             return interaction.followUp({
                 embeds: [
                     new EmbedBuilder()
-                        .setDescription(`Added ${currentQueue.length} songs to **${playlist.name}**`)
+                        .setDescription(`Added ${currentQueue.length} songs to **${name}**`)
                         .setColor(interaction.guild?.members.me?.displayHexColor!)
                 ]
             })
+        }).catch((err: AxiosError) => {
+            const { message } = err.response?.data as { message: string }
+
+            return interaction.followUp({
+                embeds: [new EmbedBuilder()
+                    .setDescription(`${message}`)
+                    .setColor('Red')
+                ]
+            });
         })
     }
 }
