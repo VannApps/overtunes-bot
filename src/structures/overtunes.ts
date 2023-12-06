@@ -94,11 +94,11 @@ class Overtunes extends SapphireClient {
                 voiceId: player.voiceId as string,
                 textId: player.textId,
                 queue: player.queue.length ? player.queue.map(track => (this.convertKazagumoTrackToTrack(track))) : null,
-                data: player.data,
+                data: Array.from(player.data, ([name, value]) => ({ name, value })),
                 filters: player.filters,
                 current: player.queue.current ? this.convertKazagumoTrackToTrack(player.queue.current!) : null,
                 previous: player.queue.previous ? this.convertKazagumoTrackToTrack(player.queue.previous!) : null,
-                currentLength: player.queue.current?.length
+                currentLength: player.queue.current?.length,
             }
 
             await this.playerCacheRedis.set(`player:${player.guildId}`, JSON.stringify(data))

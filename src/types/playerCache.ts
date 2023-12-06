@@ -13,7 +13,7 @@ export type playerCache = {
     voiceId: string,
     textId: string,
     queue: RawTrack[] | null,
-    data: Map<string, any>,
+    data: { name: string; value: any; }[],
     filters: {
         volume: number,
         equalizer: Band[],
