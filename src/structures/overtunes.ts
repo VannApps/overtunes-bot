@@ -9,6 +9,7 @@ import Spotify from 'kazagumo-spotify';
 import { Redis } from 'ioredis';
 import { playerCache } from '../types/playerCache';
 import { TGuildSetting } from '../types/guildSetting';
+import { playerData } from '../types/playerData';
 
 declare module 'shoukaku' {
     interface Track {
@@ -94,7 +95,7 @@ class Overtunes extends SapphireClient {
                 voiceId: player.voiceId as string,
                 textId: player.textId,
                 queue: player.queue.length ? player.queue.map(track => (this.convertKazagumoTrackToTrack(track))) : null,
-                data: Array.from(player.data, ([name, value]) => ({ name, value })),
+                data: Array.from(player.data, ([name, value]) => ({ name, value })).filter(data => data.name !== playerData.playerTimeout),
                 filters: player.filters,
                 current: player.queue.current ? this.convertKazagumoTrackToTrack(player.queue.current!) : null,
                 previous: player.queue.previous ? this.convertKazagumoTrackToTrack(player.queue.previous!) : null,

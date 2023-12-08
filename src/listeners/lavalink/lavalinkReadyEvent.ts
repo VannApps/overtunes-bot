@@ -1,6 +1,8 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
 import { KazagumoTrack } from "kazagumo";
+import { playerData } from "../../types/playerData";
+import { Message, TextBasedChannel, VoiceBasedChannel } from "discord.js";
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager.shoukaku,
@@ -18,6 +20,11 @@ export class lavalinkEvent extends Listener {
 
             if (!this.container.client.guilds.cache.get(oldPlayerData.guildId)) return;
 
+            const channel = this.container.client.channels.cache.get(oldPlayerData.voiceId) as VoiceBasedChannel;
+            const stayInChannel = (await this.container.client.guildSetting(oldPlayerData.guildId)).stayInChannel;
+
+            if (channel.members.filter(user => !user.user.bot).size === 0 && !stayInChannel) return;
+
             const player = await this.container.client.manager.createPlayer({
                 guildId: oldPlayerData.guildId,
                 textId: oldPlayerData.textId,
@@ -32,6 +39,18 @@ export class lavalinkEvent extends Listener {
 
             if (oldPlayerData.current) {
                 player.queue.add(new KazagumoTrack(oldPlayerData.current, oldPlayerData.current.requester))
+            }
+
+            if (player.data.get(playerData.lastMessage)) {
+                const message: Message = player.data.get(playerData.lastMessage);
+
+                const channel = this.container.client.channels.cache.get(message.channelId) as TextBasedChannel;
+
+                const lastMessage = await channel.messages.fetch(message.id).catch(() => null);
+
+                if (lastMessage && lastMessage.deletable) {
+                    lastMessage.delete();
+                }
             }
 
             if (oldPlayerData.queue?.length) {
