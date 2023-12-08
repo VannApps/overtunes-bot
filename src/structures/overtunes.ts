@@ -5,10 +5,11 @@ import { Kazagumo, KazagumoPlayer, KazagumoTrack } from "kazagumo";
 import { SapphireClient, LogLevel, container } from "@sapphire/framework";
 import { Partials, GatewayIntentBits, ActivityType } from "discord.js";
 import { join, resolve } from "path";
-import { PrismaClient } from '@prisma/client';
 import Spotify from 'kazagumo-spotify';
 import { Redis } from 'ioredis';
 import { playerCache } from '../types/playerCache';
+import { TGuildSetting } from '../types/guildSetting';
+import { playerData } from '../types/playerData';
 
 declare module 'shoukaku' {
     interface Track {
@@ -85,8 +86,6 @@ class Overtunes extends SapphireClient {
         }
     ]);
 
-    public database = new PrismaClient()
-
     private playerCacheRedis = new Redis(process.env.REDIS_URL as string)
 
     public playerCache = {
@@ -96,11 +95,11 @@ class Overtunes extends SapphireClient {
                 voiceId: player.voiceId as string,
                 textId: player.textId,
                 queue: player.queue.length ? player.queue.map(track => (this.convertKazagumoTrackToTrack(track))) : null,
-                data: player.data,
+                data: Array.from(player.data, ([name, value]) => ({ name, value })).filter(data => data.name !== playerData.playerTimeout),
                 filters: player.filters,
                 current: player.queue.current ? this.convertKazagumoTrackToTrack(player.queue.current!) : null,
                 previous: player.queue.previous ? this.convertKazagumoTrackToTrack(player.queue.previous!) : null,
-                currentLength: player.queue.current?.length
+                currentLength: player.queue.current?.length,
             }
 
             await this.playerCacheRedis.set(`player:${player.guildId}`, JSON.stringify(data))
@@ -146,28 +145,21 @@ class Overtunes extends SapphireClient {
         };
     }
 
-    public guildSetting = async (guildId: string) => {
-        return this.database.guild.upsert({
-            where: {
-                guildId: guildId
-            },
-            create: {
-                guildId: guildId,
-            },
-            update: {},
+    public guildSetting = async (guildId: string): Promise<TGuildSetting> => {
+        return fetch(`${process.env.API_BASE_URL}/guild/${guildId}`, {
+            method: "get"
         }).then(async (data) => {
-            if (data.volume > 300) {
-                await this.database.guild.update({
-                    where: {
-                        guildId: guildId
-                    },
-                    data: {
-                        volume: 75
-                    }
+            if (data.status === 404) {
+                return fetch(`${process.env.API_BASE_URL}/guild/${guildId}`, {
+                    method: "put"
+                }).then(async (res) => {
+                    const response = await res.json()
+                    return response.data
                 })
             }
 
-            return { ...data, volume: data.volume > 300 ? 75 : data.volume }
+            const response = await data.json()
+            return response.data
         })
     }
 }

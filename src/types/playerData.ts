@@ -2,5 +2,6 @@ export enum playerData {
     autoPlayRequester = "autoPlayRequester",
     autoPlay = "autoPlay",
 
-    lastMessage = "lastMessage"
+    lastMessage = "lastMessage",
+    playerTimeout = "playerTimeout"
 }

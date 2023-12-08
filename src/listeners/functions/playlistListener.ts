@@ -6,6 +6,7 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { commandType } from "../../types/commandType";
 import { playlistCommand } from "../../types/playlistCommandType";
 import createPlaylistButton from "../../lib/playlistButtons";
+import axios from "axios";
 
 @ApplyOptions<ListenerOptions>({
     event: "interactionCreate"
@@ -13,34 +14,27 @@ import createPlaylistButton from "../../lib/playlistButtons";
 
 export class playlistListener extends Listener {
     public async run(interaction: Interaction) {
-        if (interaction.isButton() && isJson(interaction.customId)) {
+        if (!interaction.isButton() || !isJson(interaction.customId)) return;
 
-            const { command, type, page, playlistName } = JSON.parse(interaction.customId) as { command: commandType, type: playlistCommand; page: number, playlistName: string }
-            let currentPage = page
+        const { command, type, page, playlistName } = JSON.parse(interaction.customId) as { command: commandType, type: playlistCommand; page: number, playlistName: string }
+        let currentPage = page
 
-            if (command !== commandType.playlist) return;
-            await interaction.deferUpdate();
+        if (command !== commandType.playlist) return;
+        await interaction.deferUpdate();
 
-            const playlist = await this.container.client.database.playlist.findFirst({
-                where: {
-                    name: playlistName,
-                    user: {
-                        userId: interaction.user.id
-                    }
-                },
-                include: {
-                    songs: true
-                }
-            })
-
-            if (!playlist) {
-                interaction.editReply({ content: `\`\`\`Playlist deleted.\`\`\``, components: [] })
-                return
-            };
+        return axios.post(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}`, {
+            name: playlistName,
+        }, {
+            headers: {
+                "Content-Type": "application/json"
+            }
+        }).then(response => {
+            const playlist = response.data.data
 
             if (!playlist.songs.length) {
                 interaction.editReply({ content: `**Playlist name: **${playlist?.name}\`\`\`ansi\nNo songs saved here\`\`\`` });
-                return
+
+                return;
             }
 
             const embs = generateQueueEmbed(playlist?.songs)
@@ -50,14 +44,12 @@ export class playlistListener extends Listener {
                     if (currentPage < embs.length - 1) {
                         currentPage++;
                     }
-
                     break;
 
                 case playlistCommand.back:
                     if (currentPage > 0) {
                         --currentPage;
                     }
-
                     break;
 
                 case playlistCommand.last:
@@ -71,8 +63,10 @@ export class playlistListener extends Listener {
 
             const row = createPlaylistButton(currentPage, playlistName)
 
-            interaction.editReply({ content: `**Playlist name: **${playlist?.name}\`\`\`ansi\n${embs[currentPage]}\`\`\``, components: [row] });
-        }
+            return interaction.editReply({ content: `**Playlist name: **${playlist?.name}\`\`\`ansi\n${embs[currentPage]}\`\`\``, components: [row] });
+        }).catch(() => {
+            return interaction.editReply({ content: `\`\`\`Playlist deleted.\`\`\``, components: [] })
+        })
     }
 }
 

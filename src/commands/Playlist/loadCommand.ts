@@ -1,14 +1,16 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
+import axios from "axios";
 import { EmbedBuilder } from "discord.js";
 import { KazagumoTrack } from "kazagumo";
+import { TUserPlaylist } from "../../types/userPlaylists";
 
 @ApplyOptions<SubcommandOptions>({
     name: "Load",
     subcommands: [
         { name: 'playlist', chatInputRun: 'chatInputPlaylist' },
     ],
-    preconditions: ["HavePlayer", "SameVoice", "InVoice"]
+    preconditions: ["SameVoice", "InVoice"]
 })
 
 export class PlaylistCommand extends Subcommand {
@@ -44,54 +46,63 @@ export class PlaylistCommand extends Subcommand {
             ]
         });
 
-        const playlist = await this.container.client.database.playlist.findFirst({
-            where: {
-                name: name,
-                user: {
-                    userId: interaction.user.id
-                }
-            },
-            include: {
-                songs: true
+        let player = this.container.client.manager.getPlayer(interaction.guild?.id!);
+        const volume = (await this.container.client.guildSetting(interaction.guild.id)).volume
+
+        if (!player) {
+            player = await this.container.client.manager.createPlayer({
+                guildId: interaction.guildId as string,
+                volume: volume,
+                textId: interaction.channelId,
+                voiceId: interaction.member?.voice.channelId as string,
+                shardId: interaction.guild.shardId
+            })
+        }
+
+        return axios.post(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}`, {
+            name: name,
+        }, {
+            headers: {
+                "Content-Type": "application/json"
             }
-        })
+        }).then(response => {
+            const playlist: TUserPlaylist = response.data.data
 
-        if (!playlist) return interaction.followUp({
-            embeds: [new EmbedBuilder()
-                .setDescription('Playlist not found')
-                .setColor('Red')
-            ]
-        })
-
-        const player = this.container.client.manager.getPlayer(interaction.guild?.id!);
-
-        const queue = playlist.songs.map(song => (
-            new KazagumoTrack({
-                track: song.track as string,
-                info: {
-                    author: song.info.author as string,
-                    identifier: song.info.identifier,
-                    isSeekable: song.info.isSeekable,
-                    isStream: song.info.isStream,
-                    length: song.info.length,
-                    sourceName: song.info.sourceName,
-                    title: song.info.title,
-                    uri: song.info.uri,
+            const queue = playlist.songs.map(song => (
+                new KazagumoTrack({
+                    track: song.track as string,
+                    info: {
+                        author: song.info.author as string,
+                        identifier: song.info.identifier,
+                        isSeekable: song.info.isSeekable,
+                        isStream: song.info.isStream,
+                        length: song.info.length,
+                        sourceName: song.info.sourceName,
+                        title: song.info.title,
+                        uri: song.info.uri,
+                    },
+                    requester: interaction.user
                 },
-                requester: interaction.user
-            },
-                interaction.user.id
-            )))
+                    interaction.user.id
+                )))
 
-        player?.queue.add(queue)
-        if (!player?.playing && !player?.paused) player?.play(undefined, { noReplace: true });
+            player?.queue.add(queue)
+            if (!player?.playing && !player?.paused) player?.play(undefined, { noReplace: true });
 
-        return interaction.followUp({
-            embeds: [
-                new EmbedBuilder()
-                    .setDescription(`Added ${queue.length} tracks from **${playlist.name}**`)
-                    .setColor(interaction.guild?.members.me?.displayHexColor!)
-            ]
+            return interaction.followUp({
+                embeds: [
+                    new EmbedBuilder()
+                        .setDescription(`Added ${queue.length} tracks from **${playlist.name}**`)
+                        .setColor(interaction.guild?.members.me?.displayHexColor!)
+                ]
+            })
+        }).catch(() => {
+            return interaction.followUp({
+                embeds: [new EmbedBuilder()
+                    .setDescription('Playlist not found')
+                    .setColor('Red')
+                ]
+            })
         })
     }
 }

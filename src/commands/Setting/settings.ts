@@ -1,6 +1,7 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
 import { EmbedBuilder, PermissionFlagsBits } from "discord.js";
+import { TGuildSetting } from "../../types/guildSetting";
 
 @ApplyOptions<SubcommandOptions>({
     name: "setting",
@@ -10,7 +11,8 @@ import { EmbedBuilder, PermissionFlagsBits } from "discord.js";
         { name: 'volume', chatInputRun: 'chatInputVolume' },
         { name: 'announce', chatInputRun: 'chatInputAnnounce' },
         { name: 'list', chatInputRun: 'chatInputList' },
-    ]
+    ],
+    preconditions: ["PremCommand"]
 })
 
 export class SettingCommand extends Subcommand {
@@ -61,14 +63,7 @@ export class SettingCommand extends Subcommand {
 
         const data = await this.container.client.guildSetting(interaction.guildId)
 
-        const updated = await this.container.client.database.guild.update({
-            where: {
-                guildId: interaction.guildId
-            },
-            data: {
-                DJMode: !data?.DJMode
-            },
-        })
+        const updated = await this.updateSetting("DJMode", !data.DJMode, interaction.guildId)
 
         await interaction.followUp({
             embeds: [
@@ -84,14 +79,7 @@ export class SettingCommand extends Subcommand {
 
         const data = await this.container.client.guildSetting(interaction.guildId)
 
-        const updated = await this.container.client.database.guild.update({
-            where: {
-                guildId: interaction.guildId
-            },
-            data: {
-                stayInChannel: !data?.stayInChannel
-            },
-        })
+        const updated = await this.updateSetting("stayInChannel", !data.stayInChannel, interaction.guildId)
 
         await interaction.followUp({
             embeds: [
@@ -106,20 +94,7 @@ export class SettingCommand extends Subcommand {
         await interaction.deferReply()
         const volume = interaction.options.getNumber('volume')!;
 
-        if (isNaN(volume)) return interaction.followUp({
-            embeds: [new EmbedBuilder()
-                .setDescription("Volume must be a **Number**")
-                .setColor("Red")]
-        })
-
-        await this.container.client.database.guild.update({
-            where: {
-                guildId: interaction.guildId
-            },
-            data: {
-                volume: volume
-            }
-        })
+        await this.updateSetting("volume", volume, interaction.guildId)
 
         return interaction.followUp({
             embeds: [new EmbedBuilder()
@@ -133,14 +108,7 @@ export class SettingCommand extends Subcommand {
 
         const data = await this.container.client.guildSetting(interaction.guildId)
 
-        const updated = await this.container.client.database.guild.update({
-            where: {
-                guildId: interaction.guildId
-            },
-            data: {
-                announceWhenPlay: !data?.announceWhenPlay
-            },
-        })
+        const updated = await this.updateSetting("announceWhenPlay", !data.announceWhenPlay, interaction.guildId)
 
         await interaction.followUp({
             embeds: [
@@ -172,5 +140,22 @@ export class SettingCommand extends Subcommand {
                     .setColor(interaction.guild?.members.me?.displayHexColor!)
             ]
         })
+    }
+
+    private async updateSetting(key: keyof TGuildSetting, value: TGuildSetting[keyof TGuildSetting], guildId: string): Promise<TGuildSetting> {
+        const post = await fetch(`${process.env.API_BASE_URL}/guild/${guildId}`, {
+            method: "post",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                [key]: value
+            })
+        })
+
+        const response = await post.json()
+        const updated = response.data
+
+        return updated
     }
 }
