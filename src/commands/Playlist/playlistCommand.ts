@@ -15,7 +15,8 @@ import axios, { AxiosError } from "axios";
         { name: 'delete', chatInputRun: 'chatInputDelete' },
         { name: 'rename', chatInputRun: 'chatInputRename' },
         { name: 'view', chatInputRun: 'chatInputView' },
-    ]
+    ],
+    preconditions: ["PremCommand"]
 })
 
 export class PlaylistCommand extends Subcommand {

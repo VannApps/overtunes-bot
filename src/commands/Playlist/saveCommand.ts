@@ -7,9 +7,9 @@ import { EmbedBuilder } from "discord.js";
     name: "save",
     subcommands: [
         { name: 'current', chatInputRun: 'chatInputCurrent' },
-        { name: 'queue', preconditions: ["PremCommand"], chatInputRun: 'chatInputQueue' },
+        { name: 'queue', chatInputRun: 'chatInputQueue' },
     ],
-    preconditions: ["HavePlayer", "HaveQueue", "SameVoice", "InVoice"],
+    preconditions: ["HavePlayer", "HaveQueue", "SameVoice", "InVoice", "PremCommand"],
 })
 
 export class PlaylistCommand extends Subcommand {

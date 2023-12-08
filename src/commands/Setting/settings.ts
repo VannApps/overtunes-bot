@@ -11,7 +11,8 @@ import { TGuildSetting } from "../../types/guildSetting";
         { name: 'volume', chatInputRun: 'chatInputVolume' },
         { name: 'announce', chatInputRun: 'chatInputAnnounce' },
         { name: 'list', chatInputRun: 'chatInputList' },
-    ]
+    ],
+    preconditions: ["PremCommand"]
 })
 
 export class SettingCommand extends Subcommand {
