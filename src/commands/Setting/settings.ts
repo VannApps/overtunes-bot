@@ -146,7 +146,8 @@ export class SettingCommand extends Subcommand {
         const post = await fetch(`${process.env.API_BASE_URL}/guild/${guildId}`, {
             method: "post",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": process.env.API_AUTH as string
             },
             body: JSON.stringify({
                 [key]: value
