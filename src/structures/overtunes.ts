@@ -147,11 +147,17 @@ class Overtunes extends SapphireClient {
 
     public guildSetting = async (guildId: string): Promise<TGuildSetting> => {
         return fetch(`${process.env.API_BASE_URL}/guild/${guildId}`, {
-            method: "get"
+            method: "get",
+            headers: {
+                "Authorization": process.env.API_AUTH as string
+            }
         }).then(async (data) => {
             if (data.status === 404) {
                 return fetch(`${process.env.API_BASE_URL}/guild/${guildId}`, {
-                    method: "put"
+                    method: "put",
+                    headers: {
+                        "Authorization": process.env.API_AUTH as string
+                    }
                 }).then(async (res) => {
                     const response = await res.json()
                     return response.data
