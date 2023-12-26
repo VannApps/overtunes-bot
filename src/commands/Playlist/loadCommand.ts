@@ -63,7 +63,8 @@ export class PlaylistCommand extends Subcommand {
             name: name,
         }, {
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": process.env.API_AUTH as string
             }
         }).then(response => {
             const playlist: TUserPlaylist = response.data.data
