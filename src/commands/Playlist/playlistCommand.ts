@@ -98,6 +98,9 @@ export class PlaylistCommand extends Subcommand {
 
         let res = await fetch(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}`, {
             method: "get",
+            headers: {
+                "Authorization": process.env.API_AUTH as string
+            }
         })
 
         const { data }: { data: TUserPlaylist[] } = await res.json()
@@ -128,7 +131,8 @@ export class PlaylistCommand extends Subcommand {
             name: name
         }, {
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": process.env.API_AUTH as string
             }
         }).then(() => {
             return interaction.followUp({
@@ -156,7 +160,8 @@ export class PlaylistCommand extends Subcommand {
 
         return axios.delete(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}`, {
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": process.env.API_AUTH as string
             },
             data: {
                 name: name
@@ -191,7 +196,8 @@ export class PlaylistCommand extends Subcommand {
             new_name: newName
         }, {
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": process.env.API_AUTH as string
             }
         }).then(() => {
             return interaction.followUp({
@@ -228,7 +234,8 @@ export class PlaylistCommand extends Subcommand {
             name: name,
         }, {
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": process.env.API_AUTH as string
             }
         }).then(response => {
             const playlist = response.data.data

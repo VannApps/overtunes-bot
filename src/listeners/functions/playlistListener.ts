@@ -26,7 +26,8 @@ export class playlistListener extends Listener {
             name: playlistName,
         }, {
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": process.env.API_AUTH as string
             }
         }).then(response => {
             const playlist = response.data.data

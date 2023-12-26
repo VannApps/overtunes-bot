@@ -74,7 +74,8 @@ export class PlaylistCommand extends Subcommand {
             ...currentSong
         }, {
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": process.env.API_AUTH as string
             }
         }).then(() => {
             return interaction.followUp({
@@ -115,7 +116,8 @@ export class PlaylistCommand extends Subcommand {
             tracks: currentQueue
         }, {
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": process.env.API_AUTH as string
             }
         }).then(() => {
             return interaction.followUp({
