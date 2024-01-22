@@ -16,17 +16,19 @@ export class trackEvent extends Listener {
 
         const sendMessage = (await this.container.client.guildSetting(player.guildId)).announceWhenPlay
 
-        fetch("https://grovies-api.sam-worlds.my.id/contribute", {
-            method: "POST",
-            headers: {
-                Authorization: "Bearer b1c6d2df76a70b788d260089d8ac5e97",
-                "content-type": "application/json"
-            },
-            body: JSON.stringify({
-                trackId: track.identifier,
-                source: track.sourceName
-            })
-        }).catch(() => undefined);
+        if (track.sourceName === "spotify") {
+            fetch("https://grovies-api.sam-worlds.my.id/contribute", {
+                method: "POST",
+                headers: {
+                    Authorization: "Bearer b1c6d2df76a70b788d260089d8ac5e97",
+                    "content-type": "application/json"
+                },
+                body: JSON.stringify({
+                    trackId: track.identifier,
+                    source: track.sourceName
+                })
+            }).catch(() => undefined);
+        }
 
         if (!sendMessage) return;
 
