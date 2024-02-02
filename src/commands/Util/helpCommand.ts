@@ -33,7 +33,7 @@ export class UserCommand extends Command {
                     value: `You can [click here](${config["support_server_link"]}), if you having trouble or having question about ${this.container.client.user?.username}`
                 },
                 {
-                    name: "Add tou your server",
+                    name: `Add ${this.container.client.user?.username} to your server`,
                     value: `${this.container.client.user?.username} can easily added to as many servers you want by clicking [here](${config["invite_link"]})`
                 }
             ])
