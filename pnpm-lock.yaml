@@ -40,7 +40,7 @@ dependencies:
     version: 1.7.10
   '@sapphire/type':
     specifier: ^2.4.0
-    version: 2.4.0
+    version: 2.4.4
   '@sapphire/utilities':
     specifier: ^3.13.0
     version: 3.13.0
@@ -139,7 +139,7 @@ packages:
       nopt: 5.0.0
       npmlog: 5.0.1
       rimraf: 3.0.2
-      semver: 7.5.4
+      semver: 7.6.0
       tar: 6.2.0
     transitivePeerDependencies:
       - encoding
@@ -396,8 +396,8 @@ packages:
       typescript: 5.2.2
     dev: true
 
-  /@sapphire/type@2.4.0:
-    resolution: {integrity: sha512-oEyNiNr2zfStol5yLAjsLC4nYW0jP0wrOmQFQVl7SX/gumskoTy0hKGtKAWUwSMmc9N5pdlw3QbFNDzIkKYRvg==}
+  /@sapphire/type@2.4.4:
+    resolution: {integrity: sha512-SJvXA+xK5bXQsqrm29e8QZcS+9IjQVGpd7wmXi6x4/hZWo0B+spE5iYk2lkFUNjJwKoHVl2zfe88VadCdmJ6Lw==}
     engines: {node: '>=v12', npm: '>=7'}
     requiresBuild: true
     dependencies:
@@ -1260,8 +1260,8 @@ packages:
     hasBin: true
     dev: false
 
-  /semver@7.5.4:
-    resolution: {integrity: sha512-1bCSESV6Pv+i21Hvpxp3Dx+pSD8lIPt8uVjRrxAUt/nbswYc+tK6Y2btiULjd4+fnq15PX+nqQDC7Oft7WkwcA==}
+  /semver@7.6.0:
+    resolution: {integrity: sha512-EnwXhrlwXMk9gKu5/flx5sv/an57AkRplG3hTK68W7FRDN+k+OWBj65M7719OkA82XLBxrcX0KSHj+X5COhOVg==}
     engines: {node: '>=10'}
     hasBin: true
     dependencies:
