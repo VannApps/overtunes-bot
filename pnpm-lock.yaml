@@ -70,7 +70,7 @@ dependencies:
     version: 2.3.2
   kazagumo-spotify:
     specifier: ^1.2.0
-    version: 1.2.0
+    version: 1.2.1
   shoukaku:
     specifier: ^3.4.0
     version: 3.4.0
@@ -182,6 +182,11 @@ packages:
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
+    dev: false
+
+  /@fastify/busboy@2.1.0:
+    resolution: {integrity: sha512-+KpH+QxZU7O4675t3mnkQKcZZg56u+K/Ct2K+N2AZYNVK8kyeo/bI18tI8aPm3tvNNRyTWfj6s5tnGNlcbQRsA==}
+    engines: {node: '>=14'}
     dev: false
 
   /@favware/colorette-spinner@1.0.1:
@@ -934,11 +939,12 @@ packages:
       argparse: 2.0.1
     dev: true
 
-  /kazagumo-spotify@1.2.0:
-    resolution: {integrity: sha512-+PBqh3nIhtGpx8/nLoM/Jw944CwSIhnqKm3JlYwKXxrJKCltoj7kS+DVloO2HfBaQwo3TSjjS/o9vqMB8NaOzA==}
+  /kazagumo-spotify@1.2.1:
+    resolution: {integrity: sha512-oftAvkQjFEm4J9ID6dDaMA+s7dSPDH4sIyZ5hH1P74l0XC3JXErrCKTXCCzUrAWB6ig0qlsqEE3L+qD2pHbnFg==}
     dependencies:
       kazagumo: 2.3.2
-      undici: 5.25.2
+      shoukaku: 3.4.0
+      undici: 5.28.3
     transitivePeerDependencies:
       - bufferutil
       - encoding
@@ -1447,6 +1453,13 @@ packages:
     engines: {node: '>=14.0'}
     dependencies:
       busboy: 1.6.0
+    dev: false
+
+  /undici@5.28.3:
+    resolution: {integrity: sha512-3ItfzbrhDlINjaP0duwnNsKpDQk3acHI3gVJ1z4fmwMK31k5G9OVIAMLSIaP6w4FaGkaAkN6zaQO9LUvZ1t7VA==}
+    engines: {node: '>=14.0'}
+    dependencies:
+      '@fastify/busboy': 2.1.0
     dev: false
 
   /unpipe@1.0.0:
