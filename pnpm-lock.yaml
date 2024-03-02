@@ -63,8 +63,8 @@ dependencies:
     specifier: ^2.3.2
     version: 2.4.0
   kazagumo-spotify:
-    specifier: ^1.2.0
-    version: 1.2.1
+    specifier: ^2.0.0
+    version: 2.0.1
   shoukaku:
     specifier: ^3.4.0
     version: 3.4.2
@@ -778,15 +778,14 @@ packages:
       argparse: 2.0.1
     dev: true
 
-  /kazagumo-spotify@1.2.1:
-    resolution: {integrity: sha512-oftAvkQjFEm4J9ID6dDaMA+s7dSPDH4sIyZ5hH1P74l0XC3JXErrCKTXCCzUrAWB6ig0qlsqEE3L+qD2pHbnFg==}
+  /kazagumo-spotify@2.0.1:
+    resolution: {integrity: sha512-HKT38Hq/NZOXJHfAoonHYWlP5QYl29mIX/ZB6ipQyK9xwFcnnkXGFnFk3WkQUn6ND7t0X5mKbM9zwqQtjlb3/g==}
     dependencies:
-      kazagumo: 2.4.0
-      shoukaku: 3.4.2
+      kazagumo: 3.0.1
+      shoukaku: 4.0.1
       undici: 5.28.3
     transitivePeerDependencies:
       - bufferutil
-      - encoding
       - utf-8-validate
     dev: false
 
@@ -799,6 +798,17 @@ packages:
     transitivePeerDependencies:
       - bufferutil
       - encoding
+      - utf-8-validate
+    dev: false
+
+  /kazagumo@3.0.1:
+    resolution: {integrity: sha512-I4eD7JOScqY+xtAE8O5M5d5/ro18wv4j9GHwNvQKW7yGL5eGlgy/LGgdlWCWg+webEtcagImYOIaH5x1c3poTw==}
+    engines: {node: '>=16.5.0 <=20'}
+    dependencies:
+      events: 3.3.0
+      shoukaku: 4.0.1
+    transitivePeerDependencies:
+      - bufferutil
       - utf-8-validate
     dev: false
 
@@ -1022,6 +1032,16 @@ packages:
     transitivePeerDependencies:
       - bufferutil
       - encoding
+      - utf-8-validate
+    dev: false
+
+  /shoukaku@4.0.1:
+    resolution: {integrity: sha512-+Y94AnUFabCkE8O2Y3MSfnVmiiQ1MMVK/DO962Q23KPTWJkuqs+S/CPRQSOPWqo+ISq7teVxGJsSapwnJOrFgQ==}
+    engines: {node: '>=18.0.0', npm: '>=7.0.0'}
+    dependencies:
+      ws: 8.16.0
+    transitivePeerDependencies:
+      - bufferutil
       - utf-8-validate
     dev: false
 
