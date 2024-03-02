@@ -4,10 +4,10 @@ import { ChatInputSubcommandDeniedPayload, SubcommandPluginEvents } from '@sapph
 import { EmbedBuilder } from 'discord.js';
 
 @ApplyOptions<Listener.Options>({
-    event: SubcommandPluginEvents.ChatInputSubCommandDenied
+    event: SubcommandPluginEvents.ChatInputSubcommandDenied
 })
 
-export class UserEvent extends Listener<typeof SubcommandPluginEvents.ChatInputSubCommandDenied> {
+export class UserEvent extends Listener<typeof SubcommandPluginEvents.ChatInputSubcommandDenied> {
     public override async run({ message: content }: UserError, { interaction }: ChatInputSubcommandDeniedPayload) {
 
         return interaction.reply({
