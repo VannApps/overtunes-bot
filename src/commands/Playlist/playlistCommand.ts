@@ -6,6 +6,7 @@ import { formatTitle } from "../../lib/formatTitle";
 import { toColonNotation } from "../../lib/convertTime";
 import { TUserPlaylist } from "../../types/userPlaylists";
 import axios, { AxiosError } from "axios";
+import { FetchResultTypes, fetch } from "@sapphire/fetch";
 
 @ApplyOptions<SubcommandOptions>({
     name: "playlist",
@@ -96,14 +97,12 @@ export class PlaylistCommand extends Subcommand {
     public async chatInputList(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
         await interaction.deferReply();
 
-        let res = await fetch(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}`, {
+        let { data }: { data: TUserPlaylist[] } = await fetch(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}`, {
             method: "get",
             headers: {
                 "Authorization": process.env.API_AUTH as string
             }
-        })
-
-        const { data }: { data: TUserPlaylist[] } = await res.json()
+        }, FetchResultTypes.JSON)
 
         if (!data || !data.length) return interaction.followUp({
             embeds: [new EmbedBuilder()
