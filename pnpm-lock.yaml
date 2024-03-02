@@ -27,8 +27,8 @@ dependencies:
     specifier: ^4.0.0
     version: 4.0.2
   '@sapphire/plugin-hmr':
-    specifier: ^2.0.2
-    version: 2.0.3
+    specifier: ^3.0.0
+    version: 3.0.1
   '@sapphire/plugin-logger':
     specifier: ^4.0.0
     version: 4.0.2
@@ -310,8 +310,8 @@ packages:
       '@skyra/editable-commands': 3.0.1
     dev: false
 
-  /@sapphire/plugin-hmr@2.0.3:
-    resolution: {integrity: sha512-SYOep2Oi9VU8X7WFC4oiMYMIEQeVo7r4ygc+88HBvr4HhmkRccdg3+ACT1k4bt6uBBIgPsG/75hLYNTqezy02g==}
+  /@sapphire/plugin-hmr@3.0.1:
+    resolution: {integrity: sha512-+7hs3tPu5m3B/7heXPXCfWj131OVFmaHDYETOME8CS/VYQ+szIJT+n5qAszyrrdma/Ky3UL4O6q73eh5luT/Rg==}
     engines: {node: '>=v18', npm: '>=7'}
     dependencies:
       chokidar: 3.6.0
