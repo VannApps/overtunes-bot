@@ -1,0 +1,27 @@
+name: Test Build
+on:
+    pull_request:
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+
+        -   name: Install Node.js
+            uses: actions/setup-node@v3
+            with:
+                node-version: 20
+
+        -   name: Install pnpm
+            uses: pnpm/action-setup@v3
+            with:
+                version: 8
+
+        -   name: Check out code
+            uses: actions/checkout@ac593985615ec2ede58e132d2e21d2b1cbd6127c
+
+        -   name: Install dependencies
+            run: pnpm install
+
+        -   name: Build
+            run: pnpm run build
