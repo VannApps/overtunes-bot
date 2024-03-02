@@ -22,7 +22,7 @@ dependencies:
     version: 4.6.0
   '@sapphire/plugin-api':
     specifier: ^5.1.1
-    version: 5.1.1
+    version: 5.2.0
   '@sapphire/plugin-editable-commands':
     specifier: ^3.0.3
     version: 3.0.3
@@ -272,14 +272,14 @@ packages:
       tslib: 2.6.2
     dev: false
 
-  /@sapphire/plugin-api@5.1.1:
-    resolution: {integrity: sha512-txfOKvCQO1J5ldlwleN1dVhs4ATTwefOngbLHWESCSthNsVf/YPKhf2PytwYWzZdr4hhPmqQBgwJFSsilgFxcw==}
-    engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
+  /@sapphire/plugin-api@5.2.0:
+    resolution: {integrity: sha512-20tsxd+f+3+A5VxRb5F1B9rmT+GgUNUTR9//RLOUTXqY7ewc1E+ZS98N5hU5qOd6rgFEcFt73owjnKQ5SMEFuw==}
+    engines: {node: '>=v18', npm: '>=7'}
     dependencies:
       '@types/ws': 8.5.10
-      tldts: 6.0.15
+      tldts: 6.1.11
       tslib: 2.6.2
-      undici: 5.25.2
+      undici: 5.28.3
     dev: false
 
   /@sapphire/plugin-editable-commands@3.0.3:
@@ -1060,15 +1060,15 @@ packages:
     resolution: {integrity: sha512-w89qg7PI8wAdvX60bMDP+bFoD5Dvhm9oLheFp5O4a2QF0cSBGsBX4qZmadPMvVqlLJBBci+WqGGOAPvcDeNSVg==}
     dev: true
 
-  /tldts-core@6.0.15:
-    resolution: {integrity: sha512-8RuyZ9S3kY2NaSx5zfEiURuyM1kipN6xXp/1guWWKwiSqvb/7dNKKjfvF88H3A3wX1pagaNlewK21kpxZt/DPg==}
+  /tldts-core@6.1.11:
+    resolution: {integrity: sha512-ZFcT+/fdEc5VRndQIJtArNBHsaq4udRoeE4E6cwLzGaH0dq7Ng2L7cAoea6riM2uhNFD09EDa1bN8lrfrOBCLg==}
     dev: false
 
-  /tldts@6.0.15:
-    resolution: {integrity: sha512-GMoI6Ae4c8vv7A3lgmD+ubAziHINxn3/X1BTRqfePmTnff2qAaZsGnDMo2OHbDn9psPLmW9SCBISiNzyce6bKw==}
+  /tldts@6.1.11:
+    resolution: {integrity: sha512-AAgE/IWvbsg4Lr4KGFNR7bL/MhQfBlgGV9UBg2uy5mCwSGi5f12eZ7ZydAqv4ACys6pUYjNoV2qfZdcCn4RS+Q==}
     hasBin: true
     dependencies:
-      tldts-core: 6.0.15
+      tldts-core: 6.1.11
     dev: false
 
   /to-regex-range@5.0.1:
