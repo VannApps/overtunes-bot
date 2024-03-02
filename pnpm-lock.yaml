@@ -12,8 +12,8 @@ dependencies:
     specifier: ^3.1.1
     version: 3.2.2
   '@sapphire/discord.js-utilities':
-    specifier: 7.0.2
-    version: 7.0.2
+    specifier: 7.1.6
+    version: 7.1.6
   '@sapphire/fetch':
     specifier: ^2.4.1
     version: 2.4.2
@@ -212,18 +212,18 @@ packages:
       discord-api-types: 0.37.71
     dev: false
 
-  /@sapphire/discord.js-utilities@7.0.2:
-    resolution: {integrity: sha512-GnGy6i65lBXTDu5LUu3YX/7Z5ODZIjP4rx+jPopELoVeqdUS1rMc/hcK+tplgwNaXMiftRVGY6rrdVdijCQKHA==}
+  /@sapphire/discord.js-utilities@7.1.6:
+    resolution: {integrity: sha512-rOSs1xUOSLkqF6MXGtAOFtxYqzCoIIHImMFXftIxIdn38PNsLJNMWjf18bIVRMDMduVXtfROF7PLXxSp/CpLaw==}
     engines: {node: '>=16.6.0', npm: '>=7.0.0'}
     dependencies:
       '@sapphire/discord-utilities': 3.2.2
-      '@sapphire/duration': 1.1.0
-      '@sapphire/utilities': 3.13.0
+      '@sapphire/duration': 1.1.2
+      '@sapphire/utilities': 3.15.3
       tslib: 2.6.2
     dev: false
 
-  /@sapphire/duration@1.1.0:
-    resolution: {integrity: sha512-ATb2pWPLcSgG7bzvT6MglUcDexFSufr2FLXUmhipWGFtZbvDhkopGBIuHyzoGy7LZvL8UY5T6pRLNdFv5pl/Lg==}
+  /@sapphire/duration@1.1.2:
+    resolution: {integrity: sha512-m+DpXedUHdnH3rM6P9Hiyb9dpdXKb8WeTAVIug0QuN8tarQedbymbOor+UFmBfCbKOkoW9HvGK10xDwDvSfKrw==}
     engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
     dev: false
 
@@ -242,7 +242,7 @@ packages:
     dependencies:
       '@discordjs/builders': 1.6.5
       '@sapphire/discord-utilities': 3.2.2
-      '@sapphire/discord.js-utilities': 7.0.2
+      '@sapphire/discord.js-utilities': 7.1.6
       '@sapphire/lexure': 1.1.5
       '@sapphire/pieces': 3.7.0
       '@sapphire/ratelimits': 2.4.7
@@ -370,6 +370,11 @@ packages:
   /@sapphire/utilities@3.13.0:
     resolution: {integrity: sha512-BD5ycPjZX5dXxrAb90dJTY8ukpPVBXgU17gA5ghK2memS4hwAzFYpvK+R+6zh4d6HYIKVuqrVhGXjvZenAa/Aw==}
     engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
+    dev: false
+
+  /@sapphire/utilities@3.15.3:
+    resolution: {integrity: sha512-K5dFGOB5XvblXFN+Av+Tch/dVBAifmxtZ9/2mFo8VqzbiaFJIRUuoPAoNsp8pWYaU423yV8bfD8WsCSNd9w1YQ==}
+    engines: {node: '>=v14.0.0'}
     dev: false
 
   /@skyra/editable-commands@3.0.1:
