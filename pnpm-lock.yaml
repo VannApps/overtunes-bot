@@ -60,8 +60,8 @@ dependencies:
     specifier: ^5.3.2
     version: 5.3.2
   kazagumo:
-    specifier: ^2.3.2
-    version: 2.4.0
+    specifier: ^3.0.0
+    version: 3.0.1
   kazagumo-spotify:
     specifier: ^1.2.0
     version: 1.2.1
@@ -159,7 +159,7 @@ packages:
       '@vladfrangu/async_event_emitter': 2.2.4
       discord-api-types: 0.37.61
       tslib: 2.6.2
-      ws: 8.14.2
+      ws: 8.16.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -781,6 +781,17 @@ packages:
       - utf-8-validate
     dev: false
 
+  /kazagumo@3.0.1:
+    resolution: {integrity: sha512-I4eD7JOScqY+xtAE8O5M5d5/ro18wv4j9GHwNvQKW7yGL5eGlgy/LGgdlWCWg+webEtcagImYOIaH5x1c3poTw==}
+    engines: {node: '>=16.5.0 <=20'}
+    dependencies:
+      events: 3.3.0
+      shoukaku: 4.0.1
+    transitivePeerDependencies:
+      - bufferutil
+      - utf-8-validate
+    dev: false
+
   /kleur@3.0.3:
     resolution: {integrity: sha512-eTIzlVOSUR+JxdDFepEYcBMtZ9Qqdef+rnzWdRZuMbOywu5tO2w2N7rqjoANZ5k9vywhL6Br1VRjUIgTQx4E8w==}
     engines: {node: '>=6'}
@@ -1001,6 +1012,16 @@ packages:
     transitivePeerDependencies:
       - bufferutil
       - encoding
+      - utf-8-validate
+    dev: false
+
+  /shoukaku@4.0.1:
+    resolution: {integrity: sha512-+Y94AnUFabCkE8O2Y3MSfnVmiiQ1MMVK/DO962Q23KPTWJkuqs+S/CPRQSOPWqo+ISq7teVxGJsSapwnJOrFgQ==}
+    engines: {node: '>=18.0.0', npm: '>=7.0.0'}
+    dependencies:
+      ws: 8.16.0
+    transitivePeerDependencies:
+      - bufferutil
       - utf-8-validate
     dev: false
 
