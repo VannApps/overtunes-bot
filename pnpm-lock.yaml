@@ -18,8 +18,8 @@ dependencies:
     specifier: ^3.0.0
     version: 3.0.2
   '@sapphire/framework':
-    specifier: ^4.6.0
-    version: 4.8.5
+    specifier: ^5.0.0
+    version: 5.0.7
   '@sapphire/plugin-api':
     specifier: ^5.1.1
     version: 5.1.1
@@ -257,15 +257,15 @@ packages:
     engines: {node: '>=v18'}
     dev: false
 
-  /@sapphire/framework@4.8.5:
-    resolution: {integrity: sha512-RvXh3/Mn11D9ZCATG9LxC8LmgDp2zS/ML7rk1vcBKmv57p/X4UaAry4ZRG/CPq23yja/AWNMVn/osZzMtIKGbw==}
+  /@sapphire/framework@5.0.7:
+    resolution: {integrity: sha512-AfCqoW9F5Xu+oAWINfPU25Gm8WVhaz+ETnRXpUCKbfRDSoYT1C8OImbnZeor2HH25DU6KKkKk3A98AfUxzawDA==}
     engines: {node: '>=v18', npm: '>=7'}
     dependencies:
       '@discordjs/builders': 1.7.0
       '@sapphire/discord-utilities': 3.2.2
       '@sapphire/discord.js-utilities': 7.1.6
       '@sapphire/lexure': 1.1.7
-      '@sapphire/pieces': 3.10.0
+      '@sapphire/pieces': 4.2.2
       '@sapphire/ratelimits': 2.4.9
       '@sapphire/result': 2.6.6
       '@sapphire/stopwatch': 1.5.2
@@ -284,8 +284,8 @@ packages:
     engines: {node: '>=v16.0.0', npm: '>=7.0.0'}
     dev: true
 
-  /@sapphire/pieces@3.10.0:
-    resolution: {integrity: sha512-iBaux50dA+VYjtBqmaceWcskdmw7ua51ojEPkyaSJyg2t9ln/Wc9NqYoQheRCWltZeDTERCUBIYYMqDuCs1Okw==}
+  /@sapphire/pieces@4.2.2:
+    resolution: {integrity: sha512-DvAC+zTgm5o41D6iX+jBjMp+rRmoHPKNYnav6v6vQLTxBJb+iFMmup9ZREiuXdrh1ejrmVRZojnnI59xQgezwQ==}
     engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
     dependencies:
       '@discordjs/collection': 1.5.3
