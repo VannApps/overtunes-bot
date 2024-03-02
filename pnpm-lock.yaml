@@ -28,7 +28,7 @@ dependencies:
     version: 3.0.3
   '@sapphire/plugin-hmr':
     specifier: ^2.0.2
-    version: 2.0.2
+    version: 2.0.3
   '@sapphire/plugin-logger':
     specifier: ^3.0.6
     version: 3.0.6
@@ -283,11 +283,11 @@ packages:
       '@skyra/editable-commands': 3.0.1
     dev: false
 
-  /@sapphire/plugin-hmr@2.0.2:
-    resolution: {integrity: sha512-yqGNz/GyHEVPvvjQf8NlS88O5jW3xnUZv4gygNOLAX3WeZjnOdJqlqdjxfWVtWbaClsZt+adr3vKGlYFt7jGDg==}
-    engines: {node: '>=16.6.0', npm: '>=7.0.0'}
+  /@sapphire/plugin-hmr@2.0.3:
+    resolution: {integrity: sha512-SYOep2Oi9VU8X7WFC4oiMYMIEQeVo7r4ygc+88HBvr4HhmkRccdg3+ACT1k4bt6uBBIgPsG/75hLYNTqezy02g==}
+    engines: {node: '>=v18', npm: '>=7'}
     dependencies:
-      chokidar: 3.5.3
+      chokidar: 3.6.0
     dev: false
 
   /@sapphire/plugin-logger@3.0.6:
@@ -445,8 +445,8 @@ packages:
     engines: {node: '>= 0.8'}
     dev: false
 
-  /chokidar@3.5.3:
-    resolution: {integrity: sha512-Dr3sfKRP6oTcjf2JmUmFJfeVMvXBdegxB0iVQ5eb2V10uFJUCAS8OByZdVAyVb8xXNz3GjjTgj9kLWsZTqE6kw==}
+  /chokidar@3.6.0:
+    resolution: {integrity: sha512-7VT13fmjotKpGipCW9JEQAusEPE+Ei8nl6/g4FBAmIm0GOOLMua9NDDo/DWp0ZAxCr3cPq5ZpBqmPAQgDda2Pw==}
     engines: {node: '>= 8.10.0'}
     dependencies:
       anymatch: 3.1.3
