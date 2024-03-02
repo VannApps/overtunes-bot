@@ -67,7 +67,7 @@ dependencies:
     version: 1.2.1
   shoukaku:
     specifier: ^3.4.0
-    version: 3.4.0
+    version: 3.4.2
 
 devDependencies:
   '@sapphire/cli':
@@ -751,7 +751,7 @@ packages:
     resolution: {integrity: sha512-oftAvkQjFEm4J9ID6dDaMA+s7dSPDH4sIyZ5hH1P74l0XC3JXErrCKTXCCzUrAWB6ig0qlsqEE3L+qD2pHbnFg==}
     dependencies:
       kazagumo: 2.3.2
-      shoukaku: 3.4.0
+      shoukaku: 3.4.2
       undici: 5.28.3
     transitivePeerDependencies:
       - bufferutil
@@ -764,7 +764,7 @@ packages:
     engines: {node: '>=16.5.0'}
     dependencies:
       events: 3.3.0
-      shoukaku: 3.4.0
+      shoukaku: 3.4.2
     transitivePeerDependencies:
       - bufferutil
       - encoding
@@ -982,12 +982,12 @@ packages:
     engines: {node: '>=8'}
     dev: true
 
-  /shoukaku@3.4.0:
-    resolution: {integrity: sha512-IxkicImqMy7fu2QDXsQaqajR66oI2xL4FFEKaxIKLSPZTs/51ZlmsevnvwcZdABm+mfVkWFNQJotP1WcBeZ+Dg==}
+  /shoukaku@3.4.2:
+    resolution: {integrity: sha512-+HQvFGXP/1vKZs0IFBkHgzJ2WNYlxtPCK8i05iyliVXskoViKM3n1j1/dznFzx0m9LJxedsypYJsPiDdMgSlHg==}
     engines: {node: '>=16.0.0', npm: '>=7.0.0'}
     dependencies:
       node-fetch: 2.7.0
-      ws: 8.14.2
+      ws: 8.16.0
     transitivePeerDependencies:
       - bufferutil
       - encoding
@@ -1146,6 +1146,19 @@ packages:
 
   /ws@8.14.2:
     resolution: {integrity: sha512-wEBG1ftX4jcglPxgFCMJmZ2PLtSbJ2Peg6TmpJFTbe9GZYOQCDPdMYu/Tm0/bGZkw8paZnJY45J4K2PZrLYq8g==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+    dev: false
+
+  /ws@8.16.0:
+    resolution: {integrity: sha512-HS0c//TP7Ina87TfiPUz1rQzMhHrl/SG2guqRcTOIUYD2q8uhUdNHZYJUaQ8aTGPzCh+c6oawMKW35nFl1dxyQ==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
