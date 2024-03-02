@@ -25,7 +25,7 @@ dependencies:
     version: 5.1.1
   '@sapphire/plugin-editable-commands':
     specifier: ^3.0.3
-    version: 3.0.3
+    version: 3.1.0
   '@sapphire/plugin-hmr':
     specifier: ^2.0.2
     version: 2.0.3
@@ -282,9 +282,9 @@ packages:
       undici: 5.25.2
     dev: false
 
-  /@sapphire/plugin-editable-commands@3.0.3:
-    resolution: {integrity: sha512-YjvnkqM9mRy41J/4l23VQh0Bh0jguJJnlaKBjR/Qd2/0z9EGuqCvAgnu+S1HfvN3nSnVCzO11u/Z/Lp31Qfc8A==}
-    engines: {node: '>=16.6.0', npm: '>=7.0.0'}
+  /@sapphire/plugin-editable-commands@3.1.0:
+    resolution: {integrity: sha512-LZ7ya71WDdnzoHzg882sSwRJdu94rNdjscNHVRRawSUrlA6lGYpr1WeJ4rwZpC8X5C/LtVSubtzKSYDsj/krwA==}
+    engines: {node: '>=v18', npm: '>=7'}
     dependencies:
       '@skyra/editable-commands': 3.0.1
     dev: false
