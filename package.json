@@ -11,7 +11,7 @@
     "@sapphire/discord.js-utilities": "7.1.6",
     "@sapphire/fetch": "^3.0.0",
     "@sapphire/framework": "^5.0.0",
-    "@sapphire/plugin-api": "^5.1.1",
+    "@sapphire/plugin-api": "^6.0.0",
     "@sapphire/plugin-editable-commands": "^3.0.3",
     "@sapphire/plugin-hmr": "^2.0.2",
     "@sapphire/plugin-logger": "^3.0.6",
