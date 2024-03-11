@@ -1,8 +1,6 @@
 import { ApplyOptions } from '@sapphire/decorators';
 import { Listener, Store, ListenerOptions } from '@sapphire/framework';
 import { blue, gray, green, magenta, magentaBright, white, yellow } from 'colorette';
-import * as Sentry from '@sentry/node';
-import { nodeProfilingIntegration } from "@sentry/profiling-node";
 
 const dev = process.env.NODE_ENV !== 'production';
 
@@ -15,15 +13,6 @@ export class readyEvent extends Listener {
     private readonly style = dev ? yellow : blue;
 
     public override run() {
-        Sentry.init({
-            dsn: "https://0b6e798fbe9197e32c4d3a654fcae625@o4506892318081024.ingest.us.sentry.io/4506892322209792",
-            integrations: [
-                nodeProfilingIntegration(),
-            ],
-            tracesSampleRate: 1.0,
-            profilesSampleRate: 1.0,
-        });
-
         this.printBanner();
         this.printStoreDebugInformation();
 
