@@ -17,6 +17,8 @@
     "@sapphire/plugin-logger": "^4.0.0",
     "@sapphire/plugin-subcommands": "^6.0.0",
     "@sapphire/utilities": "^3.13.0",
+    "@sentry/node": "^7.106.0",
+    "@sentry/profiling-node": "^7.106.0",
     "@skyra/env-utilities": "^1.2.1",
     "@top-gg/sdk": "^3.1.6",
     "axios": "^1.6.2",
