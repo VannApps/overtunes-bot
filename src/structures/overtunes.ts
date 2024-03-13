@@ -75,7 +75,7 @@ class Overtunes extends SapphireClient {
                 searchMarket: 'US',
             }),
         ],
-        defaultSearchEngine: "youtube",
+        defaultSearchEngine: "youtube_music",
         send: (guildId, payload) => this.guilds.cache.get(guildId)?.shard.send(payload),
     }, new Connectors.DiscordJS(this), [
         {
