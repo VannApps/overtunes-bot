@@ -60,14 +60,14 @@ dependencies:
     specifier: ^5.3.2
     version: 5.3.2
   kazagumo:
-    specifier: ^2.4.0
-    version: 2.4.0
+    specifier: ^3.0.1
+    version: 3.0.1
   kazagumo-spotify:
-    specifier: ^1.2.1
-    version: 1.2.1
+    specifier: ^2.0.1
+    version: 2.0.1
   shoukaku:
-    specifier: ^3.4.2
-    version: 3.4.2
+    specifier: ^4.0.1
+    version: 4.0.1
 
 devDependencies:
   '@sapphire/cli':
@@ -745,27 +745,25 @@ packages:
       argparse: 2.0.1
     dev: true
 
-  /kazagumo-spotify@1.2.1:
-    resolution: {integrity: sha512-oftAvkQjFEm4J9ID6dDaMA+s7dSPDH4sIyZ5hH1P74l0XC3JXErrCKTXCCzUrAWB6ig0qlsqEE3L+qD2pHbnFg==}
+  /kazagumo-spotify@2.0.1:
+    resolution: {integrity: sha512-HKT38Hq/NZOXJHfAoonHYWlP5QYl29mIX/ZB6ipQyK9xwFcnnkXGFnFk3WkQUn6ND7t0X5mKbM9zwqQtjlb3/g==}
     dependencies:
-      kazagumo: 2.4.0
-      shoukaku: 3.4.2
+      kazagumo: 3.0.1
+      shoukaku: 4.0.1
       undici: 5.28.3
     transitivePeerDependencies:
       - bufferutil
-      - encoding
       - utf-8-validate
     dev: false
 
-  /kazagumo@2.4.0:
-    resolution: {integrity: sha512-l35i2imIpHWbag2qDMem6ShmAJ8C7EdCuQjmeYqVYSR7bFstMqJUpcu6wgGiD3KVNX8OG4FTuXuZZkldX0po1A==}
-    engines: {node: '>=16.5.0'}
+  /kazagumo@3.0.1:
+    resolution: {integrity: sha512-I4eD7JOScqY+xtAE8O5M5d5/ro18wv4j9GHwNvQKW7yGL5eGlgy/LGgdlWCWg+webEtcagImYOIaH5x1c3poTw==}
+    engines: {node: '>=16.5.0 <=20'}
     dependencies:
       events: 3.3.0
-      shoukaku: 3.4.2
+      shoukaku: 4.0.1
     transitivePeerDependencies:
       - bufferutil
-      - encoding
       - utf-8-validate
     dev: false
 
@@ -833,18 +831,6 @@ packages:
   /node-cleanup@2.1.2:
     resolution: {integrity: sha512-qN8v/s2PAJwGUtr1/hYTpNKlD6Y9rc4p8KSmJXyGdYGZsDGKXrGThikLFP9OCHFeLeEpQzPwiAtdIvBLqm//Hw==}
     dev: true
-
-  /node-fetch@2.7.0:
-    resolution: {integrity: sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==}
-    engines: {node: 4.x || >=6.0.0}
-    peerDependencies:
-      encoding: ^0.1.0
-    peerDependenciesMeta:
-      encoding:
-        optional: true
-    dependencies:
-      whatwg-url: 5.0.0
-    dev: false
 
   /normalize-path@3.0.0:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
@@ -980,15 +966,13 @@ packages:
     engines: {node: '>=8'}
     dev: true
 
-  /shoukaku@3.4.2:
-    resolution: {integrity: sha512-+HQvFGXP/1vKZs0IFBkHgzJ2WNYlxtPCK8i05iyliVXskoViKM3n1j1/dznFzx0m9LJxedsypYJsPiDdMgSlHg==}
-    engines: {node: '>=16.0.0', npm: '>=7.0.0'}
+  /shoukaku@4.0.1:
+    resolution: {integrity: sha512-+Y94AnUFabCkE8O2Y3MSfnVmiiQ1MMVK/DO962Q23KPTWJkuqs+S/CPRQSOPWqo+ISq7teVxGJsSapwnJOrFgQ==}
+    engines: {node: '>=18.0.0', npm: '>=7.0.0'}
     dependencies:
-      node-fetch: 2.7.0
       ws: 8.16.0
     transitivePeerDependencies:
       - bufferutil
-      - encoding
       - utf-8-validate
     dev: false
 
@@ -1059,10 +1043,6 @@ packages:
     engines: {node: '>=0.6'}
     dev: false
 
-  /tr46@0.0.3:
-    resolution: {integrity: sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==}
-    dev: false
-
   /ts-mixer@6.0.4:
     resolution: {integrity: sha512-ufKpbmrugz5Aou4wcr5Wc1UUFWOLhq+Fm6qa6P0w0K5Qw2yhaUoiWszhCVuNQyNwrlGiscHOmqYoAox1PtvgjA==}
     dev: false
@@ -1115,17 +1095,6 @@ packages:
   /unpipe@1.0.0:
     resolution: {integrity: sha512-pjy2bYhSsufwWlKwPc+l3cN7+wuJlK6uz0YdJEOlQDbl6jo/YlPi4mb8agUkVC8BF7V8NuzeyPNqRksA3hztKQ==}
     engines: {node: '>= 0.8'}
-    dev: false
-
-  /webidl-conversions@3.0.1:
-    resolution: {integrity: sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==}
-    dev: false
-
-  /whatwg-url@5.0.0:
-    resolution: {integrity: sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw==}
-    dependencies:
-      tr46: 0.0.3
-      webidl-conversions: 3.0.1
     dev: false
 
   /which@2.0.2:
