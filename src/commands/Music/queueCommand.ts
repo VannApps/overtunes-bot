@@ -1,10 +1,10 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Command, CommandOptions } from "@sapphire/framework";
 import { ChatInputCommandInteraction } from "discord.js";
-import { toColonNotation } from "../../lib/convertTime";
-import { formatTitle } from "../../lib/formatTitle";
+import { toColonNotation } from "@lib/convertTime";
+import { formatTitle } from "@lib/formatTitle";
 import { KazagumoPlayer, KazagumoTrack } from "kazagumo";
-import createQueueButton from "../../lib/queueButtons";
+import createQueueButton from "@lib/queueButtons";
 
 @ApplyOptions<CommandOptions>({
     name: "queue",

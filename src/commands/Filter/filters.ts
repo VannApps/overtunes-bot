@@ -2,7 +2,7 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { Command } from "@sapphire/framework";
 import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
 import { EmbedBuilder } from "discord.js";
-import { playerFiters } from "../../types/playerFIlters";
+import { playerFiters } from "@typings/playerFIlters";
 
 @ApplyOptions<SubcommandOptions>({
     name: "filter",

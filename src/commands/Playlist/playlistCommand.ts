@@ -1,12 +1,13 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
 import { EmbedBuilder } from "discord.js";
-import createPlaylistButton from "../../lib/playlistButtons";
-import { formatTitle } from "../../lib/formatTitle";
-import { toColonNotation } from "../../lib/convertTime";
-import { TUserPlaylist } from "../../types/userPlaylists";
+import createPlaylistButton from "@lib/playlistButtons";
+import { formatTitle } from "@lib/formatTitle";
+import { toColonNotation } from "@lib/convertTime";
+import { TUserPlaylist } from "@typings/userPlaylists";
 import axios, { AxiosError } from "axios";
 import { FetchResultTypes, fetch } from "@sapphire/fetch";
+import { apiAuth, apiBaseUrl } from "@config/env";
 
 @ApplyOptions<SubcommandOptions>({
     name: "playlist",
@@ -97,10 +98,10 @@ export class PlaylistCommand extends Subcommand {
     public async chatInputList(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
         await interaction.deferReply();
 
-        let { data }: { data: TUserPlaylist[] } = await fetch(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}`, {
+        let { data }: { data: TUserPlaylist[] } = await fetch(`${apiBaseUrl}/playlist/${interaction.user.id}`, {
             method: "get",
             headers: {
-                "Authorization": process.env.API_AUTH as string
+                "Authorization": apiAuth as string
             }
         }, FetchResultTypes.JSON)
 
@@ -126,12 +127,12 @@ export class PlaylistCommand extends Subcommand {
         await interaction.deferReply();
         const name = interaction.options.getString('name', true);
 
-        return axios.put(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}`, {
+        return axios.put(`${apiBaseUrl}/playlist/${interaction.user.id}`, {
             name: name
         }, {
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": process.env.API_AUTH as string
+                "Authorization": apiAuth as string
             }
         }).then(() => {
             return interaction.followUp({
@@ -157,10 +158,10 @@ export class PlaylistCommand extends Subcommand {
         await interaction.deferReply();
         const name = interaction.options.getString('name')!;
 
-        return axios.delete(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}`, {
+        return axios.delete(`${apiBaseUrl}/playlist/${interaction.user.id}`, {
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": process.env.API_AUTH as string
+                "Authorization": apiAuth as string
             },
             data: {
                 name: name
@@ -190,13 +191,13 @@ export class PlaylistCommand extends Subcommand {
         const name = interaction.options.getString('name')!;
         const newName = interaction.options.getString('new_name')!;
 
-        return axios.patch(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}`, {
+        return axios.patch(`${apiBaseUrl}/playlist/${interaction.user.id}`, {
             old_name: name,
             new_name: newName
         }, {
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": process.env.API_AUTH as string
+                "Authorization": apiAuth as string
             }
         }).then(() => {
             return interaction.followUp({
@@ -229,12 +230,12 @@ export class PlaylistCommand extends Subcommand {
             ]
         });
 
-        return axios.post(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}`, {
+        return axios.post(`${apiBaseUrl}/playlist/${interaction.user.id}`, {
             name: name,
         }, {
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": process.env.API_AUTH as string
+                "Authorization": apiAuth as string
             }
         }).then(response => {
             const playlist = response.data.data

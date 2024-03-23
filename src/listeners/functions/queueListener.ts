@@ -1,12 +1,12 @@
 import { Listener, ListenerOptions } from "@sapphire/framework";
 import { Interaction } from "discord.js";
 import { KazagumoPlayer, KazagumoTrack } from "kazagumo";
-import { formatTitle } from "../../lib/formatTitle";
-import { playerQueueButtonId } from "../../types/playerQueue";
-import { toColonNotation } from "../../lib/convertTime";
+import { formatTitle } from "@lib/formatTitle";
+import { playerQueueButtonId } from "@typings/playerQueue";
+import { toColonNotation } from "@lib/convertTime";
 import { ApplyOptions } from "@sapphire/decorators";
-import createQueueButton from "../../lib/queueButtons";
-import { commandType } from "../../types/commandType";
+import createQueueButton from "@lib/queueButtons";
+import { commandType } from "@typings/commandType";
 
 @ApplyOptions<ListenerOptions>({
     event: "interactionCreate"

@@ -7,9 +7,10 @@ import { Partials, GatewayIntentBits, ActivityType } from "discord.js";
 import { join, resolve } from "path";
 import Spotify from 'kazagumo-spotify';
 import { Redis } from 'ioredis';
-import { playerCache } from '../types/playerCache';
-import { TGuildSetting } from '../types/guildSetting';
-import { playerData } from '../types/playerData';
+import { playerCache } from '@typings/playerCache';
+import { TGuildSetting } from '@typings/guildSetting';
+import { playerData } from '@typings/playerData';
+import { apiAuth, apiBaseUrl, dev, redisUrl } from '@config/env';
 
 declare module 'shoukaku' {
     interface Track {
@@ -57,7 +58,7 @@ class Overtunes extends SapphireClient {
             caseInsensitivePrefixes: true,
             caseInsensitiveCommands: true,
             logger: {
-                level: process.env.NODE_ENV !== 'production' ? LogLevel.Debug : LogLevel.Info
+                level: dev ? LogLevel.Debug : LogLevel.Info
             },
         });
 
@@ -86,7 +87,7 @@ class Overtunes extends SapphireClient {
         }
     ]);
 
-    private playerCacheRedis = new Redis(process.env.REDIS_URL as string)
+    private playerCacheRedis = new Redis(redisUrl as string)
 
     public playerCache = {
         set: async (player: KazagumoPlayer): Promise<KazagumoPlayer> => {
@@ -146,17 +147,17 @@ class Overtunes extends SapphireClient {
     }
 
     public guildSetting = async (guildId: string): Promise<TGuildSetting> => {
-        return fetch(`${process.env.API_BASE_URL}/guild/${guildId}`, {
+        return fetch(`${apiBaseUrl}/guild/${guildId}`, {
             method: "get",
             headers: {
-                "Authorization": process.env.API_AUTH as string
+                "Authorization": apiAuth as string
             }
         }).then(async (data) => {
             if (data.status === 404) {
-                return fetch(`${process.env.API_BASE_URL}/guild/${guildId}`, {
+                return fetch(`${apiBaseUrl}/guild/${guildId}`, {
                     method: "put",
                     headers: {
-                        "Authorization": process.env.API_AUTH as string
+                        "Authorization": apiAuth as string
                     }
                 }).then(async (res) => {
                     const response = await res.json()

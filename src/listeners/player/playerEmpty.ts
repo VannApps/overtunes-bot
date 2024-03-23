@@ -1,7 +1,7 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
 import { KazagumoPlayer } from "kazagumo";
-import { playerData } from "../../types/playerData";
+import { playerData } from "@typings/playerData";
 import { EmbedBuilder, TextBasedChannel } from "discord.js";
 const config = require("../../../config.json");
 

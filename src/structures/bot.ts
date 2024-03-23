@@ -1,3 +1,4 @@
+import { discordToken } from "@config/env";
 import Overtunes from "./overtunes";
 
-new Overtunes().login(process.env.DISCORD_TOKEN)
+new Overtunes().login(discordToken)

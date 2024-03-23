@@ -2,8 +2,8 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
 import { EmbedBuilder, TextBasedChannel, userMention } from "discord.js";
 import { KazagumoPlayer, KazagumoTrack } from "kazagumo";
-import { playerData } from "../../types/playerData";
-import { formatTitle } from "../../lib/formatTitle";
+import { playerData } from "@typings/playerData";
+import { formatTitle } from "@lib/formatTitle";
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager,

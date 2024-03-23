@@ -1,7 +1,7 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
 import { KazagumoTrack } from "kazagumo";
-import { playerData } from "../../types/playerData";
+import { playerData } from "@typings/playerData";
 import { Message, TextBasedChannel, VoiceBasedChannel } from "discord.js";
 
 @ApplyOptions<ListenerOptions>({

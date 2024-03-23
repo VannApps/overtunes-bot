@@ -1,7 +1,7 @@
 import { ApplyOptions } from '@sapphire/decorators';
 import { Command, CommandOptions } from '@sapphire/framework';
 import { Client, EmbedBuilder } from 'discord.js';
-import prettyMilliseconds from '../../lib/prettyMillisecond';
+import prettyMilliseconds from '@lib/prettyMillisecond';
 
 @ApplyOptions<CommandOptions>({
     name: "shard",
