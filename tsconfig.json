@@ -10,14 +10,15 @@
 		"tsBuildInfoFile": "dist/.tsbuildinfo",
 		"skipLibCheck": true,
 		"skipDefaultLibCheck": true,
+		"baseUrl": ".",
 		"paths": {
-			"@config/*": [
+			"#config/*": [
 				"./src/config/*"
 			],
-			"@lib/*": [
+			"#lib/*": [
 				"./src/lib/*"
 			],
-			"@typings/*": [
+			"#typings/*": [
 				"./src/types/*"
 			],
 		}
