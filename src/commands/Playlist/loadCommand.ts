@@ -3,8 +3,8 @@ import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
 import axios from "axios";
 import { EmbedBuilder } from "discord.js";
 import { KazagumoTrack } from "kazagumo";
-import { TUserPlaylist } from "@typings/userPlaylists";
-import { apiAuth, apiBaseUrl } from "@config/env";
+import { TUserPlaylist } from "#typings/userPlaylists";
+import { apiAuth, apiBaseUrl } from "#config/env";
 
 @ApplyOptions<SubcommandOptions>({
     name: "Load",
@@ -72,8 +72,9 @@ export class PlaylistCommand extends Subcommand {
 
             const queue = playlist.songs.map(song => (
                 new KazagumoTrack({
-                    track: song.track as string,
+                    encoded: song.track as string,
                     info: {
+                        position: 0,
                         author: song.info.author as string,
                         identifier: song.info.identifier,
                         isSeekable: song.info.isSeekable,
@@ -83,7 +84,8 @@ export class PlaylistCommand extends Subcommand {
                         title: song.info.title,
                         uri: song.info.uri,
                     },
-                    requester: interaction.user
+                    requester: interaction.user,
+                    pluginInfo: undefined
                 },
                     interaction.user.id
                 )))

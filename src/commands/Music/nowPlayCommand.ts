@@ -1,9 +1,9 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Command, CommandOptions } from "@sapphire/framework";
 import { ChatInputCommandInteraction, EmbedBuilder, userMention } from "discord.js";
-import { toColonNotation } from "@lib/convertTime";
-import { progressBar } from "@lib/progressBar";
-import { formatTitle } from "@lib/formatTitle";
+import { toColonNotation } from "#lib/convertTime";
+import { progressBar } from "#lib/progressBar";
+import { formatTitle } from "#lib/formatTitle";
 
 @ApplyOptions<CommandOptions>({
     name: "nowplaying",

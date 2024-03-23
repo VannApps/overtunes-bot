@@ -1,13 +1,13 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
 import { EmbedBuilder } from "discord.js";
-import createPlaylistButton from "@lib/playlistButtons";
-import { formatTitle } from "@lib/formatTitle";
-import { toColonNotation } from "@lib/convertTime";
-import { TUserPlaylist } from "@typings/userPlaylists";
+import createPlaylistButton from "#lib/playlistButtons";
+import { formatTitle } from "#lib/formatTitle";
+import { toColonNotation } from "#lib/convertTime";
+import { TUserPlaylist } from "#typings/userPlaylists";
 import axios, { AxiosError } from "axios";
 import { FetchResultTypes, fetch } from "@sapphire/fetch";
-import { apiAuth, apiBaseUrl } from "@config/env";
+import { apiAuth, apiBaseUrl } from "#config/env";
 
 @ApplyOptions<SubcommandOptions>({
     name: "playlist",

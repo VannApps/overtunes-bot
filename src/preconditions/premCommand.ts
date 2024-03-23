@@ -2,7 +2,7 @@ import { Precondition, PreconditionOptions, Result, UserError } from '@sapphire/
 import type { ChatInputCommandInteraction } from 'discord.js';
 import { ApplyOptions } from "@sapphire/decorators";
 import { Api } from "@top-gg/sdk";
-import { topGGToken } from '@config/env';
+import { topGGToken } from '#config/env';
 const config = require("../../config.json");
 
 @ApplyOptions<PreconditionOptions>({

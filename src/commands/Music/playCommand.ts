@@ -1,7 +1,7 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Command, CommandOptions } from "@sapphire/framework";
 import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
-import { formatTitle } from "@lib/formatTitle";
+import { formatTitle } from "#lib/formatTitle";
 
 @ApplyOptions<CommandOptions>({
     name: "play",

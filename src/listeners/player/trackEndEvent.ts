@@ -1,7 +1,7 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
 import { KazagumoPlayer } from "kazagumo";
-import { playerData } from "@typings/playerData";
+import { playerData } from "#typings/playerData";
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager,

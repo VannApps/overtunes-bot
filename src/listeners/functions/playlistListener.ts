@@ -1,13 +1,13 @@
 import { Listener, ListenerOptions } from "@sapphire/framework";
 import { Interaction } from "discord.js";
-import { formatTitle } from "@lib/formatTitle";
-import { toColonNotation } from "@lib/convertTime";
+import { formatTitle } from "#lib/formatTitle";
+import { toColonNotation } from "#lib/convertTime";
 import { ApplyOptions } from "@sapphire/decorators";
-import { commandType } from "@typings/commandType";
-import { playlistCommand } from "@typings/playlistCommandType";
-import createPlaylistButton from "@lib/playlistButtons";
+import { commandType } from "#typings/commandType";
+import { playlistCommand } from "#typings/playlistCommandType";
+import createPlaylistButton from "#lib/playlistButtons";
 import axios from "axios";
-import { apiAuth, apiBaseUrl } from "@config/env";
+import { apiAuth, apiBaseUrl } from "#config/env";
 
 @ApplyOptions<ListenerOptions>({
     event: "interactionCreate"

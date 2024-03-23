@@ -8,7 +8,6 @@ import { KazagumoPlayer } from "kazagumo";
 })
 
 export class trackEvent extends Listener {
-    public async run(player: KazagumoPlayer) {
-        await this.container.client.playerCache.set(player)
+    public async run(_player: KazagumoPlayer) {
     }
 }

@@ -1,9 +1,9 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
 import { EmbedBuilder, PermissionFlagsBits } from "discord.js";
-import { TGuildSetting } from "@typings/guildSetting";
+import { TGuildSetting } from "#typings/guildSetting";
 import { FetchResultTypes, fetch } from "@sapphire/fetch";
-import { apiAuth, apiBaseUrl } from "@config/env";
+import { apiAuth, apiBaseUrl } from "#config/env";
 
 @ApplyOptions<SubcommandOptions>({
     name: "setting",

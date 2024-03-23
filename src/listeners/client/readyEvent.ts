@@ -1,7 +1,7 @@
 import { ApplyOptions } from '@sapphire/decorators';
 import { Listener, Store, ListenerOptions } from '@sapphire/framework';
 import { blue, gray, green, magenta, magentaBright, white, yellow } from 'colorette';
-import { dev } from '@config/env';
+import { dev } from '#config/env';
 
 @ApplyOptions<ListenerOptions>({
     once: true,

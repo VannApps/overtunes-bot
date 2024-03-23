@@ -1,6 +1,6 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from "discord.js"
-import { commandType } from "@typings/commandType"
-import { playlistCommand } from "@typings/playlistCommandType"
+import { commandType } from "#typings/commandType"
+import { playlistCommand } from "#typings/playlistCommandType"
 
 export default function createPlaylistButton(page: number, playlistName: string) {
     const first = new ButtonBuilder()

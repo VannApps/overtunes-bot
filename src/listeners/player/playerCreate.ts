@@ -10,8 +10,6 @@ import { KazagumoPlayer } from "kazagumo";
 
 export class trackEvent extends Listener {
     public async run(player: KazagumoPlayer) {
-        this.container.client.playerCache.set(player)
-
         if (this.container.client.channels.cache.get(player.voiceId!)?.type === ChannelType.GuildStageVoice) {
             this.container.client.guilds.cache.get(player.guildId)?.members.me?.voice.setSuppressed(false).catch(() => {
                 this.container.client.guilds.cache.get(player.guildId)?.members.me?.voice.setRequestToSpeak(true)
