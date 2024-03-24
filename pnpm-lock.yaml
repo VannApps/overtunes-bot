@@ -60,8 +60,8 @@ dependencies:
     specifier: ^5.3.2
     version: 5.3.2
   kazagumo:
-    specifier: ^3.0.1
-    version: 3.0.1
+    specifier: ^3.0.2
+    version: 3.0.2
   kazagumo-spotify:
     specifier: ^2.0.1
     version: 2.0.1
@@ -748,7 +748,7 @@ packages:
   /kazagumo-spotify@2.0.1:
     resolution: {integrity: sha512-HKT38Hq/NZOXJHfAoonHYWlP5QYl29mIX/ZB6ipQyK9xwFcnnkXGFnFk3WkQUn6ND7t0X5mKbM9zwqQtjlb3/g==}
     dependencies:
-      kazagumo: 3.0.1
+      kazagumo: 3.0.2
       shoukaku: 4.0.1
       undici: 5.28.3
     transitivePeerDependencies:
@@ -756,8 +756,8 @@ packages:
       - utf-8-validate
     dev: false
 
-  /kazagumo@3.0.1:
-    resolution: {integrity: sha512-I4eD7JOScqY+xtAE8O5M5d5/ro18wv4j9GHwNvQKW7yGL5eGlgy/LGgdlWCWg+webEtcagImYOIaH5x1c3poTw==}
+  /kazagumo@3.0.2:
+    resolution: {integrity: sha512-iVJZP2XsS+sVuIJWWOuPP+rzKa4UQdZ6dfPKReVPQny6UembGK8N4CUM7Ny0h7nFKc9er9jTN62q30rCRNURoA==}
     engines: {node: '>=16.5.0 <=20'}
     dependencies:
       events: 3.3.0
