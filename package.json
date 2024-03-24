@@ -45,6 +45,7 @@
   },
   "scripts": {
     "dev": "export NODE_ENV=development && pnpm run build && node dist/index.js",
+    "dev:watch": "export NODE_ENV=development && tsc-watch --onSuccess \"node ./dist/index.js\"",
     "build": "tsc",
     "start": "export NODE_ENV=production && node dist/index.js",
     "watch": "tsc -w",

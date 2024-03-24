@@ -1,7 +1,8 @@
 require('dotenv').config()
 import { Shard, ShardingManager } from "discord.js";
 import { join } from "path";
-import { discordToken } from "#config/env";
+import { dev, discordToken } from "#config/env";
+import { LogLevel, Logger } from "@sapphire/framework";
 
 const shardClient = new ShardingManager(join(__dirname, "structures", "bot.js"), {
     token: discordToken,
@@ -10,8 +11,10 @@ const shardClient = new ShardingManager(join(__dirname, "structures", "bot.js"),
     mode: "worker"
 })
 
+const log = new Logger(dev ? LogLevel.Debug : LogLevel.Info)
+
 shardClient.on("shardCreate", (shard: Shard) => {
-    console.log(`🏡 Cluster spawned: ${shard.id}`);
+    log.info(`🏡 Cluster spawned: ${shard.id}`);
 })
 
-shardClient.spawn().catch((error: Error) => console.log(`❌ Something error when spawning Shard: ${error.message}`));
+shardClient.spawn().catch((error: Error) => log.fatal(`❌ Something error when spawning Shard: ${error.message}`));

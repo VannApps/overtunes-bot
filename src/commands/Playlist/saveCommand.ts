@@ -112,7 +112,7 @@ export class PlaylistCommand extends Subcommand {
 
         const player = this.container.client.manager.getPlayer(interaction.guild?.id!);
         const currentQueue = player?.queue.filter(song => song.isSeekable && !song.isStream).map(song => (convertKazagumoTrackToTrack(song)))!
-        console.log(currentQueue)
+
         return axios.put(`${apiBaseUrl}/playlist/${interaction.user.id}/multiple`, {
             name: name,
             tracks: currentQueue

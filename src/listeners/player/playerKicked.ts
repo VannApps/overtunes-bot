@@ -12,7 +12,7 @@ export class rawEvent extends Listener {
             const player = this.container.client.manager.players.get(oldState.guild.id);
             if (!player) return;
 
-            player.destroy();
+            player.destroy().catch(() => { })
         }
     }
 }

@@ -15,8 +15,8 @@ export class readyEvent extends Listener {
         this.printBanner();
         this.printStoreDebugInformation();
 
-        process.on('unhandledRejection', error => { console.log(error) });
-        process.on('uncaughtException', error => { console.log(error) }); //well this made for client not crashing when error 
+        process.on('unhandledRejection', error => { this.container.logger.error(error) });
+        process.on('uncaughtException', error => { this.container.logger.error(error) }); //well this made for client not crashing when error 
 
         this.container.logger.info(`🥵 Logged in as ${this.container.client.user?.displayName}`)
         this.container.client.manager.shoukaku.on('error', (name, error) => console.error(`Lavalink ${name}: Error Caught,`, error))

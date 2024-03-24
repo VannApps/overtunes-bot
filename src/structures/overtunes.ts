@@ -1,11 +1,10 @@
 require('dotenv').config()
-import '@sapphire/plugin-hmr/register';
 import { SapphireClient, LogLevel, container } from "@sapphire/framework";
 import { Partials, GatewayIntentBits, ActivityType } from "discord.js";
 import { join, resolve } from "path";
 import { TGuildSetting } from '#typings/guildSetting';
 import { apiAuth, apiBaseUrl, dev } from '#config/env';
-import { KazagumoExtended } from './kazagumo';
+import { KazagumoExtend } from './kazagumo';
 
 declare module 'shoukaku' {
     interface Track {
@@ -47,7 +46,7 @@ class Overtunes extends SapphireClient {
                     },
                 ]
             },
-            typing: false,
+            typing: true,
             failIfNotExists: true,
             baseUserDirectory: resolve(join(__dirname, "..")),
             caseInsensitivePrefixes: true,
@@ -60,7 +59,7 @@ class Overtunes extends SapphireClient {
         container.client = this;
     }
 
-    public manager = new KazagumoExtended(this)
+    public manager = new KazagumoExtend(this)
 
     public guildSetting = async (guildId: string): Promise<TGuildSetting> => {
         return fetch(`${apiBaseUrl}/guild/${guildId}`, {

@@ -1,5 +1,6 @@
 import { ApplyOptions } from '@sapphire/decorators';
 import { Command } from '@sapphire/framework';
+import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
 const config = require("../../../config.json");
 
 @ApplyOptions<Command.Options>({
@@ -15,8 +16,20 @@ export class UserCommand extends Command {
         });
     }
 
+
     public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
         await interaction.deferReply()
-        await interaction.followUp({ content: `**Click here to join support server** [⠀](${config["support_server_link"]} 'Overtunes lounge')` });
+
+        const button = new ButtonBuilder()
+            .setStyle(ButtonStyle.Link)
+            .setLabel('Join support server')
+            .setURL(config["support_server_link"])
+
+        await interaction.followUp({
+            content: `**Click here to join support server**`,
+            components: [
+                new ActionRowBuilder<ButtonBuilder>().addComponents(button)
+            ]
+        });
     }
 }
