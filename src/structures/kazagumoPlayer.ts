@@ -1,7 +1,7 @@
 import { KazagumoPlayerOptions, KazagumoPlayer } from 'kazagumo';
 import { KazagumoExtend } from './kazagumo';
 import { Player } from 'shoukaku';
-// import { KazagumoQueueExtend } from './kazagumoQueue';
+import { KazagumoQueueExtend } from './kazagumoQueue';
 
 class KazagumoPlayerExtend extends KazagumoPlayer {
     public manager: KazagumoExtend;
@@ -15,9 +15,9 @@ class KazagumoPlayerExtend extends KazagumoPlayer {
     ) {
         super(kazagumo, player, {
             ...options,
-            // extends: {
-            //     queue: KazagumoQueueExtend
-            // }
+            extends: {
+                queue: KazagumoQueueExtend
+            }
         }, customData);
 
         this.manager = kazagumo;
