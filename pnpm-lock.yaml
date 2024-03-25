@@ -62,6 +62,12 @@ dependencies:
   kazagumo:
     specifier: ^3.0.2
     version: 3.0.2
+  kazagumo-apple:
+    specifier: ^2.0.2
+    version: 2.0.2
+  kazagumo-deezer:
+    specifier: ^2.0.2
+    version: 2.0.2
   kazagumo-spotify:
     specifier: ^2.0.1
     version: 2.0.1
@@ -744,6 +750,28 @@ packages:
     dependencies:
       argparse: 2.0.1
     dev: true
+
+  /kazagumo-apple@2.0.2:
+    resolution: {integrity: sha512-l7wDjJXU2aW4BBTNvy+bk850DrCCUXFbTOFOmkzpzJfUyWxNjSONzAAkNth5vEDYWBIbUZ8Nj36cemO35FO/wg==}
+    dependencies:
+      axios: 1.6.8
+      kazagumo: 3.0.2
+    transitivePeerDependencies:
+      - bufferutil
+      - debug
+      - utf-8-validate
+    dev: false
+
+  /kazagumo-deezer@2.0.2:
+    resolution: {integrity: sha512-C3zGaSVLebGmkmXfVxqSAXb7i5J0RUmrahU0QM7OSoYycwaHmneoi6WknjqSTg7TrwktMq5NeJeWSAKDVL+4tg==}
+    dependencies:
+      axios: 1.6.8
+      kazagumo: 3.0.2
+    transitivePeerDependencies:
+      - bufferutil
+      - debug
+      - utf-8-validate
+    dev: false
 
   /kazagumo-spotify@2.0.1:
     resolution: {integrity: sha512-HKT38Hq/NZOXJHfAoonHYWlP5QYl29mIX/ZB6ipQyK9xwFcnnkXGFnFk3WkQUn6ND7t0X5mKbM9zwqQtjlb3/g==}
