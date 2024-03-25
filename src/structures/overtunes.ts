@@ -3,7 +3,7 @@ import { SapphireClient, LogLevel, container } from "@sapphire/framework";
 import { Partials, GatewayIntentBits, ActivityType } from "discord.js";
 import { join, resolve } from "path";
 import { TGuildSetting } from '#typings/guildSetting';
-import { apiAuth, apiBaseUrl, dev } from '#config/env';
+import { apiAuth, apiBaseUrl, dev, redisUrl } from '#config/env';
 import { KazagumoExtend } from './kazagumo';
 import { Redis } from 'ioredis';
 
@@ -62,7 +62,7 @@ class Overtunes extends SapphireClient {
 
     public manager = new KazagumoExtend(this)
 
-    public cache = new Redis('rediss://default:AVNS_jhL9GplsOAf5PJvlIAo@redis-2f5b64b9-stevanvincent05-59bf.a.aivencloud.com:15394')
+    public cache = new Redis(redisUrl!)
 
     public guildSetting = async (guildId: string): Promise<TGuildSetting> => {
         return fetch(`${apiBaseUrl}/guild/${guildId}`, {
