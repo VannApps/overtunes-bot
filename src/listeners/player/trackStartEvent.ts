@@ -1,18 +1,18 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
 import { EmbedBuilder, TextBasedChannel, userMention } from "discord.js";
-import { KazagumoPlayer, KazagumoTrack } from "kazagumo";
-import { playerData } from "../../types/playerData";
-import { formatTitle } from "../../lib/formatTitle";
+import { Events, KazagumoPlayer, KazagumoTrack } from "kazagumo";
+import { playerData } from "#typings/playerData";
+import { formatTitle } from "#lib/formatTitle";
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager,
-    event: "playerStart"
+    event: Events.PlayerStart
 })
 
 export class trackEvent extends Listener {
     public async run(player: KazagumoPlayer, track: KazagumoTrack) {
-        const textChannel = this.container.client.channels.cache.get(player.textId) as TextBasedChannel
+        const textChannel = this.container.client.channels.cache.get(player.textId!) as TextBasedChannel
 
         const sendMessage = (await this.container.client.guildSetting(player.guildId)).announceWhenPlay
 

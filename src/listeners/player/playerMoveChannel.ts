@@ -1,9 +1,10 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions } from "@sapphire/framework";
-import { VoiceState } from "discord.js";
+import { Events, VoiceState } from "discord.js";
+import { KazagumoPlayerOptions } from "kazagumo";
 
 @ApplyOptions<ListenerOptions>({
-    name: "voiceStateUpdate"
+    name: Events.VoiceStateUpdate
 })
 
 export class rawEvent extends Listener {
@@ -13,6 +14,18 @@ export class rawEvent extends Listener {
             if (!player) return;
 
             player.setVoiceChannel(newState.channelId!);
+
+            this.container.client.cache.hset(`player:${player.guildId}`,
+                {
+                    player: JSON.stringify({
+                        deaf: false,
+                        guildId: player.guildId,
+                        voiceId: player.voiceId!,
+                        textId: player.textId!,
+                        volume: player.volume,
+                    } satisfies KazagumoPlayerOptions)
+                }
+            )
         }
     }
 }

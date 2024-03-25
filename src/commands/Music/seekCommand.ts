@@ -1,7 +1,7 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Command, CommandOptions } from "@sapphire/framework";
 import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
-import { toColonNotation, toMilliseconds } from "../../lib/convertTime";
+import { toColonNotation, toMilliseconds } from "#lib/convertTime";
 
 @ApplyOptions<CommandOptions>({
     name: "seek",

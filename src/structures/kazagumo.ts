@@ -1,0 +1,33 @@
+import { Kazagumo } from "kazagumo";
+import { Connectors } from "shoukaku";
+import { SapphireClient } from "@sapphire/framework";
+import { KazagumoPlayerExtend } from "./kazagumoPlayer";
+import { plugins } from "./kazagumoPlugins";
+
+
+class KazagumoExtend extends Kazagumo {
+    public constructor(client: SapphireClient) {
+        super({
+            plugins: plugins,
+            extends: {
+                player: KazagumoPlayerExtend
+            },
+            defaultSearchEngine: "youtube_music",
+            send: (guildId, payload) => client.guilds.cache.get(guildId)?.shard.send(payload),
+        }, new Connectors.DiscordJS(client), [
+            {
+                url: "154.38.172.121:2333",
+                auth: "overtunesPrivateLavalink",
+                name: "main",
+                secure: false,
+            }
+        ], {
+            resume: true,
+            resumeTimeout: 3600,
+            moveOnDisconnect: true,
+            resumeByLibrary: true,
+        });
+    }
+}
+
+export { KazagumoExtend };

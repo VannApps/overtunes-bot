@@ -1,8 +1,9 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
 import { EmbedBuilder, PermissionFlagsBits } from "discord.js";
-import { TGuildSetting } from "../../types/guildSetting";
+import { TGuildSetting } from "#typings/guildSetting";
 import { FetchResultTypes, fetch } from "@sapphire/fetch";
+import { apiAuth, apiBaseUrl } from "#config/env";
 
 @ApplyOptions<SubcommandOptions>({
     name: "setting",
@@ -144,11 +145,11 @@ export class SettingCommand extends Subcommand {
     }
 
     private async updateSetting(key: keyof TGuildSetting, value: TGuildSetting[keyof TGuildSetting], guildId: string): Promise<TGuildSetting> {
-        const response = await fetch(`${process.env.API_BASE_URL}/guild/${guildId}`, {
+        const response = await fetch(`${apiBaseUrl}/guild/${guildId}`, {
             method: "post",
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": process.env.API_AUTH as string
+                "Authorization": apiAuth as string
             },
             body: JSON.stringify({
                 [key]: value

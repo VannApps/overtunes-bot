@@ -1,29 +1,31 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
-import { KazagumoPlayer } from "kazagumo";
-import { playerData } from "../../types/playerData";
+import { Events, KazagumoPlayer } from "kazagumo";
+import { playerData } from "#typings/playerData";
 import { EmbedBuilder, TextBasedChannel } from "discord.js";
 const config = require("../../../config.json");
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager,
-    event: "playerEmpty"
+    event: Events.PlayerEmpty
 })
 
 export class trackEvent extends Listener {
     public async run(player: KazagumoPlayer) {
+        this.container.client.cache.hdel(`player:${player.guildId}`, "current");
+
         if (player.data.get(playerData.lastMessage)) {
             player.data.get(playerData.lastMessage).delete();
         }
-
-        this.container.client.playerCache.set(player)
 
         if (player.data.get("timeout")) clearTimeout(player.data.get("timeout"));
 
         const stayInChannel = (await this.container.client.guildSetting(player.guildId)).stayInChannel;
 
         if (player.data.get(playerData.autoPlay)) {
-            const identifier = player.queue.previous?.realUri?.match(/(?<=v=)[^&]+/) ? player.queue.previous?.realUri?.match(/(?<=v=)[^&]+/)![0] : null
+            const identifier = player.queue.previous[0].realUri?.match(/(?<=v=)[^&]+/) ? player.queue.previous[0].realUri?.match(/(?<=v=)[^&]+/)![0] : null
+
+            if (!identifier) return;
 
             const requester = player.data.get(playerData.autoPlayRequester)
             const search = `https://www.youtube.com/watch?v=${identifier}&list=RD${identifier}`;
@@ -39,7 +41,7 @@ export class trackEvent extends Listener {
 
         player.data.set("timeout", setTimeout(() => {
             if (!player.queue.current) {
-                const channel = this.container.client.channels.cache.get(player.textId) as TextBasedChannel;
+                const channel = this.container.client.channels.cache.get(player.textId!) as TextBasedChannel;
 
                 channel.send({
                     embeds: [new EmbedBuilder()

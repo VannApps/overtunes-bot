@@ -2,6 +2,8 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
 import axios, { AxiosError } from "axios";
 import { EmbedBuilder } from "discord.js";
+import { apiAuth, apiBaseUrl } from "#config/env";
+import { convertKazagumoTrackToTrack } from "#lib/convertKazagumoTrack";
 
 @ApplyOptions<SubcommandOptions>({
     name: "save",
@@ -67,15 +69,15 @@ export class PlaylistCommand extends Subcommand {
             ]
         })
 
-        const currentSong = this.container.client.convertKazagumoTrackToTrack(player?.queue.current!)
+        const currentSong = convertKazagumoTrackToTrack(player?.queue.current!)
 
-        return axios.put(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}/single`, {
+        return axios.put(`${apiBaseUrl}/playlist/${interaction.user.id}/single`, {
             name: name,
             ...currentSong
         }, {
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": process.env.API_AUTH as string
+                "Authorization": apiAuth as string
             }
         }).then(() => {
             return interaction.followUp({
@@ -109,15 +111,15 @@ export class PlaylistCommand extends Subcommand {
         });
 
         const player = this.container.client.manager.getPlayer(interaction.guild?.id!);
-        const currentQueue = player?.queue.filter(song => song.isSeekable && !song.isStream).map(song => (this.container.client.convertKazagumoTrackToTrack(song)))!
-        console.log(currentQueue)
-        return axios.put(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}/multiple`, {
+        const currentQueue = player?.queue.filter(song => song.isSeekable && !song.isStream).map(song => (convertKazagumoTrackToTrack(song)))!
+
+        return axios.put(`${apiBaseUrl}/playlist/${interaction.user.id}/multiple`, {
             name: name,
             tracks: currentQueue
         }, {
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": process.env.API_AUTH as string
+                "Authorization": apiAuth as string
             }
         }).then(() => {
             return interaction.followUp({

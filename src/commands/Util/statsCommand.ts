@@ -1,7 +1,7 @@
 import { ApplyOptions } from '@sapphire/decorators';
 import { Command, CommandOptions } from '@sapphire/framework';
 import { EmbedBuilder } from 'discord.js';
-import prettyMilliseconds from '../../lib/prettyMillisecond';
+import prettyMilliseconds from '#lib/prettyMillisecond';
 const config = require("../../../config.json");
 
 @ApplyOptions<CommandOptions>({

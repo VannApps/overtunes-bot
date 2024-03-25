@@ -1,6 +1,6 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from "discord.js"
-import { playerQueueButtonId } from "../types/playerQueue"
-import { commandType } from "../types/commandType"
+import { playerQueueButtonId } from "#typings/playerQueue"
+import { commandType } from "#typings/commandType"
 
 export default function createQueueButton(page: number) {
     const first = new ButtonBuilder()

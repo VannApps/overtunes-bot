@@ -1,11 +1,11 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions } from "@sapphire/framework";
-import { EmbedBuilder, VoiceState } from "discord.js";
+import { EmbedBuilder, Events, VoiceState } from "discord.js";
 import { TextBasedChannelTypes, VoiceBasedChannelTypes } from "@sapphire/discord.js-utilities";
-import { playerData } from "../../types/playerData";
+import { playerData } from "#typings/playerData";
 
 @ApplyOptions<ListenerOptions>({
-    name: "voiceStateUpdate"
+    name: Events.VoiceStateUpdate
 })
 
 export class rawEvent extends Listener {

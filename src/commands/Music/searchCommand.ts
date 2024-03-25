@@ -1,8 +1,8 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Command, CommandOptions } from "@sapphire/framework";
 import { ActionRowBuilder, ChatInputCommandInteraction, EmbedBuilder, Interaction, StringSelectMenuBuilder, StringSelectMenuOptionBuilder } from "discord.js";
-import { toColonNotation } from "../../lib/convertTime";
-import { formatTitle } from "../../lib/formatTitle";
+import { toColonNotation } from "#lib/convertTime";
+import { formatTitle } from "#lib/formatTitle";
 
 @ApplyOptions<CommandOptions>({
     name: "search",

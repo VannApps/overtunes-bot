@@ -1,12 +1,13 @@
 import { Listener, ListenerOptions } from "@sapphire/framework";
 import { Interaction } from "discord.js";
-import { formatTitle } from "../../lib/formatTitle";
-import { toColonNotation } from "../../lib/convertTime";
+import { formatTitle } from "#lib/formatTitle";
+import { toColonNotation } from "#lib/convertTime";
 import { ApplyOptions } from "@sapphire/decorators";
-import { commandType } from "../../types/commandType";
-import { playlistCommand } from "../../types/playlistCommandType";
-import createPlaylistButton from "../../lib/playlistButtons";
+import { commandType } from "#typings/commandType";
+import { playlistCommand } from "#typings/playlistCommandType";
+import createPlaylistButton from "#lib/playlistButtons";
 import axios from "axios";
+import { apiAuth, apiBaseUrl } from "#config/env";
 
 @ApplyOptions<ListenerOptions>({
     event: "interactionCreate"
@@ -22,12 +23,12 @@ export class playlistListener extends Listener {
         if (command !== commandType.playlist) return;
         await interaction.deferUpdate();
 
-        return axios.post(`${process.env.API_BASE_URL}/playlist/${interaction.user.id}`, {
+        return axios.post(`${apiBaseUrl}/playlist/${interaction.user.id}`, {
             name: playlistName,
         }, {
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": process.env.API_AUTH as string
+                "Authorization": apiAuth as string
             }
         }).then(response => {
             const playlist = response.data.data

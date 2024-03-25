@@ -9,7 +9,19 @@
 		"outDir": "dist",
 		"tsBuildInfoFile": "dist/.tsbuildinfo",
 		"skipLibCheck": true,
-		"skipDefaultLibCheck": true
+		"skipDefaultLibCheck": true,
+		"baseUrl": ".",
+		"paths": {
+			"#config/*": [
+				"./src/config/*"
+			],
+			"#lib/*": [
+				"./src/lib/*"
+			],
+			"#typings/*": [
+				"./src/types/*"
+			],
+		}
 	},
 	"include": [
 		"src"
