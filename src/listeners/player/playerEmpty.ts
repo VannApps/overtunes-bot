@@ -1,17 +1,19 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
-import { KazagumoPlayer } from "kazagumo";
+import { Events, KazagumoPlayer } from "kazagumo";
 import { playerData } from "#typings/playerData";
 import { EmbedBuilder, TextBasedChannel } from "discord.js";
 const config = require("../../../config.json");
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager,
-    event: "playerEmpty"
+    event: Events.PlayerEmpty
 })
 
 export class trackEvent extends Listener {
     public async run(player: KazagumoPlayer) {
+        this.container.client.cache.hdel(`player:${player.guildId}`, "current");
+
         if (player.data.get(playerData.lastMessage)) {
             player.data.get(playerData.lastMessage).delete();
         }

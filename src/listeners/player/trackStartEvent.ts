@@ -1,13 +1,13 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
 import { EmbedBuilder, TextBasedChannel, userMention } from "discord.js";
-import { KazagumoPlayer, KazagumoTrack } from "kazagumo";
+import { Events, KazagumoPlayer, KazagumoTrack } from "kazagumo";
 import { playerData } from "#typings/playerData";
 import { formatTitle } from "#lib/formatTitle";
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager,
-    event: "playerStart"
+    event: Events.PlayerStart
 })
 
 export class trackEvent extends Listener {

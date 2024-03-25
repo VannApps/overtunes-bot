@@ -1,9 +1,9 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions } from "@sapphire/framework";
-import { VoiceState } from "discord.js";
+import { Events, VoiceState } from "discord.js";
 
 @ApplyOptions<ListenerOptions>({
-    name: "voiceStateUpdate"
+    name: Events.VoiceStateUpdate
 })
 
 export class rawEvent extends Listener {

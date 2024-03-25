@@ -5,7 +5,7 @@ import { KazagumoQueueExtend } from './kazagumoQueue';
 
 class KazagumoPlayerExtend extends KazagumoPlayer {
     public manager: KazagumoExtend;
-    public opt: KazagumoPlayerOptions;
+    public override queue: KazagumoQueueExtend;
 
     public constructor(
         kazagumo: KazagumoExtend,
@@ -21,12 +21,7 @@ class KazagumoPlayerExtend extends KazagumoPlayer {
         }, customData);
 
         this.manager = kazagumo;
-        this.opt = options;
-    }
-
-    override destroy(): Promise<KazagumoPlayer> {
-        this.manager.cache.del(`player:${this.opt.guildId}`);
-        return super.destroy();
+        this.queue = new KazagumoQueueExtend(this);
     }
 }
 
