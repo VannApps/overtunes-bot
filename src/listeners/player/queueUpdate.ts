@@ -9,22 +9,6 @@ import { KazagumoQueueExtend } from "src/structures/kazagumoQueue";
 })
 
 export class trackEvent extends Listener {
-    public async run(player: KazagumoPlayer, queue: KazagumoQueueExtend) {
-        const creating = await this.container.client.cache.hget(`player:${player.guildId}`, "creating")
-
-        if (creating) return;
-
-        if (!queue.length) {
-            return this.container.client.cache.hset(`player:${player.guildId}`, {
-                queue: JSON.stringify([])
-            })
-        }
-
-        return this.container.client.cache.hset(`player:${player.guildId}`, {
-            queue: JSON.stringify(queue.map(t => ({
-                ...t.getRaw(),
-                requester: t.requester
-            })))
-        })
+    public async run(_player: KazagumoPlayer, _queue: KazagumoQueueExtend) {
     }
 }
