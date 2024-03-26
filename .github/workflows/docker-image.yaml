@@ -1,8 +1,10 @@
 name: Build and Push Docker Image
 on:
-  push:
+  release: 
+    types: [created]
+  
+  push: 
     branches: 
-      - main
       - development
   
 jobs:
