@@ -57,7 +57,9 @@ export class lavalinkEvent extends Listener {
             }
 
             this.container.logger.info(`🎧 ${this.container.client.guilds.cache.get(oldPlayer.player.guildId)?.name}'s player reconnected`)
-            await this.container.client.cache.hdel(guildId, "creating");
+            await this.container.client.cache.hset(guildId, {
+                creating: "false"
+            });
 
             oldPlayer.playerData.data.forEach((val) => {
                 player.data.set(val.name, val.value);
