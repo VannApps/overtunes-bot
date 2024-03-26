@@ -6,8 +6,38 @@ on:
   push: 
     branches: 
       - development
+      - staging
   
 jobs:
   build:
-    uses: VannApps/workflows/.github/workflows/build-and-push-docker-image.yml@main
-    secrets: inherit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@ac593985615ec2ede58e132d2e21d2b1cbd6127c
+
+      - name: Lowercase repository
+        id: repository
+        uses: ASzc/change-string-case-action@d0603cd0a7dd490be678164909f65c7737470a7f
+        with:
+          string: ${{ github.repository }}
+          
+      - name: Create Tags
+        id: tags
+        uses: ASzc/change-string-case-action@d0603cd0a7dd490be678164909f65c7737470a7f
+        with: 
+          string: ${{ github.event_name == 'release' && 'latest' || github.ref_name }}
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@343f7c4344506bcbf9b4de18042ae17996df046d
+        if: ${{ github.event_name != 'pull_request' }}
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@f2a1d5e99d037542a71f64918e516c093c6f3fc4
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/${{ steps.repository.outputs.lowercase }}:${{ steps.tags.outputs.lowercase }}
