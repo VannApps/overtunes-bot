@@ -9,6 +9,6 @@ import { Events, KazagumoPlayer } from "kazagumo";
 
 export class trackEvent extends Listener {
     public async run(player: KazagumoPlayer) {
-        this.container.client.cache.del(`player:${player.guildId}`)
+        await this.container.client.cache.del(`player:${player.guildId}`)
     }
 }

@@ -15,7 +15,7 @@ export class rawEvent extends Listener {
 
             player.setVoiceChannel(newState.channelId!);
 
-            this.container.client.cache.hset(`player:${player.guildId}`,
+            await this.container.client.cache.hset(`player:${player.guildId}`,
                 {
                     player: JSON.stringify({
                         deaf: false,

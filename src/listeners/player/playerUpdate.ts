@@ -10,11 +10,7 @@ import { Events, KazagumoPlayer } from "kazagumo";
 
 export class trackEvent extends Listener {
     public async run(player: KazagumoPlayer) {
-        const creating = await this.container.client.cache.hget(`player:${player.guildId}`, "creating")
-
-        if (creating) return;
-
-        this.container.client.cache.hset(`player:${player.guildId}`, {
+        await this.container.client.cache.hset(`player:${player.guildId}`, {
             current: JSON.stringify({
                 ...player.queue.current?.getRaw(),
                 requester: player.queue.current?.requester
@@ -27,10 +23,10 @@ export class trackEvent extends Listener {
                 position: player.position,
                 data: Array.from(player.data, ([name, value]) => ({ name, value })).filter(data => data.name !== playerData.playerTimeout)
             }),
-            queue: JSON.stringify(player.queue.map(t => ({
+            queue: (player.queue.length ? JSON.stringify(player.queue.map(t => ({
                 ...t.getRaw(),
                 requester: t.requester
-            })))
+            }))) : JSON.stringify([]))
         })
     }
 }

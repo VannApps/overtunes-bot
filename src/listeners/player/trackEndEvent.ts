@@ -10,7 +10,7 @@ import { playerData } from "#typings/playerData";
 
 export class trackEvent extends Listener {
     public async run(player: KazagumoPlayer) {
-        this.container.client.cache.hdel(`player:${player.guildId}`, "current");
+        await this.container.client.cache.hdel(`player:${player.guildId}`, "current");
 
         if (player.data.get(playerData.lastMessage)) {
             player.data.get(playerData.lastMessage).delete();

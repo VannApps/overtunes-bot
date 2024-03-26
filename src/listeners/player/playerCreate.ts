@@ -16,7 +16,7 @@ export class trackEvent extends Listener {
             })
         }
 
-        this.container.client.cache.hset(`player:${player.guildId}`,
+        await this.container.client.cache.hset(`player:${player.guildId}`,
             {
                 player: JSON.stringify({
                     deaf: false,

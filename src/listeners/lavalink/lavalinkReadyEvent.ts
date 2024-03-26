@@ -5,6 +5,14 @@ import { Message, TextBasedChannel, VoiceBasedChannel } from "discord.js";
 import { KazagumoPlayerOptions, KazagumoTrack } from "kazagumo";
 import { Track } from "shoukaku";
 
+interface TOldPlayer {
+    queue: Track[];
+    previous: Track[];
+    player: KazagumoPlayerOptions;
+    current: Track;
+    playerData: { position: number, data: { name: string; value: any }[] };
+}
+
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager.shoukaku,
     event: "ready"
@@ -17,30 +25,41 @@ export class lavalinkEvent extends Listener {
         const players = await this.container.client.cache.keys("*")
 
         const action = players.map(async (guildId) => {
+            const unparsedOldPlayer = await this.container.client.cache.hgetall(guildId);
+            const oldPlayer = Object.entries(unparsedOldPlayer).map(([key, value]) => ({ [key]: JSON.parse(value) })).reduce((a, b) => ({ ...a, ...b }), {}) as TOldPlayer;
+
             await this.container.client.cache.hset(guildId, {
                 creating: "true"
             })
 
-            const oldPlayer: KazagumoPlayerOptions = JSON.parse(await this.container.client.cache.hget(guildId, "player") as string);
+            if (!this.container.client.guilds.cache.get(oldPlayer.player.guildId)) return;
 
-            if (!this.container.client.guilds.cache.get(oldPlayer.guildId)) return;
-
-            const channel = this.container.client.channels.cache.get(oldPlayer.voiceId) as VoiceBasedChannel;
-            const stayInChannel = (await this.container.client.guildSetting(oldPlayer.guildId)).stayInChannel;
+            const channel = this.container.client.channels.cache.get(oldPlayer.player.voiceId) as VoiceBasedChannel;
+            const stayInChannel = (await this.container.client.guildSetting(oldPlayer.player.guildId)).stayInChannel;
 
             if (channel.members.filter(user => !user.user.bot).size === 0 && !stayInChannel) return;
 
-            const player = await this.container.client.manager.createPlayer(oldPlayer)
+            const player = await this.container.client.manager.createPlayer({
+                guildId: oldPlayer.player.guildId,
+                voiceId: oldPlayer.player.voiceId,
+                textId: oldPlayer.player.textId,
+                deaf: oldPlayer.player.deaf,
+                volume: oldPlayer.player.volume,
+                shardId: this.container.client.shard?.ids[0],
+            })
 
-            const oldPlayerCurrent: Track = JSON.parse(await this.container.client.cache.hget(guildId, "current") as string);
-
-            if (oldPlayerCurrent) {
-                player.queue.add(new KazagumoTrack(oldPlayerCurrent, oldPlayerCurrent.requester))
+            if (oldPlayer.current) {
+                player.queue.add(new KazagumoTrack(oldPlayer.current, oldPlayer.current.requester))
             }
 
-            const oldPlayerData: { position: number, data: { name: string; value: any }[] } = JSON.parse(await this.container.client.cache.hget(guildId, "playerData") as string);
+            if (oldPlayer.queue.length) {
+                player.queue.add(oldPlayer.queue.map((track: Track) => (new KazagumoTrack(track, track.requester))))
+            }
 
-            oldPlayerData.data.forEach((val) => {
+            this.container.logger.info(`🎧 ${this.container.client.guilds.cache.get(oldPlayer.player.guildId)?.name}'s player reconnected`)
+            await this.container.client.cache.hdel(guildId, "creating");
+
+            oldPlayer.playerData.data.forEach((val) => {
                 player.data.set(val.name, val.value);
             })
 
@@ -56,21 +75,11 @@ export class lavalinkEvent extends Listener {
                 }
             }
 
-            const oldPlayerQueue = JSON.parse(await this.container.client.cache.hget(guildId, "queue") as string);
-
-            if (oldPlayerQueue.length) {
-                player.queue.add(oldPlayerQueue.map((track: Track) => (new KazagumoTrack(track, track.requester))))
-            }
-
             if (player.queue.current && !player.playing && !player.paused) {
                 player.play(undefined, { noReplace: true }).then(current => {
-                    current.seek(oldPlayerData.position);
+                    current.seek(oldPlayer.playerData.position);
                 })
             };
-
-            this.container.logger.info(`🎧 ${this.container.client.guilds.cache.get(oldPlayer.guildId)?.name}'s player reconnected`)
-
-            await this.container.client.cache.hdel(guildId, "creating");
         })
 
         Promise.all(action)
