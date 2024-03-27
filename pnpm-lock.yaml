@@ -61,7 +61,7 @@ dependencies:
     version: 5.3.2
   kazagumo:
     specifier: ^3.0.2
-    version: 3.0.2
+    version: 3.0.3
   kazagumo-apple:
     specifier: ^2.0.2
     version: 2.0.2
@@ -755,7 +755,7 @@ packages:
     resolution: {integrity: sha512-l7wDjJXU2aW4BBTNvy+bk850DrCCUXFbTOFOmkzpzJfUyWxNjSONzAAkNth5vEDYWBIbUZ8Nj36cemO35FO/wg==}
     dependencies:
       axios: 1.6.8
-      kazagumo: 3.0.2
+      kazagumo: 3.0.3
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -766,7 +766,7 @@ packages:
     resolution: {integrity: sha512-C3zGaSVLebGmkmXfVxqSAXb7i5J0RUmrahU0QM7OSoYycwaHmneoi6WknjqSTg7TrwktMq5NeJeWSAKDVL+4tg==}
     dependencies:
       axios: 1.6.8
-      kazagumo: 3.0.2
+      kazagumo: 3.0.3
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -776,7 +776,7 @@ packages:
   /kazagumo-spotify@2.0.1:
     resolution: {integrity: sha512-HKT38Hq/NZOXJHfAoonHYWlP5QYl29mIX/ZB6ipQyK9xwFcnnkXGFnFk3WkQUn6ND7t0X5mKbM9zwqQtjlb3/g==}
     dependencies:
-      kazagumo: 3.0.2
+      kazagumo: 3.0.3
       shoukaku: 4.0.1
       undici: 5.28.3
     transitivePeerDependencies:
@@ -784,8 +784,8 @@ packages:
       - utf-8-validate
     dev: false
 
-  /kazagumo@3.0.2:
-    resolution: {integrity: sha512-iVJZP2XsS+sVuIJWWOuPP+rzKa4UQdZ6dfPKReVPQny6UembGK8N4CUM7Ny0h7nFKc9er9jTN62q30rCRNURoA==}
+  /kazagumo@3.0.3:
+    resolution: {integrity: sha512-Ky7lRSl056uHcwXUmqHg4ajgvVcdmpVHvzMOXQZL+ZNmuWOLlzVgvI4j/9d9q6BK980BDRl2EWQj+2NJiJp2Dw==}
     engines: {node: '>=16.5.0 <=20'}
     dependencies:
       events: 3.3.0
