@@ -15,11 +15,13 @@ export class readyEvent extends Listener {
         this.printBanner();
         this.printStoreDebugInformation();
 
-        process.on('unhandledRejection', error => {
+        process.on('unhandledRejection', (error) => {
+            console.log(error)
             errorHook(false, error);
         });
 
-        process.on('uncaughtException', error => {
+        process.on('uncaughtException', (error) => {
+            console.log(error)
             errorHook(true, error);
         });
 

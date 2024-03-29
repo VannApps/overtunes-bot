@@ -12,7 +12,7 @@ export class trackEvent extends Listener {
     public async run(player: KazagumoPlayer) {
         const playerCache = JSON.parse(await this.container.client.cache.hget(`player:${player.guildId}`, "creating") as string)
 
-        if (playerCache.creating) return;
+        if (playerCache) return;
 
         this.container.client.cache.hset(`player:${player.guildId}`, {
             current: JSON.stringify({

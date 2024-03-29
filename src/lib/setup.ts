@@ -27,4 +27,4 @@ declare module '@skyra/env-utilities' {
 	interface Env {
 		OWNERS: ArrayString;
 	}
-}
+};

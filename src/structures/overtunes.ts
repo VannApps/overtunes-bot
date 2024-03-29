@@ -1,4 +1,5 @@
 require('dotenv').config()
+import '@sapphire/plugin-api/register';
 import { SapphireClient, LogLevel, container } from "@sapphire/framework";
 import { Partials, GatewayIntentBits, ActivityType } from "discord.js";
 import { join, resolve } from "path";
@@ -34,6 +35,9 @@ class Overtunes extends SapphireClient {
                 Partials.Reaction,
                 Partials.Message
             ],
+            api: {
+                automaticallyConnect: false,
+            },
             defaultCooldown: {
                 delay: 5000,
                 limit: 2

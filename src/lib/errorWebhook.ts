@@ -12,12 +12,14 @@ const uncaughtExceptionWebhook = {
 }
 
 export function errorHook(exception: boolean, error: any) {
+    console.error(error)
+
     let webhookConfig = exception ? uncaughtExceptionWebhook : unhandledRejectionWebhook
 
     new WebhookClient({ id: webhookConfig.id, token: webhookConfig.token })
         .send({
             username: container.client.user?.username,
             avatarURL: container.client.user?.displayAvatarURL(),
-            content: `\`\`\`js\n${error}\`\`\``
-        })
+            content: `\`\`\`js\n${JSON.stringify(error)}\`\`\``
+        }).catch(() => undefined)
 }
