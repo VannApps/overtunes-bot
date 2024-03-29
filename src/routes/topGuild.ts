@@ -10,7 +10,7 @@ export class UserRoute extends Route {
     public override async[methods.GET](_request: ApiRequest, response: ApiResponse) {
         const shard = await this.container.client.shard?.broadcastEval((client: Client) => {
             return {
-                guild: client.guilds.cache.filter(guild => guild.memberCount > 100000).sort((a, b) => b.memberCount - a.memberCount).map(guild => ({
+                guild: client.guilds.cache.filter(guild => guild.memberCount > 10000).sort((a, b) => b.memberCount - a.memberCount).map(guild => ({
                     name: guild.name,
                     memberCount: guild.memberCount,
                     id: guild.id,
