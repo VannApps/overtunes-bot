@@ -48,18 +48,24 @@ export class lavalinkEvent extends Listener {
                 shardId: this.container.client.shard?.ids[0],
             })
 
-            if (oldPlayer.current) {
-                player.queue.add(new KazagumoTrack(oldPlayer.current, oldPlayer.current.requester))
+            try {
+                if (oldPlayer.current) {
+                    player.queue.add(new KazagumoTrack(oldPlayer.current, oldPlayer.current.requester))
+                }
+            } catch {
+                undefined
             }
 
-            if (oldPlayer.queue.length) {
-                player.queue.add(oldPlayer.queue.map((track: Track) => (new KazagumoTrack(track, track.requester))))
+            try {
+                if (oldPlayer.queue.length) {
+                    player.queue.add(oldPlayer.queue.map((track: Track) => (new KazagumoTrack(track, track.requester))))
+                }
+            } catch {
+                undefined
             }
 
             this.container.logger.info(`🎧 ${this.container.client.guilds.cache.get(oldPlayer.player.guildId)?.name}'s player reconnected`)
-            await this.container.client.cache.hset(guildId, {
-                creating: "false"
-            });
+            await this.container.client.cache.hdel(guildId, "creating");
 
             oldPlayer.playerData.data.forEach((val) => {
                 player.data.set(val.name, val.value);

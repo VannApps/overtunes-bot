@@ -1,3 +1,5 @@
+require('dotenv').config()
+
 // Unless explicitly defined, set NODE_ENV as development:
 process.env.NODE_ENV ??= 'development';
 

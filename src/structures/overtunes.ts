@@ -1,5 +1,6 @@
 require('dotenv').config()
-import '@sapphire/plugin-api/register';
+import '#lib/setup';
+
 import { SapphireClient, LogLevel, container } from "@sapphire/framework";
 import { Partials, GatewayIntentBits, ActivityType } from "discord.js";
 import { join, resolve } from "path";

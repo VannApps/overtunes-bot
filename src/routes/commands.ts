@@ -1,7 +1,6 @@
 import { ApplyOptions } from '@sapphire/decorators';
 import { Route, methods, type ApiRequest, type ApiResponse } from '@sapphire/plugin-api';
 
-
 @ApplyOptions<Route.Options>({
     route: 'commands'
 })
@@ -11,7 +10,7 @@ export class UserRoute extends Route {
         const commands = this.container.stores.get('commands')
 
         response.json({
-            data: commands
+            data: commands.filter((command) => command.category !== 'owner')
         });
     }
 }
