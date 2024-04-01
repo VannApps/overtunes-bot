@@ -54,6 +54,6 @@ If you want to change my default settings, you can type </setting:11610143101018
 `)
             ],
             components: [row, row2]
-        })
+        }).catch(() => null)
     }
 }

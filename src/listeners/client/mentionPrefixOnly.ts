@@ -11,6 +11,6 @@ export class UserEvent extends Listener<typeof Events.MentionPrefixOnly> {
                     .setColor(message.guild?.members.me?.displayHexColor!)
                     .setDescription(`Hi, ${message.author} to begin playing music, you can type \`/play\``)
             ]
-        })
+        }).catch(() => null);
     }
 }

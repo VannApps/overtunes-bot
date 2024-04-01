@@ -29,7 +29,7 @@ export class rawEvent extends Listener {
                             .setDescription('I left the voice channel because I was inactive for too long.If you are satisfied with our service, please vote for us by [clicking here](https://top.gg/bot/873101608467185684/vote/)')
                             .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
                         ],
-                    })
+                    }).catch(() => null)
 
                     clearTimeout(player.data.get(playerData.playerTimeout));
                     player.destroy()

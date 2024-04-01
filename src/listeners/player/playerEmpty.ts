@@ -48,7 +48,7 @@ export class trackEvent extends Listener {
                         .setDescription(`I left the voice channel because I was inactive for too long.If you are satisfied with our service, please vote for us by [clicking here](${config["vote_link"]})`)
                         .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
                     ],
-                })
+                }).catch(() => null)
                 clearTimeout(player.data.get("timeout"))
                 player.destroy()
             } else {

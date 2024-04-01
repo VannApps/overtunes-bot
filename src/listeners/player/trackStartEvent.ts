@@ -40,6 +40,6 @@ export class trackEvent extends Listener {
                     .setDescription(`${formatTitle(track.title)} [${userMention(track.requester as string)}]`)
                     .setTimestamp()
             ]
-        }).then(x => player.data.set(playerData.lastMessage, x));
+        }).then(x => player.data.set(playerData.lastMessage, x)).catch(() => null);
     }
 }
