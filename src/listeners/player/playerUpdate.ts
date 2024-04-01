@@ -10,10 +10,6 @@ import { Events, KazagumoPlayer } from "kazagumo";
 
 export class trackEvent extends Listener {
     public async run(player: KazagumoPlayer) {
-        const playerCache = JSON.parse(await this.container.client.cache.hget(`player:${player.guildId}`, "creating") as string)
-
-        if (playerCache) return;
-
         this.container.client.cache.hset(`player:${player.guildId}`, {
             current: JSON.stringify({
                 ...player.queue.current?.getRaw(),

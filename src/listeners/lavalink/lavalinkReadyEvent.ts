@@ -28,10 +28,6 @@ export class lavalinkEvent extends Listener {
             const unparsedOldPlayer = await this.container.client.cache.hgetall(guildId);
             const oldPlayer = Object.entries(unparsedOldPlayer).map(([key, value]) => ({ [key]: JSON.parse(value) })).reduce((a, b) => ({ ...a, ...b }), {}) as TOldPlayer;
 
-            await this.container.client.cache.hset(guildId, {
-                creating: "true"
-            })
-
             if (!this.container.client.guilds.cache.get(oldPlayer.player.guildId)) return;
 
             const channel = this.container.client.channels.cache.get(oldPlayer.player.voiceId) as VoiceBasedChannel;
@@ -50,26 +46,20 @@ export class lavalinkEvent extends Listener {
 
             try {
                 if (oldPlayer.current) {
-                    player.queue.add(new KazagumoTrack(oldPlayer.current, oldPlayer.current.requester))
+                    player.queue.add([
+                        new KazagumoTrack(oldPlayer.current, oldPlayer.current.requester),
+                        ...oldPlayer.queue.map((track: Track) => (new KazagumoTrack(track, track.requester)))
+                    ])
                 }
             } catch {
                 undefined
             }
-
-            try {
-                if (oldPlayer.queue.length) {
-                    player.queue.add(oldPlayer.queue.map((track: Track) => (new KazagumoTrack(track, track.requester))))
-                }
-            } catch {
-                undefined
-            }
-
-            this.container.logger.info(`🎧 ${this.container.client.guilds.cache.get(oldPlayer.player.guildId)?.name}'s player reconnected`)
-            await this.container.client.cache.hdel(guildId, "creating");
 
             oldPlayer.playerData.data.forEach((val) => {
                 player.data.set(val.name, val.value);
             })
+
+            this.container.logger.info(`🎧 ${this.container.client.guilds.cache.get(oldPlayer.player.guildId)?.name}'s player reconnected`)
 
             if (player.data.get(playerData.lastMessage)) {
                 const message: Message = player.data.get(playerData.lastMessage);
