@@ -7,6 +7,7 @@ import { convertKazagumoTrackToTrack } from "#lib/convertKazagumoTrack";
 
 @ApplyOptions<SubcommandOptions>({
     name: "save",
+    description: "Save current playing song or queue to playlist",
     subcommands: [
         { name: 'current', chatInputRun: 'chatInputCurrent' },
         { name: 'queue', chatInputRun: 'chatInputQueue' },
@@ -18,8 +19,8 @@ export class PlaylistCommand extends Subcommand {
     public override registerApplicationCommands(registry: Subcommand.Registry) {
         registry.registerChatInputCommand((builder) =>
             builder
-                .setName("save")
-                .setDescription("Save command")
+                .setName(this.name)
+                .setDescription(this.description)
                 .addSubcommand((command) =>
                     command
                         .setName("current")

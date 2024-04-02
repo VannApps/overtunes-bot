@@ -6,6 +6,7 @@ import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
 
 @ApplyOptions<SubcommandOptions>({
     name: "filter",
+    description: 'Apply filter to the player',
     requiredClientPermissions: ["Connect", "Speak", "RequestToSpeak", "Speak"],
     preconditions: ["SameVoice", "InVoice", "HavePlayer", "DJOnly", "PremCommand"],
 })
@@ -14,8 +15,8 @@ export class FilterCommand extends Subcommand {
     public override registerApplicationCommands(registry: Command.Registry) {
         registry.registerChatInputCommand((builder) =>
             builder
-                .setName("filter")
-                .setDescription("Filter command")
+                .setName(this.name)
+                .setDescription(this.description)
                 .addStringOption((opt) => (
                     opt
                         .setName("filter")

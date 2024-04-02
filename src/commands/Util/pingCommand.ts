@@ -3,7 +3,7 @@ import { Command } from '@sapphire/framework';
 
 @ApplyOptions<Command.Options>({
 	name: "ping",
-	description: 'see bot\'s ping'
+	description: 'See bot\'s ping'
 
 })
 export class UserCommand extends Command {
@@ -17,11 +17,8 @@ export class UserCommand extends Command {
 	public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
 		const msg = await interaction.reply({ content: 'Ping?', fetchReply: true });
 
-		const content = `Pong! Bot Latency ${Math.round(this.container.client.ws.ping)}ms. API Latency ${msg.createdTimestamp - interaction.createdTimestamp
-			}ms.`;
-
 		return await interaction.editReply({
-			content: content
+			content: `Pong! Bot Latency ${Math.round(this.container.client.ws.ping)}ms. API Latency ${msg.createdTimestamp - interaction.createdTimestamp}ms.`
 		});
 	}
 }

@@ -34,6 +34,7 @@ Total Guilds    : ${this.container.client.guilds.cache.size} Guilds
 Total Channels  : ${this.container.client.channels.cache.size} Channels
 Current Shard   : ${this.container.client.shard?.ids[0]}
 Memory Usage    : ${memUsage.reduce((a, b) => a + b, 0).toFixed(2)} Mb\`\`\`
+Current Version : 
 `)
 
         return interaction.followUp({ embeds: [embed] });

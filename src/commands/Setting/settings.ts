@@ -7,22 +7,22 @@ import { apiAuth, apiBaseUrl } from "#config/env";
 
 @ApplyOptions<SubcommandOptions>({
     name: "setting",
+    description: 'Manage all your Overtunes bot settings',
     subcommands: [
-        { name: 'djonly', chatInputRun: 'chatInputDJOnly' },
-        { name: '247', chatInputRun: 'chatInput247' },
-        { name: 'volume', chatInputRun: 'chatInputVolume' },
-        { name: 'announce', chatInputRun: 'chatInputAnnounce' },
+        { name: 'djonly', chatInputRun: 'chatInputDJOnly', preconditions: ["PremCommand"] },
+        { name: '247', chatInputRun: 'chatInput247', preconditions: ["PremCommand"] },
+        { name: 'volume', chatInputRun: 'chatInputVolume', preconditions: ["PremCommand"] },
+        { name: 'announce', chatInputRun: 'chatInputAnnounce', preconditions: ["PremCommand"] },
         { name: 'list', chatInputRun: 'chatInputList' },
     ],
-    preconditions: ["PremCommand"]
 })
 
 export class SettingCommand extends Subcommand {
     override registerApplicationCommands(registry: Subcommand.Registry) {
         registry.registerChatInputCommand((builder) =>
             builder
-                .setName("setting")
-                .setDescription("Setting command")
+                .setName(this.name)
+                .setDescription(this.description)
                 .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
                 .addSubcommand((command) =>
                     command

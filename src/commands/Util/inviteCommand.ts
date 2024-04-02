@@ -1,7 +1,6 @@
+import { inviteComponent } from '#lib/inviteBotComponent';
 import { ApplyOptions } from '@sapphire/decorators';
 import { Command } from '@sapphire/framework';
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
-const config = require("../../../config.json");
 
 @ApplyOptions<Command.Options>({
     name: "invite",
@@ -18,15 +17,10 @@ export class UserCommand extends Command {
     public override async chatInputRun(interaction: Command.ChatInputCommandInteraction) {
         await interaction.deferReply()
 
-        const button = new ButtonBuilder()
-            .setStyle(ButtonStyle.Link)
-            .setLabel('Invite')
-            .setURL(config["invite_link"])
-
         await interaction.followUp({
-            content: `**Click here to invite ${this.container.client.user?.username}**`,
+            content: `**Click here to invite Overtunes**`,
             components: [
-                new ActionRowBuilder<ButtonBuilder>().addComponents(button)
+                inviteComponent
             ]
         });
     }

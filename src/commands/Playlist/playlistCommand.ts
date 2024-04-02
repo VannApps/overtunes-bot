@@ -11,22 +11,22 @@ import { apiAuth, apiBaseUrl } from "#config/env";
 
 @ApplyOptions<SubcommandOptions>({
     name: "playlist",
+    description: "Manage your saved playlist",
     subcommands: [
         { name: 'list', chatInputRun: 'chatInputList' },
-        { name: 'create', chatInputRun: 'chatInputCreate' },
-        { name: 'delete', chatInputRun: 'chatInputDelete' },
-        { name: 'rename', chatInputRun: 'chatInputRename' },
+        { name: 'create', chatInputRun: 'chatInputCreate', preconditions: ["PremCommand"] },
+        { name: 'delete', chatInputRun: 'chatInputDelete', preconditions: ["PremCommand"] },
+        { name: 'rename', chatInputRun: 'chatInputRename', preconditions: ["PremCommand"] },
         { name: 'view', chatInputRun: 'chatInputView' },
     ],
-    preconditions: ["PremCommand"]
 })
 
 export class PlaylistCommand extends Subcommand {
     public override registerApplicationCommands(registry: Subcommand.Registry) {
         registry.registerChatInputCommand((builder) =>
             builder
-                .setName("playlist")
-                .setDescription("Playlist command")
+                .setName(this.name)
+                .setDescription(this.description)
                 .addSubcommand((command) =>
                     command
                         .setName("list")

@@ -3,16 +3,20 @@ import type { ChatInputCommandInteraction } from 'discord.js';
 import { ApplyOptions } from "@sapphire/decorators";
 import { Api } from "@top-gg/sdk";
 import { topGGToken } from '#config/env';
-const config = require("../../config.json");
+import config from "../../config.json"
 
 @ApplyOptions<PreconditionOptions>({
     name: "PremCommand"
 })
 
 export class PremCommandCondition extends Precondition {
-    #message = `This command need you to vote before using this command, [Click here to vote](${config["vote_link"]})`
+    #message = `This commands is for premium user, but you can still use it by voting for Overtunes, [Click here to vote](${config["vote_link"]})`
 
-    public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">): Promise<Result<unknown, UserError>> {
+    public override chatInputRun(interaction: ChatInputCommandInteraction<"cached">): Promise<Result<unknown, UserError>> {
+        return this.shouldRun(interaction)
+    }
+
+    private async shouldRun(interaction: ChatInputCommandInteraction<"cached">) {
         const api = new Api(topGGToken as string);
         const voted = await api.hasVoted(interaction.user.id)
 
@@ -20,7 +24,10 @@ export class PremCommandCondition extends Precondition {
             return this.ok();
         }
 
-        return this.error({ message: this.#message });
+        return this.error({
+            message: this.#message,
+            context: { withVote: true }
+        })
     }
 }
 

@@ -8,6 +8,7 @@ import { apiAuth, apiBaseUrl } from "#config/env";
 
 @ApplyOptions<SubcommandOptions>({
     name: "Load",
+    description: "Load your saved playlist",
     subcommands: [
         { name: 'playlist', chatInputRun: 'chatInputPlaylist' },
     ],
@@ -18,8 +19,8 @@ export class PlaylistCommand extends Subcommand {
     public override registerApplicationCommands(registry: Subcommand.Registry) {
         registry.registerChatInputCommand((builder) =>
             builder
-                .setName("load")
-                .setDescription("Load command")
+                .setName(this.name)
+                .setDescription(this.description)
                 .addSubcommand((command) =>
                     command
                         .setName("playlist")
@@ -96,7 +97,7 @@ export class PlaylistCommand extends Subcommand {
             return interaction.followUp({
                 embeds: [
                     new EmbedBuilder()
-                        .setDescription(`Added ${queue.length} tracks from **${playlist.name}**`)
+                        .setDescription(`Added ${playlist.songs.length} tracks from **${playlist.name}**`)
                         .setColor(interaction.guild?.members.me?.displayHexColor!)
                 ]
             })
