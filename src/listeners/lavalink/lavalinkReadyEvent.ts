@@ -69,7 +69,7 @@ export class lavalinkEvent extends Listener {
                 const lastMessage = await channel.messages.fetch(message.id).catch(() => null);
 
                 if (lastMessage && lastMessage.deletable) {
-                    lastMessage.delete();
+                    lastMessage.delete().catch(() => null);
                 }
             }
 
