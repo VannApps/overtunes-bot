@@ -3,6 +3,7 @@ import { Listener, ListenerOptions, container } from "@sapphire/framework";
 import { Events, KazagumoPlayer } from "kazagumo";
 import { playerData } from "#typings/playerData";
 import { EmbedBuilder, TextBasedChannel } from "discord.js";
+import { errorHook } from "#lib/errorWebhook";
 const config = require("../../../config.json");
 
 @ApplyOptions<ListenerOptions>({
@@ -33,7 +34,14 @@ export class trackEvent extends Listener {
                 requester: requester
             });
 
-            player.queue.add(res.tracks[Math.floor(Math.random() * res.tracks.length)]);
+            let sourceToPlay = res.tracks[Math.floor(Math.random() * res.tracks.length)]
+
+            while (sourceToPlay.uri === player.queue.previous[0].uri || !sourceToPlay) {
+                errorHook(false, `Autoplay: ${sourceToPlay.uri} is the same as the previous track ${player.queue.previous[0].uri}. Trying again...`)
+                sourceToPlay = res.tracks[Math.floor(Math.random() * res.tracks.length)]
+            }
+
+            player.queue.add(sourceToPlay);
             if (!player.playing && !player.paused) player.play();
         }
 
