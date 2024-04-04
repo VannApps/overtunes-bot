@@ -10,7 +10,13 @@ export class UserRoute extends Route {
         const commands = this.container.stores.get('commands')
 
         response.json({
-            data: commands.filter((command) => command.category !== 'owner')
+            data: commands.filter((command) => (command.category !== 'owner') && (command.enabled)).map((command) => ({
+                name: command.name,
+                description: command.description,
+                aliases: command.aliases,
+                category: command.category,
+                options: command.options,
+            }))
         });
     }
 }
