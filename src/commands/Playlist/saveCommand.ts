@@ -9,8 +9,14 @@ import { convertKazagumoTrackToTrack } from "#lib/convertKazagumoTrack";
     name: "save",
     description: "Save current playing song or queue to playlist",
     subcommands: [
-        { name: 'current', chatInputRun: 'chatInputCurrent' },
-        { name: 'queue', chatInputRun: 'chatInputQueue' },
+        {
+            name: 'current',
+            chatInputRun: 'chatInputCurrent'
+        },
+        {
+            name: 'queue',
+            chatInputRun: 'chatInputQueue'
+        },
     ],
     preconditions: ["HavePlayer", "HaveQueue", "SameVoice", "InVoice", "PremCommand"],
 })

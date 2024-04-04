@@ -10,7 +10,10 @@ import { apiAuth, apiBaseUrl } from "#config/env";
     name: "Load",
     description: "Load your saved playlist",
     subcommands: [
-        { name: 'playlist', chatInputRun: 'chatInputPlaylist' },
+        {
+            name: 'playlist',
+            chatInputRun: 'chatInputPlaylist'
+        },
     ],
     preconditions: ["SameVoice", "InVoice"]
 })

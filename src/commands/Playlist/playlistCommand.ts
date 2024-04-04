@@ -13,11 +13,29 @@ import { apiAuth, apiBaseUrl } from "#config/env";
     name: "playlist",
     description: "Manage your saved playlist",
     subcommands: [
-        { name: 'list', chatInputRun: 'chatInputList' },
-        { name: 'create', chatInputRun: 'chatInputCreate', preconditions: ["PremCommand"] },
-        { name: 'delete', chatInputRun: 'chatInputDelete', preconditions: ["PremCommand"] },
-        { name: 'rename', chatInputRun: 'chatInputRename', preconditions: ["PremCommand"] },
-        { name: 'view', chatInputRun: 'chatInputView' },
+        {
+            name: 'list',
+            chatInputRun: 'chatInputList'
+        },
+        {
+            name: 'create',
+            chatInputRun: 'chatInputCreate',
+            preconditions: ["PremCommand"]
+        },
+        {
+            name: 'delete',
+            chatInputRun: 'chatInputDelete',
+            preconditions: ["PremCommand"]
+        },
+        {
+            name: 'rename',
+            chatInputRun: 'chatInputRename',
+            preconditions: ["PremCommand"]
+        },
+        {
+            name: 'view',
+            chatInputRun: 'chatInputView'
+        },
     ],
 })
 

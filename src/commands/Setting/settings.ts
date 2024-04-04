@@ -9,11 +9,34 @@ import { apiAuth, apiBaseUrl } from "#config/env";
     name: "setting",
     description: 'Manage all your Overtunes bot settings',
     subcommands: [
-        { name: 'djonly', chatInputRun: 'chatInputDJOnly', preconditions: ["PremCommand"] },
-        { name: '247', chatInputRun: 'chatInput247', preconditions: ["PremCommand"] },
-        { name: 'volume', chatInputRun: 'chatInputVolume', preconditions: ["PremCommand"] },
-        { name: 'announce', chatInputRun: 'chatInputAnnounce', preconditions: ["PremCommand"] },
-        { name: 'list', chatInputRun: 'chatInputList' },
+        {
+            name: 'djonly',
+            chatInputRun: 'chatInputDJOnly',
+            preconditions: ["PremCommand"],
+            requiredUserPermissions: ["ManageGuild"]
+        },
+        {
+            name: '247',
+            chatInputRun: 'chatInput247',
+            preconditions: ["PremCommand"],
+            requiredUserPermissions: ["ManageGuild"]
+        },
+        {
+            name: 'volume',
+            chatInputRun: 'chatInputVolume',
+            preconditions: ["PremCommand"],
+            requiredUserPermissions: ["ManageGuild"]
+        },
+        {
+            name: 'announce',
+            chatInputRun: 'chatInputAnnounce',
+            preconditions: ["PremCommand"],
+            requiredUserPermissions: ["ManageGuild"]
+        },
+        {
+            name: 'list',
+            chatInputRun: 'chatInputList'
+        },
     ],
 })
 
