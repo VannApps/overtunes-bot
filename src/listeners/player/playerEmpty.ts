@@ -37,7 +37,6 @@ export class trackEvent extends Listener {
             let sourceToPlay = res.tracks[Math.floor(Math.random() * res.tracks.length)]
 
             while (sourceToPlay.uri === player.queue.previous[0].uri || !sourceToPlay) {
-                errorHook(false, `Autoplay: ${sourceToPlay.uri} is the same as the previous track ${player.queue.previous[0].uri}. Trying again...`)
                 sourceToPlay = res.tracks[Math.floor(Math.random() * res.tracks.length)]
             }
 
