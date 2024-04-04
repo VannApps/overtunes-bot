@@ -44,17 +44,19 @@ export class trackEvent extends Listener {
             .setAuthor({ iconURL: this.container.client.user?.displayAvatarURL(), name: "Great news!" })
             .setDescription("Overtunes has just released 2 free bots to use!, **now you can have 3 Overtunes Bots on your server**, quickly invite them now, and listen to unlimited music!\n\n**You can invite them with just 3 clicks**, using the button below, the chance of this message being sent is only 20%, you are lucky!")
 
-        const chance = Math.random() > 0.8
-
         textChannel.send({
             embeds: [embed],
         }).then(x => player.data.set(playerData.lastMessage, x)).catch(() => null);
 
-        if (chance) {
+        const chance = Math.random() > 0.8
+        const inviteMessage = await this.container.client.cache.get(`inviteMessage:${player.guildId}`)
+
+        if (chance && !inviteMessage) {
             textChannel.send({
                 embeds: [embedInvite],
                 components: [inviteComponent]
             }).catch(() => null);
+            this.container.client.cache.setex(`inviteMessage:${player.guildId}`, 60 * 30, "true")
         }
     }
 }
