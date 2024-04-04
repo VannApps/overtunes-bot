@@ -49,8 +49,8 @@ export class guildCreateEvent extends Listener {
                     .setDescription(`
 Thanks for adding me to your beautiful server!
 
-You can start play music to your Voice Channel by typing </play:1157384553250431057>
-If you want to change my default settings, you can type </setting:1161014310101844020>  
+You can start play music to your Voice Channel by typing \`/play\`
+If you want to change my default settings, you can type \`/settings\`
 `)
             ],
             components: [row, row2]

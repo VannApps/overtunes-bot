@@ -4,6 +4,7 @@ import { EmbedBuilder, TextBasedChannel, userMention } from "discord.js";
 import { Events, KazagumoPlayer, KazagumoTrack } from "kazagumo";
 import { playerData } from "#typings/playerData";
 import { formatTitle } from "#lib/formatTitle";
+import { inviteComponent } from "#lib/inviteBotComponent";
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager,
@@ -16,30 +17,44 @@ export class trackEvent extends Listener {
 
         const sendMessage = (await this.container.client.guildSetting(player.guildId)).announceWhenPlay
 
-        if (track.sourceName === "spotify") {
-            fetch("https://grovies-api.sam-worlds.my.id/contribute", {
-                method: "POST",
-                headers: {
-                    Authorization: "Bearer b1c6d2df76a70b788d260089d8ac5e97",
-                    "content-type": "application/json"
-                },
-                body: JSON.stringify({
-                    trackId: track.identifier,
-                    source: track.sourceName
-                })
-            }).catch(() => undefined);
-        }
+        // if (track.sourceName === "spotify") {
+        //     fetch("https://grovies-api.sam-worlds.my.id/contribute", {
+        //         method: "POST",
+        //         headers: {
+        //             Authorization: "Bearer b1c6d2df76a70b788d260089d8ac5e97",
+        //             "content-type": "application/json"
+        //         },
+        //         body: JSON.stringify({
+        //             trackId: track.identifier,
+        //             source: track.sourceName
+        //         })
+        //     }).catch(() => undefined);
+        // }
 
         if (!sendMessage) return;
 
+        const embed = new EmbedBuilder()
+            .setTitle(`${track.isStream ? "[LIVE]" : ""} Now playing`)
+            .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
+            .setDescription(`${formatTitle(track.title)} [${userMention(track.requester as string)}]`)
+            .setTimestamp()
+
+        const embedInvite = new EmbedBuilder()
+            .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
+            .setAuthor({ iconURL: this.container.client.user?.displayAvatarURL(), name: "Great news!" })
+            .setDescription("Overtunes has just released 2 free bots to use!, **now you can have 3 Overtunes Bots on your server**, quickly invite them now, and listen to unlimited music!\n\n**You can invite them with just 3 clicks**, using the button below, the chance of this message being sent is only 20%, you are lucky!")
+
+        const chance = Math.random() > 0.8
+
         textChannel.send({
-            embeds: [
-                new EmbedBuilder()
-                    .setTitle(`${track.isStream ? "[LIVE]" : ""} Now playing`)
-                    .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
-                    .setDescription(`${formatTitle(track.title)} [${userMention(track.requester as string)}]`)
-                    .setTimestamp()
-            ]
+            embeds: [embed],
         }).then(x => player.data.set(playerData.lastMessage, x)).catch(() => null);
+
+        if (chance) {
+            textChannel.send({
+                embeds: [embedInvite],
+                components: [inviteComponent]
+            }).catch(() => null);
+        }
     }
 }
