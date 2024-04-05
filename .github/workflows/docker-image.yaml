@@ -17,13 +17,13 @@ jobs:
 
       - name: Lowercase repository
         id: repository
-        uses: ASzc/change-string-case-action@9edad3c74d80d5848fadfca419f4da09e23cd904
+        uses: ASzc/change-string-case-action@ccb130a4e483d3e86287289183704dc9bf53e77e
         with:
           string: ${{ github.repository }}
           
       - name: Create Tags
         id: tags
-        uses: ASzc/change-string-case-action@9edad3c74d80d5848fadfca419f4da09e23cd904
+        uses: ASzc/change-string-case-action@ccb130a4e483d3e86287289183704dc9bf53e77e
         with: 
           string: ${{ github.event_name == 'release' && 'latest' || github.ref_name }}
 
