@@ -31,32 +31,39 @@ export class trackEvent extends Listener {
         //     }).catch(() => undefined);
         // }
 
-        if (!sendMessage) return;
+        // if (!sendMessage) return;
 
-        const embed = new EmbedBuilder()
-            .setTitle(`${track.isStream ? "[LIVE]" : ""} Now playing`)
-            .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
-            .setDescription(`${formatTitle(track.title)} [${userMention(track.requester as string)}]`)
-            .setTimestamp()
-
-        const embedInvite = new EmbedBuilder()
-            .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
-            .setAuthor({ iconURL: this.container.client.user?.displayAvatarURL(), name: "Great news!" })
-            .setDescription("Overtunes has just released 2 free bots to use!, **now you can have 3 Overtunes Bots on your server**, quickly invite them now, and listen to unlimited music!\n\n**You can invite them with just 3 clicks**, using the button below, the chance of this message being sent is only 20%, you are lucky!")
-
-        textChannel.send({
-            embeds: [embed],
-        }).then(x => player.data.set(playerData.lastMessage, x)).catch(() => null);
 
         const chance = Math.random() > 0.8
         const inviteMessage = await this.container.client.cache.get(`inviteMessage:${player.guildId}`)
 
+        const embeds = []
+        const components = []
+
+        if (sendMessage) {
+            const embed = new EmbedBuilder()
+                .setTitle(`${track.isStream ? "[LIVE]" : ""} Now playing`)
+                .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
+                .setDescription(`${formatTitle(track.title)} [${userMention(track.requester as string)}]`)
+                .setTimestamp()
+
+            embeds.push(embed)
+        }
+
         if (chance && !inviteMessage) {
-            textChannel.send({
-                embeds: [embedInvite],
-                components: [inviteComponent]
-            }).catch(() => null);
+            const embedInvite = new EmbedBuilder()
+                .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
+                .setAuthor({ iconURL: this.container.client.user?.displayAvatarURL(), name: "Great news!" })
+                .setDescription("Overtunes has just released 2 free bots to use!, **now you can have 3 Overtunes Bots on your server**, quickly invite them now, and listen to unlimited music!\n\n**You can invite them with just 3 clicks**, using the button below, the chance of this message being sent is only 20%, you are lucky!")
+
+            embeds.push(embedInvite)
+            components.push(inviteComponent)
             this.container.client.cache.setex(`inviteMessage:${player.guildId}`, 60 * 30, "true")
         }
+
+        textChannel.send({
+            embeds: embeds,
+            components: components
+        }).then(x => player.data.set(playerData.lastMessage, x)).catch(() => null);
     }
 }
