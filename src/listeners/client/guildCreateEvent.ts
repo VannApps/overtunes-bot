@@ -1,7 +1,7 @@
 import { Listener, ListenerOptions } from "@sapphire/framework";
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, ChannelType, EmbedBuilder, Guild, TextBasedChannel } from "discord.js";
 import { ApplyOptions } from "@sapphire/decorators";
-const config = require("../../../config.json")
+import { config } from "#lib/constants";
 
 @ApplyOptions<ListenerOptions>({
     event: "guildCreate"

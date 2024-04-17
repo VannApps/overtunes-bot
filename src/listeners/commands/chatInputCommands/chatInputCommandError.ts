@@ -1,8 +1,7 @@
+import { config } from '#lib/constants';
 import type { ChatInputCommandErrorPayload, Events } from '@sapphire/framework';
 import { Listener, UserError } from '@sapphire/framework';
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } from 'discord.js';
-const config = require("../../../../config.json");
-
 
 export class UserEvent extends Listener<typeof Events.ChatInputCommandError> {
     run({ context, message: content }: UserError, { interaction }: ChatInputCommandErrorPayload) {

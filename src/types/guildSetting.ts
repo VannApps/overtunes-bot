@@ -8,4 +8,5 @@ export type TGuildSetting = {
     announceWhenPlay: boolean
     volume: number
     language: language
+    premium: boolean
 }

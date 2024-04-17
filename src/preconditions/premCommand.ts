@@ -3,7 +3,10 @@ import type { ChatInputCommandInteraction } from 'discord.js';
 import { ApplyOptions } from "@sapphire/decorators";
 import { Api } from "@top-gg/sdk";
 import { topGGToken } from '#config/env';
-import config from "../../config.json"
+import { config } from '#lib/constants';
+import { envParseArray } from '@skyra/env-utilities';
+
+const OWNERS = envParseArray('OWNERS');
 
 @ApplyOptions<PreconditionOptions>({
     name: "PremCommand"
@@ -18,7 +21,11 @@ export class PremCommandCondition extends Precondition {
 
     private async shouldRun(interaction: ChatInputCommandInteraction<"cached">) {
         const api = new Api(topGGToken as string);
-        const voted = await api.hasVoted(interaction.user.id)
+        const voted = await api.hasVoted(interaction.user.id);
+
+        if (OWNERS.includes(interaction.user.id)) {
+            return this.ok();
+        }
 
         if (voted) {
             return this.ok();

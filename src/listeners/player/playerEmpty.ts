@@ -3,7 +3,7 @@ import { Listener, ListenerOptions, container } from "@sapphire/framework";
 import { Events, KazagumoPlayer } from "kazagumo";
 import { playerData } from "#typings/playerData";
 import { EmbedBuilder, TextBasedChannel } from "discord.js";
-const config = require("../../../config.json");
+import { config } from "#lib/constants";
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager,

@@ -7,3 +7,11 @@ export const overtunesIconEmoji = {
     overtunes2: "<:overtunes2:1225439737331056760>",
     overtunes3: "<:overtunes3:1225439731450642612>"
 }
+
+export const config = {
+    invite_link: "https://overtunes.vannapps.com/invite",
+    commands_link: "https://overtunes.vannapps.com/commands",
+    support_server_link: "https://overtunes.vannapps.com/support",
+    official_website: "https://overtunes.vannapps.com/",
+    vote_link: "https://top.gg/bot/873101608467185684/vote/"
+}

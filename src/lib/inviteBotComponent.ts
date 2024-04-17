@@ -1,5 +1,5 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
-import config from "../../config.json"
+import { config } from './constants';
 import { overtunesIconEmoji } from './constants';
 
 const overtunes1 = new ButtonBuilder()

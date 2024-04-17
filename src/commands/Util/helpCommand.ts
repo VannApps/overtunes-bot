@@ -1,7 +1,7 @@
 import { ApplyOptions } from '@sapphire/decorators';
 import { Command } from '@sapphire/framework';
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } from 'discord.js';
-const config = require("../../../config.json");
+import { config } from '#lib/constants';
 
 @ApplyOptions<Command.Options>({
     name: "help",
