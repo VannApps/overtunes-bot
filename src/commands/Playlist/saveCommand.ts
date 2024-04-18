@@ -1,8 +1,7 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
 import { EmbedBuilder } from "discord.js";
-import { apiAuth, apiBaseUrl } from "#config/env";
 import { convertKazagumoTrackToTrack } from "#lib/convertKazagumoTrack";
 
 @ApplyOptions<SubcommandOptions>({
@@ -78,14 +77,9 @@ export class PlaylistCommand extends Subcommand {
 
         const currentSong = convertKazagumoTrackToTrack(player?.queue.current!)
 
-        return axios.put(`${apiBaseUrl}/playlist/${interaction.user.id}/single`, {
+        return this.container.client.api.put(`/playlist/${interaction.user.id}/single`, {
             name: name,
             ...currentSong
-        }, {
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": apiAuth as string
-            }
         }).then(() => {
             return interaction.followUp({
                 embeds: [
@@ -120,14 +114,9 @@ export class PlaylistCommand extends Subcommand {
         const player = this.container.client.manager.getPlayer(interaction.guild?.id!);
         const currentQueue = player?.queue.filter(song => song.isSeekable && !song.isStream).map(song => (convertKazagumoTrackToTrack(song)))!
 
-        return axios.put(`${apiBaseUrl}/playlist/${interaction.user.id}/multiple`, {
+        return this.container.client.api.put(`/playlist/${interaction.user.id}/multiple`, {
             name: name,
             tracks: currentQueue
-        }, {
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": apiAuth as string
-            }
         }).then(() => {
             return interaction.followUp({
                 embeds: [

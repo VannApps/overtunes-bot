@@ -4,10 +4,8 @@ import { EmbedBuilder } from "discord.js";
 import createPlaylistButton from "#lib/playlistButtons";
 import { formatTitle } from "#lib/formatTitle";
 import { toColonNotation } from "#lib/convertTime";
-import { TUserPlaylist } from "#typings/userPlaylists";
-import axios, { AxiosError } from "axios";
-import { FetchResultTypes, fetch } from "@sapphire/fetch";
-import { apiAuth, apiBaseUrl } from "#config/env";
+import { TSong, TUserPlaylist } from "#typings/userPlaylists";
+import { AxiosError } from "axios";
 
 @ApplyOptions<SubcommandOptions>({
     name: "playlist",
@@ -116,12 +114,7 @@ export class PlaylistCommand extends Subcommand {
     public async chatInputList(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
         await interaction.deferReply();
 
-        let { data }: { data: TUserPlaylist[] } = await fetch(`${apiBaseUrl}/playlist/${interaction.user.id}`, {
-            method: "get",
-            headers: {
-                "Authorization": apiAuth as string
-            }
-        }, FetchResultTypes.JSON)
+        let data: TUserPlaylist[] = await this.container.client.api.get<TUserPlaylist[]>(`/playlist/${interaction.user.id}`)
 
         if (!data || !data.length) return interaction.followUp({
             embeds: [new EmbedBuilder()
@@ -145,13 +138,8 @@ export class PlaylistCommand extends Subcommand {
         await interaction.deferReply();
         const name = interaction.options.getString('name', true);
 
-        return axios.put(`${apiBaseUrl}/playlist/${interaction.user.id}`, {
+        return this.container.client.api.put(`/playlist/${interaction.user.id}`, {
             name: name
-        }, {
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": apiAuth as string
-            }
         }).then(() => {
             return interaction.followUp({
                 embeds: [
@@ -176,14 +164,8 @@ export class PlaylistCommand extends Subcommand {
         await interaction.deferReply();
         const name = interaction.options.getString('name')!;
 
-        return axios.delete(`${apiBaseUrl}/playlist/${interaction.user.id}`, {
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": apiAuth as string
-            },
-            data: {
-                name: name
-            }
+        return this.container.client.api.delete(`/playlist/${interaction.user.id}`, {
+            name: name
         }).then(() => {
             return interaction.followUp({
                 embeds: [
@@ -209,14 +191,9 @@ export class PlaylistCommand extends Subcommand {
         const name = interaction.options.getString('name')!;
         const newName = interaction.options.getString('new_name')!;
 
-        return axios.patch(`${apiBaseUrl}/playlist/${interaction.user.id}`, {
+        return this.container.client.api.patch(`/playlist/${interaction.user.id}`, {
             old_name: name,
             new_name: newName
-        }, {
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": apiAuth as string
-            }
         }).then(() => {
             return interaction.followUp({
                 embeds: [
@@ -248,15 +225,10 @@ export class PlaylistCommand extends Subcommand {
             ]
         });
 
-        return axios.post(`${apiBaseUrl}/playlist/${interaction.user.id}`, {
+        return this.container.client.api.post<TUserPlaylist>(`/playlist/${interaction.user.id}`, {
             name: name,
-        }, {
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": apiAuth as string
-            }
         }).then(response => {
-            const playlist = response.data.data
+            const playlist = response
 
             const row = createPlaylistButton(0, playlist.name)
             const embed = generateQueueEmbed(playlist.songs)[0]
@@ -273,21 +245,8 @@ export class PlaylistCommand extends Subcommand {
     }
 }
 
-type track = {
-    playlistId: string | null;
-    info: {
-        author: string | null;
-        identifier: string;
-        isSeekable: boolean;
-        isStream: boolean;
-        length: number;
-        sourceName: string;
-        title: string;
-        uri: string;
-    }
-}
 
-function generateQueueEmbed(queue: track[]) {
+function generateQueueEmbed(queue: TSong[]) {
     const emb = []
     let k = 10;
     for (let i = 0; i < queue.length; i += 10) {
@@ -295,7 +254,7 @@ function generateQueueEmbed(queue: track[]) {
         let j = i;
         k += 10
 
-        emb.push(current.map((track: track) => `\x1b[1;34m${++j}.\x1b[0m \x1b[1;35m${formatTitle(track.info.title)}\x1b[0m \x1b[1;37m-\x1b[0m \x1b[1;34m${track.info.isStream ? "LIVE" : toColonNotation(track.info.length!)}\x1b[0m`).join("\n"));
+        emb.push(current.map((track: TSong) => `\x1b[1;34m${++j}.\x1b[0m \x1b[1;35m${formatTitle(track.info.title)}\x1b[0m \x1b[1;37m-\x1b[0m \x1b[1;34m${track.info.isStream ? "LIVE" : toColonNotation(track.info.length!)}\x1b[0m`).join("\n"));
     }
     return emb;
 }

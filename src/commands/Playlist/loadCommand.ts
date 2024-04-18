@@ -1,10 +1,8 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
-import axios from "axios";
 import { EmbedBuilder } from "discord.js";
 import { KazagumoTrack } from "kazagumo";
 import { TUserPlaylist } from "#typings/userPlaylists";
-import { apiAuth, apiBaseUrl } from "#config/env";
 
 @ApplyOptions<SubcommandOptions>({
     name: "Load",
@@ -64,15 +62,10 @@ export class PlaylistCommand extends Subcommand {
             })
         }
 
-        return axios.post(`${apiBaseUrl}/playlist/${interaction.user.id}`, {
+        return this.container.client.api.post<TUserPlaylist>(`/playlist/${interaction.user.id}`, {
             name: name,
-        }, {
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": apiAuth as string
-            }
         }).then(response => {
-            const playlist: TUserPlaylist = response.data.data
+            const playlist: TUserPlaylist = response
 
             const queue = playlist.songs.map(song => (
                 new KazagumoTrack({

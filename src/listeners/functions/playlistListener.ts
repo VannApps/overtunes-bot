@@ -6,8 +6,7 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { commandType } from "#typings/commandType";
 import { playlistCommand } from "#typings/playlistCommandType";
 import createPlaylistButton from "#lib/playlistButtons";
-import axios from "axios";
-import { apiAuth, apiBaseUrl } from "#config/env";
+import { TSong, TUserPlaylist } from "#typings/userPlaylists";
 
 @ApplyOptions<ListenerOptions>({
     event: "interactionCreate"
@@ -23,15 +22,10 @@ export class playlistListener extends Listener {
         if (command !== commandType.playlist) return;
         await interaction.deferUpdate();
 
-        return axios.post(`${apiBaseUrl}/playlist/${interaction.user.id}`, {
+        return this.container.client.api.post<TUserPlaylist>(`/playlist/${interaction.user.id}`, {
             name: playlistName,
-        }, {
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": apiAuth as string
-            }
         }).then(response => {
-            const playlist = response.data.data
+            const playlist = response
 
             if (!playlist.songs.length) {
                 interaction.editReply({ content: `**Playlist name: **${playlist?.name}\`\`\`ansi\nNo songs saved here\`\`\`` });
@@ -72,21 +66,7 @@ export class playlistListener extends Listener {
     }
 }
 
-type track = {
-    playlistId: string | null;
-    info: {
-        author: string | null;
-        identifier: string;
-        isSeekable: boolean;
-        isStream: boolean;
-        length: number;
-        sourceName: string;
-        title: string;
-        uri: string;
-    }
-}
-
-function generateQueueEmbed(queue: track[]) {
+function generateQueueEmbed(queue: TSong[]) {
     const emb = []
     let k = 10;
     for (let i = 0; i < queue.length; i += 10) {
@@ -94,7 +74,7 @@ function generateQueueEmbed(queue: track[]) {
         let j = i;
         k += 10
 
-        emb.push(current.map((track: track) => `\x1b[1;34m${++j}.\x1b[0m \x1b[1;35m${formatTitle(track.info.title)}\x1b[0m \x1b[1;37m-\x1b[0m \x1b[1;34m${track.info.isStream ? "LIVE" : toColonNotation(track.info.length!)}\x1b[0m`).join("\n"));
+        emb.push(current.map((track: TSong) => `\x1b[1;34m${++j}.\x1b[0m \x1b[1;35m${formatTitle(track.info.title)}\x1b[0m \x1b[1;37m-\x1b[0m \x1b[1;34m${track.info.isStream ? "LIVE" : toColonNotation(track.info.length!)}\x1b[0m`).join("\n"));
     }
     return emb;
 }

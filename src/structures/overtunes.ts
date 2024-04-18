@@ -8,6 +8,7 @@ import { TGuildSetting } from '#typings/guildSetting';
 import { apiAuth, apiBaseUrl, dev, redisUrl } from '#config/env';
 import { KazagumoExtend } from './kazagumo';
 import { Redis } from 'ioredis';
+import axios from 'axios';
 
 declare module 'shoukaku' {
     interface Track {
@@ -69,28 +70,62 @@ class Overtunes extends SapphireClient {
 
     public cache = new Redis(redisUrl!)
 
-    public guildSetting = async (guildId: string): Promise<TGuildSetting> => {
-        return fetch(`${apiBaseUrl}/guild/${guildId}`, {
-            method: "get",
-            headers: {
-                "Authorization": apiAuth as string
-            }
-        }).then(async (data) => {
-            if (data.status === 404) {
-                return fetch(`${apiBaseUrl}/guild/${guildId}`, {
-                    method: "put",
-                    headers: {
-                        "Authorization": apiAuth as string
-                    }
-                }).then(async (res) => {
-                    const response = await res.json()
-                    return response.data
-                })
-            }
+    public api = {
+        post: async <T>(path: string, body: any): Promise<T> => {
+            return axios.post(`${apiBaseUrl}${path}`, body, {
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": apiAuth as string
+                }
+            }).then(async (res: { data: { data: T } }) => {
+                return res.data.data
+            })
+        },
+        get: async <T>(path: string): Promise<T> => {
+            return axios.get(`${apiBaseUrl}${path}`, {
+                headers: {
+                    "Authorization": apiAuth as string
+                }
+            }).then(async (res: { data: { data: T } }) => {
+                return res.data.data
+            })
+        },
+        put: async <T>(path: string, body: any): Promise<T> => {
+            return axios.put(`${apiBaseUrl}${path}`, body, {
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": apiAuth as string
+                }
+            }).then(async (res: { data: { data: T } }) => {
+                return res.data.data
+            })
+        },
+        delete: async <T>(path: string, data: any): Promise<T> => {
+            return axios.delete(`${apiBaseUrl}${path}`, {
+                headers: {
+                    "Authorization": apiAuth as string
+                },
+                data
+            }).then(async (res: { data: { data: T } }) => {
+                return res.data.data
+            })
+        },
+        patch: async <T>(path: string, body: any): Promise<T> => {
+            return axios.patch(`${apiBaseUrl}${path}`, body, {
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": apiAuth as string
+                }
+            }).then(async (res: { data: { data: T } }) => {
+                return res.data.data
+            })
+        }
+    }
 
-            const response = await data.json()
-            return response.data
-        })
+    public guildSetting = async (guildId: string): Promise<TGuildSetting> => {
+        const data = await this.api.get<TGuildSetting>(`/guild/${guildId}`)
+
+        return data
     }
 }
 

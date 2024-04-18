@@ -2,8 +2,6 @@ import { ApplyOptions } from "@sapphire/decorators";
 import { Subcommand, SubcommandOptions } from "@sapphire/plugin-subcommands";
 import { EmbedBuilder, PermissionFlagsBits } from "discord.js";
 import { TGuildSetting } from "#typings/guildSetting";
-import { FetchResultTypes, fetch } from "@sapphire/fetch";
-import { apiAuth, apiBaseUrl } from "#config/env";
 
 @ApplyOptions<SubcommandOptions>({
     name: "setting",
@@ -160,6 +158,7 @@ export class SettingCommand extends Subcommand {
 \x1b[1;34mBot Stay In Channel \x1b[0m    : \x1b[1;37m${data.stayInChannel ? "✅" : "❌"}\x1b[0m
 \x1b[1;34mPlayer Default Volume \x1b[0m  : \x1b[1;37m${data.volume}%\x1b[0m
 \x1b[1;34mBot Language \x1b[0m           : \x1b[1;37m${data.language}\x1b[0m
+\x1b[1;34mPremium \x1b[0m                : \x1b[1;37m${data.premium}\x1b[0m
 \`\`\`
                     `)
                     .setColor(interaction.guild?.members.me?.displayHexColor!)
@@ -168,19 +167,10 @@ export class SettingCommand extends Subcommand {
     }
 
     private async updateSetting(key: keyof TGuildSetting, value: TGuildSetting[keyof TGuildSetting], guildId: string): Promise<TGuildSetting> {
-        const response = await fetch(`${apiBaseUrl}/guild/${guildId}`, {
-            method: "post",
-            headers: {
-                "Content-Type": "application/json",
-                "Authorization": apiAuth as string
-            },
-            body: JSON.stringify({
-                [key]: value
-            })
-        }, FetchResultTypes.JSON) as { data: TGuildSetting }
+        const response = await this.container.client.api.post<TGuildSetting>(`/guild/${guildId}`, {
+            [key]: value
+        })
 
-        const updated = response.data
-
-        return updated
+        return response
     }
 }

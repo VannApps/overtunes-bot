@@ -5,12 +5,13 @@ export type TUserPlaylist = {
     songs: TSong[]
 }
 
-type TSong = {
+export type TSong = {
+    playlistId: string
     track?: string
     info: TSongInfo
 }
 
-type TSongInfo = {
+export type TSongInfo = {
     isSeekable: boolean
     isStream: boolean
     title: string
