@@ -1,6 +1,6 @@
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
-import { EmbedBuilder, TextBasedChannel, userMention } from "discord.js";
+import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, TextBasedChannel, userMention } from "discord.js";
 import { Events, KazagumoPlayer, KazagumoTrack } from "kazagumo";
 import { playerData } from "#typings/playerData";
 import { formatTitle } from "#lib/formatTitle";
@@ -59,6 +59,18 @@ export class trackEvent extends Listener {
             embeds.push(embedInvite)
             components.push(inviteComponent)
             this.container.client.cache.setex(`inviteMessage:${player.guildId}`, 60 * 30, "true")
+        }
+
+        const date = new Date()
+        const day = date.getUTCDay()
+
+        if (day === 5) {
+            const weeklyReportModal = new ButtonBuilder()
+                .setCustomId("weekly_report_modal_button")
+                .setLabel("Give us a feedback here!")
+                .setStyle(ButtonStyle.Primary)
+
+            components.push(new ActionRowBuilder<ButtonBuilder>().addComponents(weeklyReportModal))
         }
 
         textChannel.send({
