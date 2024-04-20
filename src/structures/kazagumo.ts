@@ -16,8 +16,8 @@ class KazagumoExtend extends Kazagumo {
             send: (guildId, payload) => client.guilds.cache.get(guildId)?.shard.send(payload),
         }, new Connectors.DiscordJS(client), [
             {
-                url: "154.38.172.121:2333",
-                auth: "overtunesPrivateLavalink",
+                url: "http://lavalink:2333",
+                auth: "youshallnotpass",
                 name: "main",
                 secure: false,
             }
