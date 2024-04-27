@@ -102,7 +102,7 @@ export class modalListener extends Listener {
                 .setDescription(problem)
                 .setColor(randomColor)
                 .setFooter({
-                    text: `Feedback from ${interaction.user.globalName} (${interaction.user.id})`
+                    text: `Feedback from ${interaction.user.globalName} (${interaction.user.id}): Can DM: ${canDm}`
                 })
 
             feedbackWebhook.send({
