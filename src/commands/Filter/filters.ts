@@ -8,7 +8,7 @@ import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
     name: "filter",
     description: 'Apply filter to the player',
     requiredClientPermissions: ["Connect", "Speak", "RequestToSpeak", "Speak"],
-    preconditions: ["SameVoice", "InVoice", "HavePlayer", "DJOnly", "PremCommand"],
+    preconditions: ["SameVoice", "InVoice", "HavePlayer", "DJOnly", ["VoteRequired", "MinGoldTier"]],
 })
 
 export class FilterCommand extends Subcommand {
@@ -33,7 +33,6 @@ export class FilterCommand extends Subcommand {
     }
 
     public override async chatInputRun(interaction: ChatInputCommandInteraction<"cached">) {
-        await interaction.deferReply()
         let player = this.container.client.manager.getPlayer(interaction.guild?.id!);
         const mode = interaction.options.getString('filter') as keyof typeof filterData
 
