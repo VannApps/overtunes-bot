@@ -8,5 +8,14 @@ export type TGuildSetting = {
     announceWhenPlay: boolean
     volume: number
     language: language
-    premium: boolean
+    subscription?: {
+        premiumTier: string
+    }
+}
+
+export const tierRank = {
+    "FREE": 0,
+    "SILVER": 1,
+    "GOLD": 2,
+    "DIAMOND": 3
 }
