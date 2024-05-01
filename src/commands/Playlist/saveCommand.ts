@@ -17,7 +17,7 @@ import { convertKazagumoTrackToTrack } from "#lib/convertKazagumoTrack";
             chatInputRun: 'chatInputQueue'
         },
     ],
-    preconditions: ["HavePlayer", "HaveQueue", "SameVoice", "InVoice", "PremCommand"],
+    preconditions: ["HavePlayer", "HaveQueue", "SameVoice", "InVoice", "VoteRequired"],
 })
 
 export class PlaylistCommand extends Subcommand {
