@@ -5,11 +5,12 @@ import { Api } from "@top-gg/sdk";
 import { topGGToken } from '#config/env';
 import { config } from '#lib/constants';
 import { envParseArray } from '@skyra/env-utilities';
+import { tierRank } from '#typings/guildSetting';
 
 const OWNERS = envParseArray('OWNERS');
 
 @ApplyOptions<PreconditionOptions>({
-    name: "PremCommand"
+    name: "VoteRequired"
 })
 
 export class PremCommandCondition extends Precondition {
@@ -20,6 +21,13 @@ export class PremCommandCondition extends Precondition {
     }
 
     private async shouldRun(interaction: ChatInputCommandInteraction<"cached">) {
+        const guildSetting = await this.container.client.guildSetting(interaction.guildId as string);
+        const tier = guildSetting.subscription ? guildSetting.subscription.premiumTier : "FREE";
+
+        if (tierRank[tier as keyof typeof tierRank] >= tierRank["SILVER"]) {
+            return this.ok();
+        }
+
         const api = new Api(topGGToken as string);
         const voted = await api.hasVoted(interaction.user.id);
 
@@ -40,6 +48,6 @@ export class PremCommandCondition extends Precondition {
 
 declare module '@sapphire/framework' {
     interface Preconditions {
-        PremCommand: never;
+        VoteRequired: never;
     }
 }
