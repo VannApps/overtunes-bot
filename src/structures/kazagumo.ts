@@ -18,13 +18,13 @@ class KazagumoExtend extends Kazagumo {
             {
                 url: "209.126.3.140:2333",
                 auth: "overtunesPrivateLavalink",
-                name: "main",
+                name: "lavalink",
                 secure: false,
             },
             {
                 url: "209.126.3.140:2334",
                 auth: "overtunesPrivateLavalink",
-                name: "main",
+                name: "lavalink-2",
                 secure: false,
             }
         ], {
