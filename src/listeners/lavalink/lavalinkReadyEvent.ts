@@ -25,7 +25,10 @@ export class lavalinkEvent extends Listener {
         const players = await this.container.client.cache.keys("*")
 
         const action = players.map(async (guildId) => {
-            const unparsedOldPlayer = await this.container.client.cache.hgetall(guildId);
+            const unparsedOldPlayer = await this.container.client.cache.hgetall(guildId).catch(() => null);
+
+            if (!unparsedOldPlayer) return;
+
             const oldPlayer = Object.entries(unparsedOldPlayer).map(([key, value]) => ({ [key]: JSON.parse(value) })).reduce((a, b) => ({ ...a, ...b }), {}) as TOldPlayer;
 
             if (!this.container.client.guilds.cache.get(oldPlayer.player.guildId)) return;
