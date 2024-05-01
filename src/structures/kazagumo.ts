@@ -20,6 +20,12 @@ class KazagumoExtend extends Kazagumo {
                 auth: "overtunesPrivateLavalink",
                 name: "main",
                 secure: false,
+            },
+            {
+                url: "209.126.3.140:2334",
+                auth: "overtunesPrivateLavalink",
+                name: "main",
+                secure: false,
             }
         ], {
             resume: true,
