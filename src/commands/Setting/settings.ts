@@ -18,6 +18,8 @@ export class SettingCommand extends Subcommand {
     };
 
     public override async chatInputRun(interaction: Subcommand.ChatInputCommandInteraction<"cached">) {
+        await interaction.deferReply()
+
         const linkButton = new ButtonBuilder()
             .setStyle(ButtonStyle.Link)
             .setLabel("Dashboard")
