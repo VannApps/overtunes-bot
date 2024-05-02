@@ -32,6 +32,8 @@ class KazagumoExtend extends Kazagumo {
             resumeTimeout: 3600,
             moveOnDisconnect: true,
             resumeByLibrary: true,
+            reconnectInterval: 10,
+            reconnectTries: 30,
         });
     }
 }
