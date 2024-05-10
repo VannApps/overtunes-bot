@@ -2,7 +2,7 @@ require('dotenv').config()
 import '#lib/setup';
 
 import { SapphireClient, LogLevel, container } from "@sapphire/framework";
-import { Partials, GatewayIntentBits, ActivityType } from "discord.js";
+import { Partials, GatewayIntentBits, ActivityType, LimitedCollection, Collection } from "discord.js";
 import { join, resolve } from "path";
 import { TGuildSetting } from '#typings/guildSetting';
 import { apiAuth, apiBaseUrl, dev, redisUrl } from '#config/env';
@@ -52,6 +52,10 @@ class Overtunes extends SapphireClient {
                         type: ActivityType.Listening,
                     },
                 ]
+            },
+            makeCache: manager => {
+                if (["VoiceStateManager", "GuildManager", "GuildChannelManager", "ChannelManager", "RoleManager", "PermissionOverwriteManager", "GuildMemberManager"].includes(manager.name)) return new Collection();
+                return new LimitedCollection({ maxSize: 0 });
             },
             typing: true,
             failIfNotExists: true,
