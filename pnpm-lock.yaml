@@ -61,7 +61,7 @@ dependencies:
     version: 5.3.2
   kazagumo:
     specifier: ^3.0.3
-    version: 3.0.4
+    version: 3.0.5
   kazagumo-apple:
     specifier: ^2.0.2
     version: 2.0.2
@@ -577,11 +577,6 @@ packages:
       through: 2.3.8
     dev: true
 
-  /events@3.3.0:
-    resolution: {integrity: sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q==}
-    engines: {node: '>=0.8.x'}
-    dev: false
-
   /execa@8.0.1:
     resolution: {integrity: sha512-VyhnebXciFV2DESc+p6B+y0LjSm0krU4OgJN44qFAhBY0TJ+1V61tYD2+wHusZ6F9n5K+vl8k0sTy7PEfV4qpg==}
     engines: {node: '>=16.17'}
@@ -747,7 +742,7 @@ packages:
     resolution: {integrity: sha512-l7wDjJXU2aW4BBTNvy+bk850DrCCUXFbTOFOmkzpzJfUyWxNjSONzAAkNth5vEDYWBIbUZ8Nj36cemO35FO/wg==}
     dependencies:
       axios: 1.6.8
-      kazagumo: 3.0.4
+      kazagumo: 3.0.5
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -758,7 +753,7 @@ packages:
     resolution: {integrity: sha512-C3zGaSVLebGmkmXfVxqSAXb7i5J0RUmrahU0QM7OSoYycwaHmneoi6WknjqSTg7TrwktMq5NeJeWSAKDVL+4tg==}
     dependencies:
       axios: 1.6.8
-      kazagumo: 3.0.4
+      kazagumo: 3.0.5
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -768,7 +763,7 @@ packages:
   /kazagumo-spotify@2.0.2:
     resolution: {integrity: sha512-sIEozik07Uz7l5N8RzMyGxgx+frAXDrQfL9YpOGMh1dz5CwaQ8Eq/SL3y41aPDhCVzDSamXMCUBBrx4/rktJGg==}
     dependencies:
-      kazagumo: 3.0.4
+      kazagumo: 3.0.5
       shoukaku: 4.0.1
       undici: 5.28.4
     transitivePeerDependencies:
@@ -776,11 +771,10 @@ packages:
       - utf-8-validate
     dev: false
 
-  /kazagumo@3.0.4:
-    resolution: {integrity: sha512-vHlOLGCR2z2luVIVq3xhpfW8c7EagJanb34zu/poDPhVkgb6dhmcv7cnGDHYM37CbszaNUrpj97KyjWTqeRGEw==}
+  /kazagumo@3.0.5:
+    resolution: {integrity: sha512-f0oHGhIWRXOzmWTLkkEHN4h7V5e08FyD8IG3otLKc+Dp6i1gqGtIrtHa7aBRr5KL/I+rpMlZJ5T3AE45CfH4bA==}
     engines: {node: '>=16.5.0 <=20'}
     dependencies:
-      events: 3.3.0
       shoukaku: 4.0.1
     transitivePeerDependencies:
       - bufferutil
