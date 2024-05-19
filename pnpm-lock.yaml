@@ -70,7 +70,7 @@ dependencies:
     version: 2.0.2
   kazagumo-spotify:
     specifier: ^2.0.1
-    version: 2.0.2
+    version: 2.1.0
   shoukaku:
     specifier: ^4.0.1
     version: 4.0.1
@@ -760,15 +760,10 @@ packages:
       - utf-8-validate
     dev: false
 
-  /kazagumo-spotify@2.0.2:
-    resolution: {integrity: sha512-sIEozik07Uz7l5N8RzMyGxgx+frAXDrQfL9YpOGMh1dz5CwaQ8Eq/SL3y41aPDhCVzDSamXMCUBBrx4/rktJGg==}
+  /kazagumo-spotify@2.1.0:
+    resolution: {integrity: sha512-UQrQp+2cXYER+Hon1u1ffixXZ8ZXhWlbJOxbKdFnKZyJ3yda1opM9MkViExAwPWeQOM0CBbiQZMeGxyWeeEkbg==}
     dependencies:
-      kazagumo: 3.0.5
-      shoukaku: 4.0.1
-      undici: 5.28.4
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
+      undici: 6.6.1
     dev: false
 
   /kazagumo@3.0.5:
@@ -1094,13 +1089,6 @@ packages:
       '@fastify/busboy': 2.1.1
     dev: false
 
-  /undici@5.28.4:
-    resolution: {integrity: sha512-72RFADWFqKmUb2hmmvNODKL3p9hcB6Gt2DOQMis1SEBaV6a4MH8soBvzg+95CYhCKPFedut2JY9bMfrDl9D23g==}
-    engines: {node: '>=14.0'}
-    dependencies:
-      '@fastify/busboy': 2.1.1
-    dev: false
-
   /undici@6.10.2:
     resolution: {integrity: sha512-HcVuBy7ACaDejIMdwCzAvO22OsiE6ir6ziTIr9kAE0vB+PheVe29ZvRN8p7FXCO2uZHTjEoUs5bPiFpuc/hwwQ==}
     engines: {node: '>=18.0'}
@@ -1109,6 +1097,13 @@ packages:
   /undici@6.13.0:
     resolution: {integrity: sha512-Q2rtqmZWrbP8nePMq7mOJIN98M0fYvSgV89vwl/BQRT4mDOeY2GXZngfGpcBBhtky3woM7G24wZV3Q304Bv6cw==}
     engines: {node: '>=18.0'}
+    dev: false
+
+  /undici@6.6.1:
+    resolution: {integrity: sha512-J0GaEp0ztu/grIE2Uq57AbK6TRb+bWbOlxu0POCzhFKA6LKbwSAev+hDQaQcgUUA9CPs8Ky+cauzTHnQrtAQEA==}
+    engines: {node: '>=18.0'}
+    dependencies:
+      '@fastify/busboy': 2.1.1
     dev: false
 
   /unpipe@1.0.0:
