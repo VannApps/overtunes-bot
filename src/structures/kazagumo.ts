@@ -18,13 +18,7 @@ class KazagumoExtend extends Kazagumo {
             {
                 url: "209.126.3.140:2333",
                 auth: "overtunesPrivateLavalink",
-                name: "lavalink",
-                secure: false,
-            },
-            {
-                url: "209.126.3.140:2334",
-                auth: "overtunesPrivateLavalink",
-                name: "lavalink-2",
+                name: "main",
                 secure: false,
             }
         ], {
@@ -33,6 +27,7 @@ class KazagumoExtend extends Kazagumo {
             moveOnDisconnect: true,
             reconnectInterval: 10,
             reconnectTries: 30,
+            resumeByLibrary: true,
         });
     }
 }
