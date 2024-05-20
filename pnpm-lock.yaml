@@ -37,7 +37,7 @@ dependencies:
     version: 6.0.3
   '@sapphire/utilities':
     specifier: ^3.15.3
-    version: 3.15.3
+    version: 3.16.0
   '@skyra/env-utilities':
     specifier: ^1.3.0
     version: 1.3.0
@@ -229,7 +229,7 @@ packages:
     dependencies:
       '@sapphire/discord-utilities': 3.2.3
       '@sapphire/duration': 1.1.2
-      '@sapphire/utilities': 3.15.3
+      '@sapphire/utilities': 3.16.0
       tslib: 2.6.2
     dev: false
 
@@ -255,7 +255,7 @@ packages:
       '@sapphire/ratelimits': 2.4.9
       '@sapphire/result': 2.6.6
       '@sapphire/stopwatch': 1.5.2
-      '@sapphire/utilities': 3.15.3
+      '@sapphire/utilities': 3.16.0
     dev: false
 
   /@sapphire/lexure@1.1.7:
@@ -275,7 +275,7 @@ packages:
     engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
     dependencies:
       '@discordjs/collection': 1.5.3
-      '@sapphire/utilities': 3.15.3
+      '@sapphire/utilities': 3.16.0
       tslib: 2.6.2
     dev: false
 
@@ -315,7 +315,7 @@ packages:
     resolution: {integrity: sha512-SLDlTjMrMpb3s89ZjrBvVbMWsXfNNciO6SnNQdKLKTUQwktaYxIdj+k3MmEWpN19i8W9ogRvIrLl0Hw20pPUng==}
     engines: {node: '>=v18', npm: '>=7'}
     dependencies:
-      '@sapphire/utilities': 3.15.3
+      '@sapphire/utilities': 3.16.0
       tslib: 2.6.2
     dev: false
 
@@ -368,8 +368,8 @@ packages:
       typescript: 5.4.5
     dev: true
 
-  /@sapphire/utilities@3.15.3:
-    resolution: {integrity: sha512-K5dFGOB5XvblXFN+Av+Tch/dVBAifmxtZ9/2mFo8VqzbiaFJIRUuoPAoNsp8pWYaU423yV8bfD8WsCSNd9w1YQ==}
+  /@sapphire/utilities@3.16.0:
+    resolution: {integrity: sha512-KD3U0WzshO9ZkX2TaZJfXbc7oupWcKLDU8+8wMGWpArolVXdDrmtTXKN1rz8BiaAKE73KYjdPcBrtna4+bPD/Q==}
     engines: {node: '>=v14.0.0'}
     dev: false
 
