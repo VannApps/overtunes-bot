@@ -1,7 +1,7 @@
 import { playerData } from "#typings/playerData";
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, ListenerOptions, container } from "@sapphire/framework";
-import { Events, KazagumoPlayer } from "kazagumo";
+import { Events, KazagumoPlayer, KazagumoPlayerOptions } from "kazagumo";
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager,
@@ -28,5 +28,17 @@ export class trackEvent extends Listener {
                 requester: t.requester
             })))
         })
+
+        await this.container.client.cache.hset(`player:${player.guildId}`,
+            {
+                player: JSON.stringify({
+                    deaf: false,
+                    guildId: player.guildId,
+                    voiceId: player.voiceId!,
+                    textId: player.textId!,
+                    volume: player.volume,
+                } satisfies KazagumoPlayerOptions)
+            }
+        )
     }
 }
