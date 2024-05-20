@@ -8,7 +8,7 @@ import { plugins } from "./kazagumoPlugins";
 class KazagumoExtend extends Kazagumo {
     public constructor(client: SapphireClient) {
         super({
-            plugins: plugins,
+            plugins: plugins(client),
             extends: {
                 player: KazagumoPlayerExtend
             },
