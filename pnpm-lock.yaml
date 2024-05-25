@@ -10,7 +10,7 @@ dependencies:
     version: 6.1.0
   '@sapphire/discord-utilities':
     specifier: ^3.2.3
-    version: 3.2.3
+    version: 3.3.0
   '@sapphire/discord.js-utilities':
     specifier: 7.2.1
     version: 7.2.1
@@ -216,18 +216,18 @@ packages:
       tslib: 2.6.2
     dev: false
 
-  /@sapphire/discord-utilities@3.2.3:
-    resolution: {integrity: sha512-tGR1gp7djEEFuIFcj4fa0kaaJ/+sfm9UHHav6hSCvwytP33tUAIiH7hJhgbM/B7/WWCiwDIZXGBdKg9Wwc0TdA==}
+  /@sapphire/discord-utilities@3.3.0:
+    resolution: {integrity: sha512-xHAe22GSM4NjhNiyZ/5gwEF+uFDPHSrZABWypPGDUIK+CNDDPyPf56ooUb8cm02dVcU81wzscnRXK2cLY6RPcg==}
     engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
     dependencies:
-      discord-api-types: 0.37.77
+      discord-api-types: 0.37.84
     dev: false
 
   /@sapphire/discord.js-utilities@7.2.1:
     resolution: {integrity: sha512-Yq9mml/QhH/1GWylo4XyjrIZRo1KVkX5r4e1Vo14cR6Ce2eI9TJLqyFKl/0ZFQiLPr0YDLxfrqxd2WSXA6uUyw==}
     engines: {node: '>=16.6.0', npm: '>=7.0.0'}
     dependencies:
-      '@sapphire/discord-utilities': 3.2.3
+      '@sapphire/discord-utilities': 3.3.0
       '@sapphire/duration': 1.1.2
       '@sapphire/utilities': 3.16.0
       tslib: 2.6.2
@@ -248,7 +248,7 @@ packages:
     engines: {node: '>=v18', npm: '>=7'}
     dependencies:
       '@discordjs/builders': 1.8.1
-      '@sapphire/discord-utilities': 3.2.3
+      '@sapphire/discord-utilities': 3.3.0
       '@sapphire/discord.js-utilities': 7.2.1
       '@sapphire/lexure': 1.1.7
       '@sapphire/pieces': 4.2.2
@@ -522,12 +522,12 @@ packages:
     engines: {node: '>= 0.8'}
     dev: false
 
-  /discord-api-types@0.37.77:
-    resolution: {integrity: sha512-AkEn9nZA5w/XJ8wzKzlpx3X+MToQCowKahftF1+KYnMWnuglCrVRojy1XlIWX8Frgp1v8INceGKpvDkbvMLJ4g==}
-    dev: false
-
   /discord-api-types@0.37.83:
     resolution: {integrity: sha512-urGGYeWtWNYMKnYlZnOnDHm8fVRffQs3U0SpE8RHeiuLKb/u92APS8HoQnPTFbnXmY1vVnXjXO4dOxcAn3J+DA==}
+    dev: false
+
+  /discord-api-types@0.37.84:
+    resolution: {integrity: sha512-NngmTBW8vermlbO0qNtaS7SHCWB/R96ICqflTwM/cV7zsxyQGd38E2bBlwaxLbXgb2YTF3+Yx6+qGs/3sXedCw==}
     dev: false
 
   /discord.js@14.15.2:
