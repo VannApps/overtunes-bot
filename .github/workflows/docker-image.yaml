@@ -28,7 +28,7 @@ jobs:
           string: ${{ github.event_name == 'release' && 'latest' || github.ref_name }}
 
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@db779458846adfddbc884a8e8b86376e277d24b2
+        uses: docker/login-action@0d4c9c5ea7693da7b068278f7b52bda2a190a446
         if: ${{ github.event_name != 'pull_request' }}
         with:
           registry: ghcr.io
