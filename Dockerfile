@@ -21,4 +21,4 @@ COPY --from=build-stage /tmp/build/pnpm-lock.yaml .
 COPY --from=build-stage /tmp/build/node_modules ./node_modules
 COPY --from=build-stage /tmp/build/dist ./dist
 
-CMD ["pnpm", "run", "dev"]
+CMD ["pnpm", "run", "start"]

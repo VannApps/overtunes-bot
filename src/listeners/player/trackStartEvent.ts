@@ -18,7 +18,7 @@ export class trackEvent extends Listener {
         const sendMessage = (await this.container.client.guildSetting(player.guildId)).announceWhenPlay
 
         if (track.sourceName === "spotify") {
-            fetch("https://grovies-api.sam-worlds.my.id/contribute", {
+            fetch("https://api.groovies.my.id/contribute", {
                 method: "POST",
                 headers: {
                     Authorization: "Bearer b1c6d2df76a70b788d260089d8ac5e97",
@@ -32,7 +32,6 @@ export class trackEvent extends Listener {
         }
 
         if (!sendMessage) return;
-
 
         const chance = Math.random() > 0.8
         const inviteMessage = await this.container.client.cache.get(`inviteMessage:${player.guildId}`)
