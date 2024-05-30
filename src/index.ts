@@ -8,4 +8,4 @@ new ShardingManager(join(__dirname, "structures", "bot.js"), {
     totalShards: dev ? 2 : "auto",
     respawn: true,
     mode: "process"
-}).spawn().catch((error: Error) => console.error(`❌ Something error when spawning Shard: ${error.message}`));
+}).spawn().catch((error: Error) => console.error(`❌ Something error when spawning Shard: ${error}`));
