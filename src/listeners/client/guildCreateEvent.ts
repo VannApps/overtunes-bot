@@ -2,6 +2,7 @@ import { Listener, ListenerOptions } from "@sapphire/framework";
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, ChannelType, EmbedBuilder, Guild, TextBasedChannel } from "discord.js";
 import { ApplyOptions } from "@sapphire/decorators";
 import { config } from "#lib/constants";
+import { inviteComponent } from "#lib/inviteBotComponent";
 
 @ApplyOptions<ListenerOptions>({
     event: "guildCreate"
@@ -21,11 +22,6 @@ export class guildCreateEvent extends Listener {
             .setStyle(ButtonStyle.Link)
             .setURL(config["support_server_link"])
 
-        const invite = new ButtonBuilder()
-            .setLabel("Want to add me to other server?")
-            .setStyle(ButtonStyle.Link)
-            .setURL(config["invite_link"])
-
         const website = new ButtonBuilder()
             .setLabel("My Official Website")
             .setStyle(ButtonStyle.Link)
@@ -33,9 +29,6 @@ export class guildCreateEvent extends Listener {
 
         const row = new ActionRowBuilder<ButtonBuilder>()
             .addComponents([commands, support, website])
-
-        const row2 = new ActionRowBuilder<ButtonBuilder>()
-            .addComponents([invite])
 
         channel.send({
             embeds: [
@@ -47,13 +40,13 @@ export class guildCreateEvent extends Listener {
                         text: "For more information you can use button below"
                     })
                     .setDescription(`
-Thanks for adding me to your beautiful server!
+Thanks for adding me to your cool server!
 
-You can start play music to your Voice Channel by typing \`/play\`
-If you want to change my default settings, you can type \`/settings\`
+You can start play music to your Voice Channel by typing </play:${this.container.client.application?.commands.cache.filter(c => c.name === 'play').first()?.id}>
+If you want to change my default settings, you can type </setting:${this.container.client.application?.commands.cache.filter(c => c.name === 'setting').first()?.id}>
 `)
             ],
-            components: [row, row2]
+            components: [row, inviteComponent]
         }).catch(() => null)
     }
 }

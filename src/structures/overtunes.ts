@@ -54,7 +54,7 @@ class Overtunes extends SapphireClient {
                 ]
             },
             makeCache: manager => {
-                if (["VoiceStateManager", "GuildManager", "GuildChannelManager", "ChannelManager", "RoleManager", "PermissionOverwriteManager", "GuildMemberManager"].includes(manager.name)) return new Collection();
+                if (["VoiceStateManager", "GuildManager", "GuildChannelManager", "ChannelManager", "RoleManager", "PermissionOverwriteManager", "GuildMemberManager", "ApplicationCommandManager"].includes(manager.name)) return new Collection();
                 return new LimitedCollection({ maxSize: 0 });
             },
             typing: true,
