@@ -61,7 +61,7 @@ dependencies:
     version: 5.4.1
   kazagumo:
     specifier: ^3.0.3
-    version: 3.1.1
+    version: 3.1.2
   kazagumo-apple:
     specifier: ^2.0.2
     version: 2.0.2
@@ -96,10 +96,10 @@ devDependencies:
     version: 3.3.3
   tsc-watch:
     specifier: ^6.2.0
-    version: 6.2.0(typescript@5.4.5)
+    version: 6.2.0(typescript@5.5.3)
   typescript:
     specifier: ^5.4.3
-    version: 5.4.5
+    version: 5.5.3
 
 packages:
 
@@ -141,7 +141,7 @@ packages:
       '@discordjs/util': 1.1.0
       '@sapphire/async-queue': 1.5.2
       '@sapphire/snowflake': 3.5.3
-      '@vladfrangu/async_event_emitter': 2.2.4
+      '@vladfrangu/async_event_emitter': 2.4.4
       discord-api-types: 0.37.83
       magic-bytes.js: 1.10.0
       tslib: 2.6.2
@@ -162,10 +162,10 @@ packages:
       '@discordjs/util': 1.1.0
       '@sapphire/async-queue': 1.5.2
       '@types/ws': 8.5.11
-      '@vladfrangu/async_event_emitter': 2.2.4
+      '@vladfrangu/async_event_emitter': 2.4.4
       discord-api-types: 0.37.83
       tslib: 2.6.2
-      ws: 8.17.0
+      ws: 8.18.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -220,7 +220,7 @@ packages:
     resolution: {integrity: sha512-xHAe22GSM4NjhNiyZ/5gwEF+uFDPHSrZABWypPGDUIK+CNDDPyPf56ooUb8cm02dVcU81wzscnRXK2cLY6RPcg==}
     engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
     dependencies:
-      discord-api-types: 0.37.87
+      discord-api-types: 0.37.92
     dev: false
 
   /@sapphire/discord.js-utilities@7.3.0:
@@ -251,7 +251,7 @@ packages:
       '@sapphire/discord-utilities': 3.3.0
       '@sapphire/discord.js-utilities': 7.3.0
       '@sapphire/lexure': 1.1.7
-      '@sapphire/pieces': 4.2.2
+      '@sapphire/pieces': 4.3.1
       '@sapphire/ratelimits': 2.4.9
       '@sapphire/result': 2.6.6
       '@sapphire/stopwatch': 1.5.2
@@ -270,8 +270,8 @@ packages:
     engines: {node: '>=v16.0.0', npm: '>=7.0.0'}
     dev: true
 
-  /@sapphire/pieces@4.2.2:
-    resolution: {integrity: sha512-DvAC+zTgm5o41D6iX+jBjMp+rRmoHPKNYnav6v6vQLTxBJb+iFMmup9ZREiuXdrh1ejrmVRZojnnI59xQgezwQ==}
+  /@sapphire/pieces@4.3.1:
+    resolution: {integrity: sha512-t42o6i8gPQ3QISIsMl463hj057yfyHsaSrs4FssdiGLmnvL9cuLGLTsjGEPn904wHUhPzS8W5aAPr788RK2/jQ==}
     engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
     dependencies:
       '@discordjs/collection': 1.5.3
@@ -284,9 +284,9 @@ packages:
     engines: {node: '>=v18', npm: '>=7'}
     dependencies:
       '@types/ws': 8.5.11
-      tldts: 6.1.25
+      tldts: 6.1.32
       tslib: 2.6.3
-      undici: 6.18.2
+      undici: 6.19.2
     dev: false
 
   /@sapphire/plugin-editable-commands@4.0.2:
@@ -365,7 +365,7 @@ packages:
     engines: {node: '>=v16.0.0', npm: '>=8.0.0'}
     dependencies:
       tslib: 2.6.3
-      typescript: 5.4.5
+      typescript: 5.5.3
     dev: true
 
   /@sapphire/utilities@3.16.2:
@@ -403,8 +403,8 @@ packages:
     dependencies:
       '@types/node': 20.14.11
 
-  /@vladfrangu/async_event_emitter@2.2.4:
-    resolution: {integrity: sha512-ButUPz9E9cXMLgvAW8aLAKKJJsPu1dY1/l/E8xzLFuysowXygs6GBcyunK9rnGC4zTsnIc2mQo71rGw9U+Ykug==}
+  /@vladfrangu/async_event_emitter@2.4.4:
+    resolution: {integrity: sha512-ZL62PFXEIeGUI8btfJ5S8Flc286eU1ZUSjwyFQtIGXfRUDPZKO+CDJMYb1R71LjGWRZ4n202O+a6FGjsgTw58g==}
     engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
     dev: false
 
@@ -526,8 +526,8 @@ packages:
     resolution: {integrity: sha512-urGGYeWtWNYMKnYlZnOnDHm8fVRffQs3U0SpE8RHeiuLKb/u92APS8HoQnPTFbnXmY1vVnXjXO4dOxcAn3J+DA==}
     dev: false
 
-  /discord-api-types@0.37.87:
-    resolution: {integrity: sha512-9KfluFS1J22RuezzouGs2t5X/Yu3jNpmRJrG+dvu1R9R+wfxlhq1RXr/OjjVL6d4rr7Ez92yNWiImf/qX3GV1g==}
+  /discord-api-types@0.37.92:
+    resolution: {integrity: sha512-7xnedbQRLRef/O+4jKPyIFwl6YqoyihOG3OSneiRmVJMBk30ph2YuZGcHjeX1Kk/a3yQWeyCKe4RZJB3iECcxg==}
     dev: false
 
   /discord.js@14.15.3:
@@ -742,7 +742,7 @@ packages:
     resolution: {integrity: sha512-l7wDjJXU2aW4BBTNvy+bk850DrCCUXFbTOFOmkzpzJfUyWxNjSONzAAkNth5vEDYWBIbUZ8Nj36cemO35FO/wg==}
     dependencies:
       axios: 1.7.2
-      kazagumo: 3.1.1
+      kazagumo: 3.1.2
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -753,7 +753,7 @@ packages:
     resolution: {integrity: sha512-C3zGaSVLebGmkmXfVxqSAXb7i5J0RUmrahU0QM7OSoYycwaHmneoi6WknjqSTg7TrwktMq5NeJeWSAKDVL+4tg==}
     dependencies:
       axios: 1.7.2
-      kazagumo: 3.1.1
+      kazagumo: 3.1.2
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -766,8 +766,8 @@ packages:
       undici: 6.6.1
     dev: false
 
-  /kazagumo@3.1.1:
-    resolution: {integrity: sha512-1XLxI5xTojjWHWIb4EVpa6Ha/q+4jdAL1y2/mYb/J6P8CaRW/e7I1z6DD+dGF5YWTFZf8uOPPVCu/kQmHDa0BQ==}
+  /kazagumo@3.1.2:
+    resolution: {integrity: sha512-4hCkUdmJCLgRx79ZBb0LoPA5b4cLz9kepjecRhCv6zVbgN3fb9KNAjGoHqQR0pB0d12FnqYh1/2N9251uBF9Pw==}
     engines: {node: '>=16.5.0'}
     dependencies:
       shoukaku: 4.0.1
@@ -979,7 +979,7 @@ packages:
     resolution: {integrity: sha512-+Y94AnUFabCkE8O2Y3MSfnVmiiQ1MMVK/DO962Q23KPTWJkuqs+S/CPRQSOPWqo+ISq7teVxGJsSapwnJOrFgQ==}
     engines: {node: '>=18.0.0', npm: '>=7.0.0'}
     dependencies:
-      ws: 8.17.0
+      ws: 8.18.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -1029,15 +1029,15 @@ packages:
     resolution: {integrity: sha512-w89qg7PI8wAdvX60bMDP+bFoD5Dvhm9oLheFp5O4a2QF0cSBGsBX4qZmadPMvVqlLJBBci+WqGGOAPvcDeNSVg==}
     dev: true
 
-  /tldts-core@6.1.25:
-    resolution: {integrity: sha512-hbSsjJOeDMV91JiqcrrFQ46D7EepH880zVmPjnBDmt3P+h0Aowz8Nh1adIcqkdhJbgpzZYQr6aM8/N3tZC6JyA==}
+  /tldts-core@6.1.32:
+    resolution: {integrity: sha512-XfnnY74YWMBfE6BNpi33GCpjzw0lJUUmUW+bKukARTD4IChV9plBnu4wRvl/rN8mnoXA+xAEpVN8XfmtKvQWlA==}
     dev: false
 
-  /tldts@6.1.25:
-    resolution: {integrity: sha512-UmjB1dVArio9hny1D84VFeEvE37nCyfW5sWHr7AUV2MxJgxD8NR/kdmEMyjx5o/kRuOOBbaaXStce2R5C6I1Gg==}
+  /tldts@6.1.32:
+    resolution: {integrity: sha512-M5zZuEGvVz6YAwt3w93zhtBXbW0K4KF4ejzuBULyVp40u/FTQVpLj01zwYTlUkgYqYprTqxCfQFfZSWgz5fJnw==}
     hasBin: true
     dependencies:
-      tldts-core: 6.1.25
+      tldts-core: 6.1.32
     dev: false
 
   /to-regex-range@5.0.1:
@@ -1056,7 +1056,7 @@ packages:
     resolution: {integrity: sha512-ufKpbmrugz5Aou4wcr5Wc1UUFWOLhq+Fm6qa6P0w0K5Qw2yhaUoiWszhCVuNQyNwrlGiscHOmqYoAox1PtvgjA==}
     dev: false
 
-  /tsc-watch@6.2.0(typescript@5.4.5):
+  /tsc-watch@6.2.0(typescript@5.5.3):
     resolution: {integrity: sha512-2LBhf9kjKXnz7KQ/puLHlozMzzUNHAdYBNMkg3eksQJ9GBAgMg8czznM83T5PmsoUvDnXzfIeQn2lNcIYDr8LA==}
     engines: {node: '>=12.12.0'}
     hasBin: true
@@ -1067,7 +1067,7 @@ packages:
       node-cleanup: 2.1.2
       ps-tree: 1.2.0
       string-argv: 0.3.2
-      typescript: 5.4.5
+      typescript: 5.5.3
     dev: true
 
   /tslib@2.6.2:
@@ -1077,8 +1077,8 @@ packages:
   /tslib@2.6.3:
     resolution: {integrity: sha512-xNvxJEOUiWPGhUuUdQgAJPKOOJfGnIyKySOc09XkKsgdUV/3E2zvwZYdejjmRgPCgcym1juLH3226yA7sEFJKQ==}
 
-  /typescript@5.4.5:
-    resolution: {integrity: sha512-vcI4UpRgg81oIRUFwR0WSIHKt11nJ7SAVlYNIu+QpqeyXP+gpQJy/Z4+F0aGxSE4MqwjyXvW/TzgkLAx2AGHwQ==}
+  /typescript@5.5.3:
+    resolution: {integrity: sha512-/hreyEujaB0w76zKo6717l3L0o/qEUtRgdvUBvlkhoWeOVMjMuHNHk0BRBzikzuGDqNmPQbg5ifMEqsHLiIUcQ==}
     engines: {node: '>=14.17'}
     hasBin: true
     dev: true
@@ -1098,8 +1098,8 @@ packages:
     engines: {node: '>=18.0'}
     dev: false
 
-  /undici@6.18.2:
-    resolution: {integrity: sha512-o/MQLTwRm9IVhOqhZ0NQ9oXax1ygPjw6Vs+Vq/4QRjbOAC3B1GCHy7TYxxbExKlb7bzDRzt9vBWU6BDz0RFfYg==}
+  /undici@6.19.2:
+    resolution: {integrity: sha512-JfjKqIauur3Q6biAtHJ564e3bWa8VvT+7cSiOJHFbX4Erv6CLGDpg8z+Fmg/1OI/47RA+GI2QZaF48SSaLvyBA==}
     engines: {node: '>=18.17'}
     dev: false
 
@@ -1123,8 +1123,8 @@ packages:
       isexe: 2.0.0
     dev: true
 
-  /ws@8.17.0:
-    resolution: {integrity: sha512-uJq6108EgZMAl20KagGkzCKfMEjxmKvZHG7Tlq0Z6nOky7YF7aq4mOx6xK8TJ/i1LeK4Qus7INktacctDgY8Ow==}
+  /ws@8.18.0:
+    resolution: {integrity: sha512-8VbfWfHLbbwu3+N6OKsOMpBdT4kXPDDB9cJk2bJ6mh9ucxdlnNvH1e+roYkKmN9Nxw2yjz7VzeO9oOz2zJ04Pw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
