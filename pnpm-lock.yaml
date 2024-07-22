@@ -284,7 +284,7 @@ packages:
     engines: {node: '>=v18', npm: '>=7'}
     dependencies:
       '@types/ws': 8.5.11
-      tldts: 6.1.32
+      tldts: 6.1.33
       tslib: 2.6.3
       undici: 6.19.2
     dev: false
@@ -1029,15 +1029,15 @@ packages:
     resolution: {integrity: sha512-w89qg7PI8wAdvX60bMDP+bFoD5Dvhm9oLheFp5O4a2QF0cSBGsBX4qZmadPMvVqlLJBBci+WqGGOAPvcDeNSVg==}
     dev: true
 
-  /tldts-core@6.1.32:
-    resolution: {integrity: sha512-XfnnY74YWMBfE6BNpi33GCpjzw0lJUUmUW+bKukARTD4IChV9plBnu4wRvl/rN8mnoXA+xAEpVN8XfmtKvQWlA==}
+  /tldts-core@6.1.33:
+    resolution: {integrity: sha512-illzy+AYvuoDcrz16moF5X8HkjZFX7NpJJOzrLVyH4ATjhiiScfcUwAu+rtOzJFWTWqROJPXvBD/CF5v1JfEcw==}
     dev: false
 
-  /tldts@6.1.32:
-    resolution: {integrity: sha512-M5zZuEGvVz6YAwt3w93zhtBXbW0K4KF4ejzuBULyVp40u/FTQVpLj01zwYTlUkgYqYprTqxCfQFfZSWgz5fJnw==}
+  /tldts@6.1.33:
+    resolution: {integrity: sha512-U0rcEJftDwy6LfRdj5aQNvHlXpLpVCMUBkdp5nqtrhT7nva1+DT8O+cQfwJmOk62lOIHdz4EkAyrHKkH5I1Jtw==}
     hasBin: true
     dependencies:
-      tldts-core: 6.1.32
+      tldts-core: 6.1.33
     dev: false
 
   /to-regex-range@5.0.1:
