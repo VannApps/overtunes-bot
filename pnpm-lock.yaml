@@ -73,7 +73,7 @@ dependencies:
     version: 2.1.0
   shoukaku:
     specifier: ^4.0.1
-    version: 4.0.1
+    version: 4.1.0
 
 devDependencies:
   '@sapphire/cli':
@@ -770,7 +770,7 @@ packages:
     resolution: {integrity: sha512-4hCkUdmJCLgRx79ZBb0LoPA5b4cLz9kepjecRhCv6zVbgN3fb9KNAjGoHqQR0pB0d12FnqYh1/2N9251uBF9Pw==}
     engines: {node: '>=16.5.0'}
     dependencies:
-      shoukaku: 4.0.1
+      shoukaku: 4.1.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -975,8 +975,8 @@ packages:
     engines: {node: '>=8'}
     dev: true
 
-  /shoukaku@4.0.1:
-    resolution: {integrity: sha512-+Y94AnUFabCkE8O2Y3MSfnVmiiQ1MMVK/DO962Q23KPTWJkuqs+S/CPRQSOPWqo+ISq7teVxGJsSapwnJOrFgQ==}
+  /shoukaku@4.1.0:
+    resolution: {integrity: sha512-MnkVczmAgw0Fh0OKqSrlDv3qRtUFridHpkOog4K7YeK0RkRBjg7J0oa3SZwj5Jpz3V+0+2mQes9nPTWiOnF3+g==}
     engines: {node: '>=18.0.0', npm: '>=7.0.0'}
     dependencies:
       ws: 8.18.0
