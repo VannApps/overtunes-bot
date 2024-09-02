@@ -61,7 +61,7 @@ dependencies:
     version: 5.4.1
   kazagumo:
     specifier: ^3.0.3
-    version: 3.1.2
+    version: 3.2.1
   kazagumo-apple:
     specifier: ^2.0.2
     version: 2.0.2
@@ -742,7 +742,7 @@ packages:
     resolution: {integrity: sha512-l7wDjJXU2aW4BBTNvy+bk850DrCCUXFbTOFOmkzpzJfUyWxNjSONzAAkNth5vEDYWBIbUZ8Nj36cemO35FO/wg==}
     dependencies:
       axios: 1.7.7
-      kazagumo: 3.1.2
+      kazagumo: 3.2.1
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -753,7 +753,7 @@ packages:
     resolution: {integrity: sha512-C3zGaSVLebGmkmXfVxqSAXb7i5J0RUmrahU0QM7OSoYycwaHmneoi6WknjqSTg7TrwktMq5NeJeWSAKDVL+4tg==}
     dependencies:
       axios: 1.7.7
-      kazagumo: 3.1.2
+      kazagumo: 3.2.1
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -766,8 +766,8 @@ packages:
       undici: 6.6.1
     dev: false
 
-  /kazagumo@3.1.2:
-    resolution: {integrity: sha512-4hCkUdmJCLgRx79ZBb0LoPA5b4cLz9kepjecRhCv6zVbgN3fb9KNAjGoHqQR0pB0d12FnqYh1/2N9251uBF9Pw==}
+  /kazagumo@3.2.1:
+    resolution: {integrity: sha512-ZwJVmkClLkYc85WUKMUxWdDKFVS+FNCUB5wv+tIhLKsnICy1e3bFIooZ+MS7lWGGLNhuMI7rQcdMuwHg7cpsDw==}
     engines: {node: '>=16.5.0'}
     dependencies:
       shoukaku: 4.1.1
