@@ -10,7 +10,7 @@ dependencies:
     version: 6.1.0
   '@sapphire/discord-utilities':
     specifier: ^3.2.3
-    version: 3.4.0
+    version: 3.4.1
   '@sapphire/discord.js-utilities':
     specifier: 7.3.0
     version: 7.3.0
@@ -216,18 +216,18 @@ packages:
       tslib: 2.7.0
     dev: false
 
-  /@sapphire/discord-utilities@3.4.0:
-    resolution: {integrity: sha512-V8LhRQyFOjo4I4QQL+GTlS+heXnJsDCpwmbS3+V9wGrefkGNm8JcQDOThkEVcYwl87MVv/LyypRW4DcEKa/Mzw==}
+  /@sapphire/discord-utilities@3.4.1:
+    resolution: {integrity: sha512-DmBrle7uorAJUoh1mJo6aZ5pVjVnAOt9n5DXcZRN3ZWlu28cz0g3X6JYdwjAFdvBHlJIt9nobVPDMNDLUg6O4Q==}
     engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
     dependencies:
-      discord-api-types: 0.37.98
+      discord-api-types: 0.37.99
     dev: false
 
   /@sapphire/discord.js-utilities@7.3.0:
     resolution: {integrity: sha512-SOacsoV8eqPz0YqyXwNNZChNhz09QEhTrrGm+rnG+xZbglODtnoYmEgmLIemr2t6eyxPRerwhakacfyNYGapVg==}
     engines: {node: '>=16.6.0', npm: '>=7.0.0'}
     dependencies:
-      '@sapphire/discord-utilities': 3.4.0
+      '@sapphire/discord-utilities': 3.4.1
       '@sapphire/duration': 1.1.2
       '@sapphire/utilities': 3.17.0
       tslib: 2.7.0
@@ -248,7 +248,7 @@ packages:
     engines: {node: '>=v18', npm: '>=7'}
     dependencies:
       '@discordjs/builders': 1.8.2
-      '@sapphire/discord-utilities': 3.4.0
+      '@sapphire/discord-utilities': 3.4.1
       '@sapphire/discord.js-utilities': 7.3.0
       '@sapphire/lexure': 1.1.7
       '@sapphire/pieces': 4.3.1
@@ -526,8 +526,8 @@ packages:
     resolution: {integrity: sha512-urGGYeWtWNYMKnYlZnOnDHm8fVRffQs3U0SpE8RHeiuLKb/u92APS8HoQnPTFbnXmY1vVnXjXO4dOxcAn3J+DA==}
     dev: false
 
-  /discord-api-types@0.37.98:
-    resolution: {integrity: sha512-xsH4UwmnCQl4KjAf01/p9ck9s+/vDqzHbUxPOBzo8fcVUa/hQG6qInD7Cr44KAuCM+xCxGJFSAUx450pBrX0+g==}
+  /discord-api-types@0.37.99:
+    resolution: {integrity: sha512-aQtiAeLF1RHh8iYC2manEQQwsCjeDTA/Y+vhL7TRcRu+8z8nKTd5fGquDG7nbBqOkw0zU3YsZBO5evHx240VVw==}
     dev: false
 
   /discord.js@14.15.3:
