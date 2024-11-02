@@ -12,8 +12,8 @@ dependencies:
     specifier: ^3.2.3
     version: 3.4.2
   '@sapphire/discord.js-utilities':
-    specifier: 7.3.0
-    version: 7.3.0
+    specifier: 7.3.1
+    version: 7.3.1
   '@sapphire/fetch':
     specifier: ^3.0.2
     version: 3.0.3
@@ -144,7 +144,7 @@ packages:
       '@vladfrangu/async_event_emitter': 2.4.6
       discord-api-types: 0.37.83
       magic-bytes.js: 1.10.0
-      tslib: 2.6.2
+      tslib: 2.7.0
       undici: 6.13.0
     dev: false
 
@@ -164,7 +164,7 @@ packages:
       '@types/ws': 8.5.13
       '@vladfrangu/async_event_emitter': 2.4.6
       discord-api-types: 0.37.83
-      tslib: 2.6.2
+      tslib: 2.7.0
       ws: 8.18.0
     transitivePeerDependencies:
       - bufferutil
@@ -223,18 +223,18 @@ packages:
       discord-api-types: 0.37.100
     dev: false
 
-  /@sapphire/discord.js-utilities@7.3.0:
-    resolution: {integrity: sha512-SOacsoV8eqPz0YqyXwNNZChNhz09QEhTrrGm+rnG+xZbglODtnoYmEgmLIemr2t6eyxPRerwhakacfyNYGapVg==}
+  /@sapphire/discord.js-utilities@7.3.1:
+    resolution: {integrity: sha512-TTgJUvhw6EWjJUv45AVPVStN34LYvATHz/vsAoUw2KFJTrzIaC45P8c65x83AESzfe9G5x1/gi7lT0o3MR1m8Q==}
     engines: {node: '>=16.6.0', npm: '>=7.0.0'}
     dependencies:
       '@sapphire/discord-utilities': 3.4.2
-      '@sapphire/duration': 1.1.2
-      '@sapphire/utilities': 3.17.0
-      tslib: 2.7.0
+      '@sapphire/duration': 1.1.3
+      '@sapphire/utilities': 3.18.0
+      tslib: 2.8.1
     dev: false
 
-  /@sapphire/duration@1.1.2:
-    resolution: {integrity: sha512-m+DpXedUHdnH3rM6P9Hiyb9dpdXKb8WeTAVIug0QuN8tarQedbymbOor+UFmBfCbKOkoW9HvGK10xDwDvSfKrw==}
+  /@sapphire/duration@1.1.3:
+    resolution: {integrity: sha512-7GZ34rAR8mDO075tD47LY2S28N3EdyWf5D0jywNnRVSNOX2375mGVAt6MSddelEa2jjU8FfSGMP19jeswtFioQ==}
     engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
     dev: false
 
@@ -249,7 +249,7 @@ packages:
     dependencies:
       '@discordjs/builders': 1.8.2
       '@sapphire/discord-utilities': 3.4.2
-      '@sapphire/discord.js-utilities': 7.3.0
+      '@sapphire/discord.js-utilities': 7.3.1
       '@sapphire/lexure': 1.1.7
       '@sapphire/pieces': 4.3.1
       '@sapphire/ratelimits': 2.4.9
@@ -370,6 +370,11 @@ packages:
 
   /@sapphire/utilities@3.17.0:
     resolution: {integrity: sha512-bbqjnKKrCgyT0C3+KOjIBzE6z6/v764EFuV7Uxw9WeIdkqGhwepl6tuNEzgiek/JdtEcODaPeX0K1aCt53yCcA==}
+    engines: {node: '>=v14.0.0'}
+    dev: false
+
+  /@sapphire/utilities@3.18.0:
+    resolution: {integrity: sha512-C9vxSOYwQywjBn0TPiB9vVyhS7a6Y3GyvON8Q4tvVJYRrr9d2+ad/0jN1r7ObPlYK98YSBi/IoI1B+kWUKGFxg==}
     engines: {node: '>=v14.0.0'}
     dev: false
 
@@ -1076,6 +1081,10 @@ packages:
 
   /tslib@2.7.0:
     resolution: {integrity: sha512-gLXCKdN1/j47AiHiOkJN69hJmcbGTHI0ImLmbYLHykhgeN0jVGola9yVjFgzCUklsZQMW55o+dW7IXv3RCXDzA==}
+
+  /tslib@2.8.1:
+    resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
+    dev: false
 
   /typescript@5.6.3:
     resolution: {integrity: sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw==}
