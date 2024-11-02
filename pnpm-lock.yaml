@@ -90,7 +90,7 @@ devDependencies:
     version: 20.17.5
   '@types/ws':
     specifier: ^8.5.10
-    version: 8.5.12
+    version: 8.5.13
   prettier:
     specifier: ^3.2.5
     version: 3.3.3
@@ -161,7 +161,7 @@ packages:
       '@discordjs/rest': 2.3.0
       '@discordjs/util': 1.1.0
       '@sapphire/async-queue': 1.5.3
-      '@types/ws': 8.5.12
+      '@types/ws': 8.5.13
       '@vladfrangu/async_event_emitter': 2.4.6
       discord-api-types: 0.37.83
       tslib: 2.6.2
@@ -283,7 +283,7 @@ packages:
     resolution: {integrity: sha512-/Znz+AvNvnOwdKw+iehb2ZDDqQk0p9/Ls7WaXxeIsv3alPn/70/Q4i+WjoXFeG6T9KGCv110quJRPc4kS4QPWg==}
     engines: {node: '>=v18', npm: '>=7'}
     dependencies:
-      '@types/ws': 8.5.12
+      '@types/ws': 8.5.13
       tldts: 6.1.41
       tslib: 2.7.0
       undici: 6.19.8
@@ -398,8 +398,8 @@ packages:
     dependencies:
       undici-types: 6.19.8
 
-  /@types/ws@8.5.12:
-    resolution: {integrity: sha512-3tPRkv1EtkDpzlgyKyI8pGsGZAGPEaXeu0DOj5DI25Ja91bdAYddYHbADRYVrZMRbfW+1l5YwXVDKohDJNQxkQ==}
+  /@types/ws@8.5.13:
+    resolution: {integrity: sha512-osM/gWBTPKgHV8XkTunnegTRIsvF6owmf5w+JtAfOw472dptdm0dlGv4xCt6GwQRcC2XVOvvRE/0bAoQcL2QkA==}
     dependencies:
       '@types/node': 20.17.5
 
