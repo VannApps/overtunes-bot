@@ -1,5 +1,6 @@
 import { ApplyOptions } from '@sapphire/decorators';
 import { Listener, ListenerOptions, Events } from '@sapphire/framework';
+import { ErrorEvent } from 'ws';
 
 @ApplyOptions<ListenerOptions>({
     once: true,

@@ -51,7 +51,7 @@ export class ExecCommand extends Command {
                 const execute = (command: string) => {
                     exec.exec(command, async (_err, stdout, stderr) => {
                         if (stderr) return interaction.followUp({ content: codeBlock("js", stderr) })
-
+                        // @ts-ignore
                         const { key } = await fetch("https://bin.hzmi.xyz/documents", {
                             method: "POST",
                             body: stdout,

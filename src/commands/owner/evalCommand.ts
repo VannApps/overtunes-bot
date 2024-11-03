@@ -58,7 +58,7 @@ export class EvalCommand extends Command {
             try {
                 let { evaled } = await this.parseEval(eval(code as string))
                 if (typeof evaled !== "string") evaled = util.inspect(evaled);
-
+                // @ts-ignore
                 const { key } = await fetch("https://bin.hzmi.xyz/documents", {
                     method: "POST",
                     body: evaled,
@@ -78,7 +78,7 @@ export class EvalCommand extends Command {
             try {
                 let { evaled } = await this.parseEval(eval(`(async() => {${code}})`))
                 if (typeof evaled !== "string") evaled = util.inspect(evaled);
-
+                // @ts-ignore
                 const { key } = await fetch("https://bin.hzmi.xyz/documents", {
                     method: "POST",
                     body: evaled,
