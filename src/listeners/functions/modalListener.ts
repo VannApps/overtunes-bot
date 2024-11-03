@@ -1,7 +1,7 @@
 import { Listener, ListenerOptions } from "@sapphire/framework";
 import { ActionRowBuilder, EmbedBuilder, Interaction, ModalBuilder, TextInputBuilder, TextInputStyle, WebhookClient } from "discord.js";
 import { ApplyOptions } from "@sapphire/decorators";
-import { inviteComponent } from "#lib/inviteBotComponent";
+import { inviteComponent } from "#lib/buttonComponents";
 
 @ApplyOptions<ListenerOptions>({
     event: "interactionCreate"

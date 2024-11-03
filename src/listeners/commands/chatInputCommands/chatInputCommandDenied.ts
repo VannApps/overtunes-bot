@@ -1,4 +1,4 @@
-import { inviteComponent } from '#lib/inviteBotComponent';
+import { inviteComponent } from '#lib/buttonComponents';
 import type { ChatInputCommandDeniedPayload, Events } from '@sapphire/framework';
 import { Listener, UserError } from '@sapphire/framework';
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } from 'discord.js';

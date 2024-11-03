@@ -30,3 +30,11 @@ export const inviteComponent = new ActionRowBuilder<ButtonBuilder>()
     .addComponents(overtunes2)
     .addComponents(overtunes3)
     .addComponents(community)
+
+export const kofiComponent = new ActionRowBuilder<ButtonBuilder>().addComponents(
+    new ButtonBuilder()
+        .setStyle(ButtonStyle.Link)
+        .setLabel("Donate to Overtunes")
+        .setURL("https://ko-fi.com/overtunes")
+        .setEmoji("<:kofi:1302658379021549609>")
+)
