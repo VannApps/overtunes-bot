@@ -25,7 +25,7 @@ dependencies:
     version: 6.1.1
   '@sapphire/plugin-editable-commands':
     specifier: ^4.0.2
-    version: 4.0.2
+    version: 4.0.3
   '@sapphire/plugin-hmr':
     specifier: ^3.0.1
     version: 3.0.1
@@ -289,11 +289,11 @@ packages:
       undici: 6.19.8
     dev: false
 
-  /@sapphire/plugin-editable-commands@4.0.2:
-    resolution: {integrity: sha512-m/5sQfGKYdWW+Od6JOVYV3ZsQtVMmY5SbvlTXcv0VxtP8VE0eTjMyb7qV1SEFCxnyuz22RDTJA/V5B2KhVLt1Q==}
+  /@sapphire/plugin-editable-commands@4.0.3:
+    resolution: {integrity: sha512-mHqUIJo4T5YK3wAYOiRUR1kJwlqYzTxZpFBm5N/v0aYZic7rgzwEbvqTEKqy4bx43kabZGexRB6iEgqBJYrEaA==}
     engines: {node: '>=v18', npm: '>=7'}
     dependencies:
-      '@skyra/editable-commands': 3.0.2
+      '@skyra/editable-commands': 3.0.4
     dev: false
 
   /@sapphire/plugin-hmr@3.0.1:
@@ -378,8 +378,8 @@ packages:
     engines: {node: '>=v14.0.0'}
     dev: false
 
-  /@skyra/editable-commands@3.0.2:
-    resolution: {integrity: sha512-8VEOFc81htSjX2UGlvBnyvB5W7QuwW/lxUok7FNq9T6Dms1/UptlU7UBjp0KhXR95IV31qtA1vwKYpH6PQuP1A==}
+  /@skyra/editable-commands@3.0.4:
+    resolution: {integrity: sha512-wQQqOt/GVnKTY0yfL9AmBCvoNIRa/4COxMDYS/TcQexabdZlIfxG4up2zKz8A1or5+73meDZ/D/SvUav36/V2w==}
     engines: {node: '>=16.6', npm: '>=7.24.2'}
     dev: false
 
