@@ -25,6 +25,11 @@ jobs:
         id: get_version
         run: echo "::set-output name=VERSION::${GITHUB_REF#refs/tags/v}"
 
+      - name: Update version in package.json
+        run: |
+            VERSION=$(echo ${{ steps.get_version.outputs.VERSION }})
+            jq ".version = \"${VERSION}\"" package.json > package.tmp.json && mv package.tmp.json package.json
+
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@1f36f5b7a2d2f7bfd524795fc966e6d88c37baa9
         if: ${{ github.event_name != 'pull_request' }}
