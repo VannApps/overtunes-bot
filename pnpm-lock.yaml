@@ -16,7 +16,7 @@ dependencies:
     version: 7.3.1
   '@sapphire/fetch':
     specifier: ^3.0.2
-    version: 3.0.3
+    version: 3.0.4
   '@sapphire/framework':
     specifier: ^5.0.10
     version: 5.2.1
@@ -238,8 +238,8 @@ packages:
     engines: {node: '>=v14.0.0', npm: '>=7.0.0'}
     dev: false
 
-  /@sapphire/fetch@3.0.3:
-    resolution: {integrity: sha512-oGfffX3vfO79PnIUKrxwhU7sTT11CRGdQVzEyfL4TqSiZaULJVtCns3PYA2lg+8FkPv7gQYzwB1FpA4bNS4jnQ==}
+  /@sapphire/fetch@3.0.4:
+    resolution: {integrity: sha512-0zpuUqXyRZXUps8c3eEHp1rsYcDxRHSiLwdKXsd2iqexTpO0mIpzgASo03oi90hNjQ4mBduaeL36mJ2FPquzag==}
     engines: {node: '>=v18'}
     dev: false
 
