@@ -18,17 +18,14 @@ import { AxiosError } from "axios";
         {
             name: 'create',
             chatInputRun: 'chatInputCreate',
-            preconditions: ["VoteRequired"]
         },
         {
             name: 'delete',
             chatInputRun: 'chatInputDelete',
-            preconditions: ["VoteRequired"]
         },
         {
             name: 'rename',
             chatInputRun: 'chatInputRename',
-            preconditions: ["VoteRequired"]
         },
         {
             name: 'view',

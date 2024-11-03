@@ -8,7 +8,7 @@ import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
     name: "filter",
     description: 'Apply filter to the player',
     requiredClientPermissions: ["Connect", "Speak", "RequestToSpeak", "Speak"],
-    preconditions: ["SameVoice", "InVoice", "HavePlayer", "DJOnly", ["VoteRequired", "MinGoldTier"]],
+    preconditions: ["SameVoice", "InVoice", "HavePlayer", "DJOnly"],
 })
 
 export class FilterCommand extends Subcommand {

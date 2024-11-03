@@ -7,7 +7,7 @@ import { playerData } from "#typings/playerData";
     name: "autoplay",
     description: 'Toggle autoplay another song if current song is ended',
     requiredClientPermissions: ["Connect", "Speak", "RequestToSpeak", "Speak"],
-    preconditions: ["SameVoice", "InVoice", "HavePlayer", "HaveQueue", "DJOnly", ["VoteRequired", "MinGoldTier"]],
+    preconditions: ["SameVoice", "InVoice", "HavePlayer", "HaveQueue", "DJOnly"],
 })
 
 export class MusicCommand extends Command {
