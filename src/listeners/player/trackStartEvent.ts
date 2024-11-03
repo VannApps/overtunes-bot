@@ -27,6 +27,12 @@ export class trackEvent extends Listener {
                 .setDescription(`${formatTitle(track.title)} [${userMention(track.requester as string)}]`)
                 .setTimestamp()
 
+            if (new Date() < new Date(1731283199000)) {
+                embed.setFooter({
+                    text: "Overtunes is fully free to use from now on, all premium features is opened for everyone!"
+                })
+            }
+
             embeds.push(embed)
         }
 
