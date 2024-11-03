@@ -3,7 +3,7 @@ import { Command, CommandOptions } from '@sapphire/framework';
 import { EmbedBuilder } from 'discord.js';
 import prettyMilliseconds from '#lib/prettyMillisecond';
 import { config } from '#lib/constants';
-import { version } from "package.json"
+import { version } from "../../../package.json"
 
 @ApplyOptions<CommandOptions>({
     name: "stats",
