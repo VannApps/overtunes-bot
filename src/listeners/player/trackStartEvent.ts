@@ -4,7 +4,7 @@ import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, TextBasedCh
 import { Events, KazagumoPlayer, KazagumoTrack } from "kazagumo";
 import { playerData } from "#typings/playerData";
 import { formatTitle } from "#lib/formatTitle";
-import { inviteComponent } from "#lib/inviteBotComponent";
+import promoteMessage from "#lib/promoteMessage";
 
 @ApplyOptions<ListenerOptions>({
     emitter: container.client.manager,
@@ -16,25 +16,6 @@ export class trackEvent extends Listener {
         const textChannel = this.container.client.channels.cache.get(player.textId!) as TextBasedChannel
 
         const sendMessage = (await this.container.client.guildSetting(player.guildId)).announceWhenPlay
-
-        if (track.sourceName === "spotify") {
-            fetch("https://api.groovies.my.id/contribute", {
-                method: "POST",
-                headers: {
-                    Authorization: "Bearer b1c6d2df76a70b788d260089d8ac5e97",
-                    "content-type": "application/json"
-                },
-                body: JSON.stringify({
-                    trackId: track.identifier,
-                    source: track.sourceName
-                })
-            }).catch(() => undefined);
-        }
-
-        if (!sendMessage) return;
-
-        const chance = Math.random() > 0.8
-        const inviteMessage = await this.container.client.cache.get(`inviteMessage:${player.guildId}`)
 
         const embeds = []
         const components = []
@@ -49,15 +30,11 @@ export class trackEvent extends Listener {
             embeds.push(embed)
         }
 
-        if (chance && !inviteMessage) {
-            const embedInvite = new EmbedBuilder()
-                .setColor(this.container.client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
-                .setAuthor({ iconURL: this.container.client.user?.displayAvatarURL(), name: "Great news!" })
-                .setDescription("Overtunes has just released 2 free bots to use!, **now you can have 3 Overtunes Bots on your server**, quickly invite them now, and listen to unlimited music!\n\n**You can invite them with just 3 clicks**, using the button below, the chance of this message being sent is only 20%, you are lucky!")
+        const promotion = await promoteMessage(this.container.client, player)
 
-            embeds.push(embedInvite)
-            components.push(inviteComponent)
-            this.container.client.cache.setex(`inviteMessage:${player.guildId}`, 60 * 30, "true")
+        if (promotion) {
+            embeds.push(promotion.embed)
+            components.push(promotion.component!)
         }
 
         const date = new Date()
