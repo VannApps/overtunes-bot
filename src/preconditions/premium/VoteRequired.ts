@@ -10,7 +10,8 @@ import { tierRank } from '#typings/guildSetting';
 const OWNERS = envParseArray('OWNERS');
 
 @ApplyOptions<PreconditionOptions>({
-    name: "VoteRequired"
+    name: "VoteRequired",
+    enabled: false
 })
 
 export class PremCommandCondition extends Precondition {

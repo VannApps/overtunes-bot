@@ -5,7 +5,8 @@ import { config } from '#lib/constants';
 import { tierRank } from '#typings/guildSetting';
 
 @ApplyOptions<PreconditionOptions>({
-    name: "MinSilverTier"
+    name: "MinSilverTier",
+    enabled: false
 })
 
 export class PremCommandCondition extends Precondition {
