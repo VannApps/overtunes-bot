@@ -1,7 +1,7 @@
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder } from "discord.js"
+import { ActionRowBuilder, ButtonBuilder, EmbedBuilder } from "discord.js"
 import Overtunes from "src/structures/overtunes"
 import { KazagumoPlayer } from "kazagumo"
-import { inviteComponent } from "./inviteBotComponent"
+import { inviteComponent, kofiComponent } from "./buttonComponents"
 
 export type Result = {
     embed: EmbedBuilder,
@@ -25,13 +25,14 @@ export default async function promoteMessage(client: Overtunes, player: Kazagumo
                 .setColor(client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
                 .setAuthor({ iconURL: client.user?.displayAvatarURL(), name: "We need your help!" })
                 .setDescription("Overtunes has been running for 3 years, its was a great journey, but we need your help to keep it running, **you can donate to us** to keep the bot running, we will appreciate it a lot!"),
-            component: new ActionRowBuilder<ButtonBuilder>().addComponents(
-                new ButtonBuilder()
-                    .setStyle(ButtonStyle.Link)
-                    .setLabel("Donate to Overtunes")
-                    .setURL("https://ko-fi.com/overtunes")
-                    .setEmoji("<:kofi:1302658379021549609>")
-            )
+            component: kofiComponent
+        },
+        {
+            embed: new EmbedBuilder()
+                .setColor(client.guilds.cache.get(player.guildId)?.members.me?.displayHexColor!)
+                .setAuthor({ iconURL: client.user?.displayAvatarURL(), name: "Great news!" })
+                .setDescription("Overtunes now fully free to use, **you can now use all premium features for free**, feel free to donate to us to keep the bot running, we will appreciate it a lot!"),
+            component: kofiComponent
         }
 
     ] as Result[]
