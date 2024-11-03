@@ -1,4 +1,4 @@
-import { inviteComponent } from '#lib/inviteBotComponent';
+import { inviteComponent } from '#lib/buttonComponents';
 import { ApplyOptions } from '@sapphire/decorators';
 import { Command } from '@sapphire/framework';
 

@@ -2,7 +2,7 @@ import { Listener, ListenerOptions } from "@sapphire/framework";
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, ChannelType, EmbedBuilder, Guild, TextBasedChannel } from "discord.js";
 import { ApplyOptions } from "@sapphire/decorators";
 import { config } from "#lib/constants";
-import { inviteComponent } from "#lib/inviteBotComponent";
+import { inviteComponent, kofiComponent } from "#lib/buttonComponents";
 
 @ApplyOptions<ListenerOptions>({
     event: "guildCreate"
@@ -46,7 +46,7 @@ You can start play music to your Voice Channel by typing </play:${this.container
 If you want to change my default settings, you can type </setting:${this.container.client.application?.commands.cache.filter(c => c.name === 'setting').first()?.id}>
 `)
             ],
-            components: [row, inviteComponent]
+            components: [row, inviteComponent, kofiComponent]
         }).catch(() => null)
     }
 }
