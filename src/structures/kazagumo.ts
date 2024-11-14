@@ -13,6 +13,7 @@ class KazagumoExtend extends Kazagumo {
                 player: KazagumoPlayerExtend
             },
             defaultSearchEngine: "youtube_music",
+            defaultSource: "soundcloud",
             send: (guildId, payload) => client.guilds.cache.get(guildId)?.shard.send(payload),
         }, new Connectors.DiscordJS(client), [
             {
