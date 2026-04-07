@@ -31,7 +31,7 @@ jobs:
             jq ".version = \"${VERSION}\"" package.json > package.tmp.json && mv package.tmp.json package.json
 
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@1f36f5b7a2d2f7bfd524795fc966e6d88c37baa9
+        uses: docker/login-action@ba754150c9dbbaa912ae0ac3cfba43f84195cef2
         if: ${{ github.event_name != 'pull_request' }}
         with:
           registry: ghcr.io
