@@ -36,8 +36,8 @@ importers:
         specifier: ^4.0.2
         version: 4.0.2
       '@sapphire/plugin-subcommands':
-        specifier: ^6.0.3
-        version: 6.0.3
+        specifier: ^7.0.0
+        version: 7.0.1
       '@sapphire/utilities':
         specifier: ^3.15.3
         version: 3.16.2
@@ -49,7 +49,7 @@ importers:
         version: 3.1.6
       axios:
         specifier: ^1.6.8
-        version: 1.7.2
+        version: 1.7.2(debug@4.3.5)
       colorette:
         specifier: ^2.0.20
         version: 2.0.20
@@ -67,10 +67,10 @@ importers:
         version: 3.0.5
       kazagumo-apple:
         specifier: ^2.0.2
-        version: 2.0.2
+        version: 2.0.2(debug@4.3.5)
       kazagumo-deezer:
         specifier: ^2.0.2
-        version: 2.0.2
+        version: 2.0.2(debug@4.3.5)
       kazagumo-spotify:
         specifier: ^2.0.1
         version: 2.1.0
@@ -209,8 +209,8 @@ packages:
     resolution: {integrity: sha512-5Nr++u+fA3/jZwj1aL9Z16RgyJZRE1gyUftfWjrzdndE5FkcbnLiVCKvnI8WzSupVhdn6kMaCWAteOSgAaq3lQ==}
     engines: {node: '>=v18', npm: '>=7'}
 
-  '@sapphire/plugin-subcommands@6.0.3':
-    resolution: {integrity: sha512-SLDlTjMrMpb3s89ZjrBvVbMWsXfNNciO6SnNQdKLKTUQwktaYxIdj+k3MmEWpN19i8W9ogRvIrLl0Hw20pPUng==}
+  '@sapphire/plugin-subcommands@7.0.1':
+    resolution: {integrity: sha512-3ngUpfKfcMX4zIlJ4SHLe10N79XU72H+Wdfcnd9ueMf6FOSMJFvVUfqDIp1rb7/iXi7C5dfx0pQqSwqu3UG0KQ==}
     engines: {node: '>=v18', npm: '>=7'}
 
   '@sapphire/prettier-config@2.0.0':
@@ -355,6 +355,7 @@ packages:
   discord.js@14.15.3:
     resolution: {integrity: sha512-/UJDQO10VuU6wQPglA4kz2bw2ngeeSbogiIPx/TsnctfzV/tNf+q+i1HlgtX1OGpeOBpJH9erZQNO5oRM2uAtQ==}
     engines: {node: '>=16.11.0'}
+    deprecated: This version is deprecated. Please use a newer version
 
   dotenv-expand@10.0.0:
     resolution: {integrity: sha512-GopVGCpVS1UKH75VKHGuQFqS1Gusej0z4FyQkPdwjil2gNIv+LNsqBlboOzpJFZKVT95GkCyWJbBSdFEFUWI2A==}
@@ -472,6 +473,7 @@ packages:
   kazagumo@3.0.5:
     resolution: {integrity: sha512-f0oHGhIWRXOzmWTLkkEHN4h7V5e08FyD8IG3otLKc+Dp6i1gqGtIrtHa7aBRr5KL/I+rpMlZJ5T3AE45CfH4bA==}
     engines: {node: '>=16.5.0 <=20'}
+    deprecated: This version is not guaranteed to work. Please update to latest with npm i kazagumo@latest
 
   kleur@3.0.3:
     resolution: {integrity: sha512-eTIzlVOSUR+JxdDFepEYcBMtZ9Qqdef+rnzWdRZuMbOywu5tO2w2N7rqjoANZ5k9vywhL6Br1VRjUIgTQx4E8w==}
@@ -863,10 +865,9 @@ snapshots:
       '@sapphire/timestamp': 1.0.3
       colorette: 2.0.20
 
-  '@sapphire/plugin-subcommands@6.0.3':
+  '@sapphire/plugin-subcommands@7.0.1':
     dependencies:
-      '@sapphire/utilities': 3.16.2
-      tslib: 2.6.3
+      '@sapphire/utilities': 3.18.0
 
   '@sapphire/prettier-config@2.0.0':
     dependencies:
@@ -929,9 +930,9 @@ snapshots:
 
   asynckit@0.4.0: {}
 
-  axios@1.7.2:
+  axios@1.7.2(debug@4.3.5):
     dependencies:
-      follow-redirects: 1.15.6
+      follow-redirects: 1.15.6(debug@4.3.5)
       form-data: 4.0.0
       proxy-from-env: 1.1.0
     transitivePeerDependencies:
@@ -1046,7 +1047,9 @@ snapshots:
       locate-path: 6.0.0
       path-exists: 4.0.0
 
-  follow-redirects@1.15.6: {}
+  follow-redirects@1.15.6(debug@4.3.5):
+    optionalDependencies:
+      debug: 4.3.5
 
   form-data@4.0.0:
     dependencies:
@@ -1115,18 +1118,18 @@ snapshots:
     dependencies:
       argparse: 2.0.1
 
-  kazagumo-apple@2.0.2:
+  kazagumo-apple@2.0.2(debug@4.3.5):
     dependencies:
-      axios: 1.7.2
+      axios: 1.7.2(debug@4.3.5)
       kazagumo: 3.0.5
     transitivePeerDependencies:
       - bufferutil
       - debug
       - utf-8-validate
 
-  kazagumo-deezer@2.0.2:
+  kazagumo-deezer@2.0.2(debug@4.3.5):
     dependencies:
-      axios: 1.7.2
+      axios: 1.7.2(debug@4.3.5)
       kazagumo: 3.0.5
     transitivePeerDependencies:
       - bufferutil
